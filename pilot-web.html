@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pilot Web · Solana</title>
+<style>
+:root{--bg:#f5f4f8;--cd:#fff;--tx:#17141f;--mu:#6d6880;--ln:#e2dfec;--gr:#12935a;--rd:#d63b3b;--ac:#6b4fe0;--wn:#b36b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0c14;--cd:#181521;--tx:#efecf7;--mu:#9a94b0;--ln:#2b2639;--gr:#3ddc97;--rd:#ff6b6b;--ac:#ab9ff2;--wn:#ffb84d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:18px;margin:0 0 2px}h2{font-size:14px;margin:0 0 8px}
+.mu{color:var(--mu);font-size:13px}.g{color:var(--gr)}.r{color:var(--rd)}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-top:12px}
+button,input{font:inherit;color:var(--tx)}
+button{background:var(--cd);border:1px solid var(--ln);border-radius:9px;padding:9px 12px;cursor:pointer}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+button.w{border-color:var(--wn);color:var(--wn);font-weight:600}
+button:disabled{opacity:.5}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input{width:90px;padding:8px;border-radius:9px;border:1px solid var(--ln);background:var(--bg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.it{padding:10px 0;border-top:1px solid var(--ln)}.it:first-of-type{border-top:0}
+#log{max-height:200px;overflow:auto;font-size:13px}#log p{margin:0;padding:3px 0;border-top:1px solid var(--ln)}
+</style></head><body><main>
+<h1>Pilot Web</h1>
+<div class="mu">Acha moedas novas na Solana. Você aprova cada compra e venda na Phantom. Nada é enviado sem a sua aprovação.</div>
+
+<div class="card">
+ <div class="row"><div><b>Carteira</b><div class="mu" id="w">Não conectada</div></div><button class="p" id="cw">Conectar Phantom</button></div>
+ <div id="dl" class="mu" style="display:none;margin-top:8px">A Phantom não foi detectada neste navegador. <a id="dla" href="#">Abrir no app da Phantom</a></div>
+</div>
+
+<div class="card row">
+ <label class="mu">Valor por compra (SOL) <input id="sz" type="number" step="0.005" min="0.005" value="0.01"></label>
+ <label class="mu">Máx. posições <input id="mp" type="number" min="1" max="5" value="2"></label>
+ <label class="mu" style="width:100%">Endereço RPC (opcional, recomendado) <input id="rp" type="text" placeholder="https://mainnet.helius-rpc.com/?api-key=..." style="width:100%;margin-top:4px"></label>
+</div>
+
+<div class="card"><h2>Minhas posições</h2><div id="ps" class="mu">Nenhuma posição aberta.</div></div>
+<div class="card"><h2>Oportunidades <span class="mu" id="sc"></span></h2><div id="cd" class="mu">Conecte a carteira para começar a varredura.</div></div>
+<div class="card"><h2>Registro</h2><div id="log"></div></div>
+<p class="mu">Memecoins novas perdem dinheiro com frequência. Use só valores que você aceita perder. As regras de saída são alertas: a venda só acontece quando você toca em vender.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.95.3/lib/index.iife.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),WSOL="So11111111111111111111111111111111111111112",
+JUP="https://lite-api.jup.ag/swap/v1",RPCS=["https://solana-rpc.publicnode.com","https://api.mainnet-beta.solana.com"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let prov=null,pk=null,cand=[],seen={},busy=false,pos=[];
+try{pos=JSON.parse(localStorage.getItem("pos")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("pos",JSON.stringify(pos))}catch(e){}};
+const say=(m,c)=>{const p=document.createElement("p");p.className=c||"";p.textContent=new Date().toLocaleTimeString()+" "+m;$("log").prepend(p)};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function rpc(method,params){
+ const mine=localStorage.getItem("rpc"),list=(mine?[mine]:[]).concat(RPCS);let last;
+ for(const u of list){try{const r=await(await fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})})).json();if(r.error)throw new Error(r.error.message);return r.result}catch(e){last=e}}
+ throw last}
+async function tokBal(m){const r=await rpc("getTokenAccountsByOwner",[pk,{mint:m},{encoding:"jsonParsed"}]);return r.value.reduce((a,x)=>a+BigInt(x.account.data.parsed.info.tokenAmount.amount),0n)}
+async function jq(i,o,amt,slip){const r=await fetch(`${JUP}/quote?inputMint=${i}&outputMint=${o}&amount=${amt}&slippageBps=${slip}`);if(!r.ok)throw new Error("sem rota de negociação");return r.json()}
+async function trade(q){
+ const r=await fetch(`${JUP}/swap`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({quoteResponse:q,userPublicKey:pk,wrapAndUnwrapSol:true,dynamicComputeUnitLimit:true,prioritizationFeeLamports:{priorityLevelWithMaxLamports:{maxLamports:100000,priorityLevel:"high"}}})});
+ if(!r.ok)throw new Error("não consegui montar a transação");
+ const tx=solanaWeb3.VersionedTransaction.deserialize(Uint8Array.from(atob((await r.json()).swapTransaction),c=>c.charCodeAt(0)));
+ const {signature}=await prov.signAndSendTransaction(tx);
+ for(let i=0;i<30;i++){await sleep(1500);const s=(await rpc("getSignatureStatuses",[[signature]])).value[0];
+  if(s&&s.err)throw new Error("a transação falhou na rede");
+  if(s&&["confirmed","finalized"].includes(s.confirmationStatus))return signature}
+ throw new Error("a transação não confirmou a tempo")}
+async function pairFor(m){try{const j=await(await fetch("https://api.dexscreener.com/latest/dex/tokens/"+m)).json();
+ const ps=(j.pairs||[]).filter(p=>p.chainId==="solana"&&p.quoteToken.address===WSOL);
+ return ps.sort((a,b)=>((b.liquidity||{}).usd||0)-((a.liquidity||{}).usd||0))[0]||null}catch(e){return null}}
+function good(p){const liq=(p.liquidity||{}).usd||0,mc=p.marketCap||p.fdv||0,age=(Date.now()-(p.pairCreatedAt||0))/6e4,pc=p.priceChange||{},tx=(p.txns||{}).m5||{},vol=(p.volume||{}).h1||0;
+ return liq>=15000&&mc>0&&mc<8e5&&age>=5&&age<=360&&(pc.m5||0)>3&&(pc.h1||0)>0&&(tx.buys||0)>(tx.sells||0)*1.2&&vol>=2e4}
+async function scan(){
+ if(!pk)return;$("sc").textContent="(varrendo…)";
+ try{const prof=await(await fetch("https://api.dexscreener.com/token-profiles/latest/v1")).json();
+  const ms=prof.filter(x=>x.chainId==="solana").map(x=>x.tokenAddress).filter(m=>!(seen[m]&&Date.now()-seen[m]<9e5)).slice(0,25);
+  for(const m of ms){seen[m]=Date.now();const p=await pairFor(m);if(p&&good(p)&&!cand.some(c=>c.mint===m)&&!pos.some(x=>x.mint===m))
+   cand.unshift({mint:m,sym:p.baseToken.symbol,mc:p.marketCap||p.fdv,liq:p.liquidity.usd,m5:p.priceChange.m5,price:+p.priceNative,t:Date.now()})}
+  cand=cand.filter(c=>Date.now()-c.t<12e5).slice(0,8)}catch(e){say("erro na varredura: "+e.message,"r")}
+ $("sc").textContent="";render()}
+async function buy(i){
+ if(busy)return;const c=cand[i],size=+$("sz").value||0.01;
+ if(pos.length>=(+$("mp").value||2))return say("Limite de posições atingido.","r");
+ busy=true;render();
+ try{say("Checando rota de venda de "+c.sym+"…");
+  const q=await jq(WSOL,c.mint,Math.round(size*1e9),300),qs=await jq(c.mint,WSOL,q.outAmount,1000);
+  if(+qs.outAmount<size*1e9*.75)throw new Error("perda de ida e volta acima de 25%, pulei");
+  say("Aprove a compra na Phantom…");await trade(q);
+  await sleep(1500);const u=(await tokBal(c.mint)).toString();
+  const p=await pairFor(c.mint),e=p?+p.priceNative:c.price;
+  pos.push({mint:c.mint,sym:c.sym,e,pk:e,x:1,u,size,s30:false,liq0:(p&&p.liquidity?p.liquidity.usd:c.liq),t:Date.now(),alert:null});
+  cand.splice(i,1);save();say("Comprou "+c.sym+" ("+size+" SOL)","g")}
+ catch(e){say("Compra cancelada: "+e.message,"r")}
+ busy=false;render()}
+async function sell(i,frac){
+ if(busy)return;const p=pos[i];busy=true;render();
+ try{const bal=await tokBal(p.mint),amt=(bal*BigInt(Math.round(frac*100))/100n).toString();
+  if(amt==="0"){pos.splice(i,1);save();throw new Error("sem saldo dessa moeda, removi da lista")}
+  const q=await jq(p.mint,WSOL,amt,1000);say("Aprove a venda na Phantom…");await trade(q);
+  const out=(+q.outAmount/1e9).toFixed(4);
+  if(frac>=1)pos.splice(i,1);else{p.s30=true;p.alert=null}
+  save();say("Vendeu "+Math.round(frac*100)+"% de "+p.sym+" por "+out+" SOL","g")}
+ catch(e){say("Venda não concluída: "+e.message,"r")}
+ busy=false;render()}
+async function watch(){
+ for(const p of pos){const pr=await pairFor(p.mint);if(!pr){p.miss=(p.miss||0)+1;if(p.miss>=3)p.alert={why:"par sumiu, possível rug",frac:1};continue}
+  const price=+pr.priceNative,liq=(pr.liquidity||{}).usd||0;p.x=price/p.e;p.pk=Math.max(p.pk,price);let a=null;
+  if(liq<p.liq0*.65)a={why:"liquidez caiu, possível rug",frac:1};
+  else if(p.x<=.82)a={why:"stop de "+Math.round((p.x-1)*100)+"%",frac:1};
+  else if(!p.s30&&p.x>=2)a={why:"chegou em "+p.x.toFixed(1)+"x, realize 30%",frac:.3};
+  else if(p.x>1.15&&price<=p.pk*.75)a={why:"caiu 25% do topo",frac:1};
+  else if(Date.now()-p.t>3*36e5)a={why:"3 horas de posição",frac:1};
+  if(a&&!(p.alert&&p.alert.why===a.why)){say("Alerta em "+p.sym+": "+a.why,"r");navigator.vibrate&&navigator.vibrate([200,100,200])}
+  p.alert=a}
+ save();render()}
+function render(){
+ $("ps").innerHTML=pos.length?pos.map((p,i)=>`<div class="it"><div class="row"><b>${esc(p.sym)}</b><span class="${p.x>=1?"g":"r"}">${p.x.toFixed(2)}x · ${(p.size*p.x).toFixed(4)} SOL</span></div>
+  ${p.alert?`<div class="row" style="margin-top:6px"><span class="r">${esc(p.alert.why)}</span><button class="w" data-s="${i}" data-f="${p.alert.frac}" ${busy?"disabled":""}>Vender ${Math.round(p.alert.frac*100)}%</button></div>`:""}
+  <div style="margin-top:6px"><button data-s="${i}" data-f="1" ${busy?"disabled":""}>Vender tudo</button></div></div>`).join(""):"Nenhuma posição aberta.";
+ $("cd").innerHTML=cand.length?cand.map((c,i)=>`<div class="it"><div class="row"><b>${esc(c.sym)}</b><button class="p" data-b="${i}" ${busy?"disabled":""}>Comprar ${+$("sz").value||0.01} SOL</button></div>
+  <div class="mu">mcap $${Math.round(c.mc/1000)}K · liquidez $${Math.round(c.liq/1000)}K · ${c.m5>0?"+":""}${c.m5}% em 5 min</div></div>`).join(""):(pk?"Nenhuma moeda passou nos filtros agora. A varredura repete a cada 30 segundos.":"Conecte a carteira para começar a varredura.")}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.b!==undefined)buy(+b.dataset.b);if(b.dataset.s!==undefined)sell(+b.dataset.s,+b.dataset.f)});
+$("cw").onclick=async()=>{
+ prov=(window.phantom&&window.phantom.solana)||window.solana;
+ if(!prov||!prov.isPhantom){$("dl").style.display="block";$("dla").href="https://phantom.app/ul/browse/"+encodeURIComponent(location.href)+"?ref="+encodeURIComponent(location.origin);return}
+ try{const r=await prov.connect();pk=r.publicKey.toString();
+  let bal="";try{bal=" · "+((await rpc("getBalance",[pk])).value/1e9).toFixed(4)+" SOL"}catch(e){say("Não consegui ler o saldo (RPC bloqueado). Cole um endereço RPC no campo acima.","r")}
+  $("w").textContent=pk.slice(0,4)+"…"+pk.slice(-4)+bal;$("cw").style.display="none";
+  say("Carteira conectada.","g");scan();setInterval(scan,30000);setInterval(watch,10000)}
+ catch(e){say("Não conectou: "+e.message,"r")}};
+try{$("rp").value=localStorage.getItem("rpc")||""}catch(e){}
+$("rp").onchange=()=>{try{localStorage.setItem("rpc",$("rp").value.trim())}catch(e){}};
+render();
+</script></body></html>
