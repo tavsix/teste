@@ -36,6 +36,10 @@ input{width:90px;padding:8px;border-radius:9px;border:1px solid var(--ln);backgr
  <label class="mu" style="width:100%">Endereço RPC (opcional, recomendado) <input id="rp" type="text" placeholder="https://mainnet.helius-rpc.com/?api-key=..." style="width:100%;margin-top:4px"></label>
 </div>
 
+<div class="card"><h2>Modo automático</h2>
+ <div class="mu" id="bw">A Phantom não assina sozinha, então o automático usa uma carteira só do bot, guardada neste navegador. Envie só o que aceita perder.</div>
+ <div class="row" style="margin-top:8px"><button id="bc">Criar carteira do bot</button><button id="ba" class="p" style="display:none">Ligar automático</button><button id="br" style="display:none">Devolver SOL à Phantom</button></div>
+</div>
 <div class="card"><h2>Minhas posições</h2><div id="ps" class="mu">Nenhuma posição aberta.</div></div>
 <div class="card"><h2>Oportunidades <span class="mu" id="sc"></span></h2><div id="cd" class="mu">Conecte a carteira para começar a varredura.</div></div>
 <div class="card"><h2>Registro</h2><div id="log"></div></div>
@@ -46,7 +50,8 @@ input{width:90px;padding:8px;border-radius:9px;border:1px solid var(--ln);backgr
 const $=id=>document.getElementById(id),WSOL="So11111111111111111111111111111111111111112",
 JUP="https://lite-api.jup.ag/swap/v1",RPCS=["https://solana-rpc.publicnode.com","https://api.mainnet-beta.solana.com"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let prov=null,pk=null,cand=[],seen={},busy=false,pos=[];
+let prov=null,pk=null,cand=[],seen={},busy=false,pos=[],bkp=null,bpk=null,auto=false,begun=false,buys=[],startEq=0;
+try{const k=localStorage.getItem("bk");if(k){bkp=solanaWeb3.Keypair.fromSecretKey(Uint8Array.from(JSON.parse(k)));bpk=bkp.publicKey.toString()}}catch(e){}
 try{pos=JSON.parse(localStorage.getItem("pos")||"[]")}catch(e){}
 const save=()=>{try{localStorage.setItem("pos",JSON.stringify(pos))}catch(e){}};
 const say=(m,c)=>{const p=document.createElement("p");p.className=c||"";p.textContent=new Date().toLocaleTimeString()+" "+m;$("log").prepend(p)};
@@ -55,13 +60,13 @@ async function rpc(method,params){
  const mine=localStorage.getItem("rpc"),list=(mine?[mine]:[]).concat(RPCS);let last;
  for(const u of list){try{const r=await(await fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})})).json();if(r.error)throw new Error(r.error.message);return r.result}catch(e){last=e}}
  throw last}
-async function tokBal(m){const r=await rpc("getTokenAccountsByOwner",[pk,{mint:m},{encoding:"jsonParsed"}]);return r.value.reduce((a,x)=>a+BigInt(x.account.data.parsed.info.tokenAmount.amount),0n)}
+async function tokBal(m,a){const r=await rpc("getTokenAccountsByOwner",[a?bpk:pk,{mint:m},{encoding:"jsonParsed"}]);return r.value.reduce((a,x)=>a+BigInt(x.account.data.parsed.info.tokenAmount.amount),0n)}
 async function jq(i,o,amt,slip){const r=await fetch(`${JUP}/quote?inputMint=${i}&outputMint=${o}&amount=${amt}&slippageBps=${slip}`);if(!r.ok)throw new Error("sem rota de negociação");return r.json()}
-async function trade(q){
- const r=await fetch(`${JUP}/swap`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({quoteResponse:q,userPublicKey:pk,wrapAndUnwrapSol:true,dynamicComputeUnitLimit:true,prioritizationFeeLamports:{priorityLevelWithMaxLamports:{maxLamports:100000,priorityLevel:"high"}}})});
+async function trade(q,a){
+ const r=await fetch(`${JUP}/swap`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({quoteResponse:q,userPublicKey:a?bpk:pk,wrapAndUnwrapSol:true,dynamicComputeUnitLimit:true,prioritizationFeeLamports:{priorityLevelWithMaxLamports:{maxLamports:100000,priorityLevel:"high"}}})});
  if(!r.ok)throw new Error("não consegui montar a transação");
  const tx=solanaWeb3.VersionedTransaction.deserialize(Uint8Array.from(atob((await r.json()).swapTransaction),c=>c.charCodeAt(0)));
- const {signature}=await prov.signAndSendTransaction(tx);
+ let signature;if(a){tx.sign([bkp]);signature=await rpc("sendTransaction",[btoa(String.fromCharCode(...tx.serialize())),{encoding:"base64",maxRetries:3}])}else signature=(await prov.signAndSendTransaction(tx)).signature;
  for(let i=0;i<30;i++){await sleep(1500);const s=(await rpc("getSignatureStatuses",[[signature]])).value[0];
   if(s&&s.err)throw new Error("a transação falhou na rede");
   if(s&&["confirmed","finalized"].includes(s.confirmationStatus))return signature}
@@ -70,34 +75,40 @@ async function pairFor(m){try{const j=await(await fetch("https://api.dexscreener
  const ps=(j.pairs||[]).filter(p=>p.chainId==="solana"&&p.quoteToken.address===WSOL);
  return ps.sort((a,b)=>((b.liquidity||{}).usd||0)-((a.liquidity||{}).usd||0))[0]||null}catch(e){return null}}
 function good(p){const liq=(p.liquidity||{}).usd||0,mc=p.marketCap||p.fdv||0,age=(Date.now()-(p.pairCreatedAt||0))/6e4,pc=p.priceChange||{},tx=(p.txns||{}).m5||{},vol=(p.volume||{}).h1||0;
- return liq>=15000&&mc>0&&mc<8e5&&age>=5&&age<=360&&(pc.m5||0)>3&&(pc.h1||0)>0&&(tx.buys||0)>(tx.sells||0)*1.2&&vol>=2e4}
+ if(liq>=15000&&mc>0&&mc<8e5&&age>=5&&age<=360&&(pc.m5||0)>3&&(pc.h1||0)>0&&(tx.buys||0)>(tx.sells||0)*1.2&&vol>=2e4)return 2;
+ if(liq>=8000&&mc>0&&mc<1.5e6&&age>=5&&age<=720&&(pc.m5||0)>0&&(tx.buys||0)>=(tx.sells||0)&&vol>=5000)return 1;
+ return 0}
+var lastN=0;
 async function scan(){
- if(!pk)return;$("sc").textContent="(varrendo…)";
- try{const prof=await(await fetch("https://api.dexscreener.com/token-profiles/latest/v1")).json();
-  const ms=prof.filter(x=>x.chainId==="solana").map(x=>x.tokenAddress).filter(m=>!(seen[m]&&Date.now()-seen[m]<9e5)).slice(0,25);
-  for(const m of ms){seen[m]=Date.now();const p=await pairFor(m);if(p&&good(p)&&!cand.some(c=>c.mint===m)&&!pos.some(x=>x.mint===m))
-   cand.unshift({mint:m,sym:p.baseToken.symbol,mc:p.marketCap||p.fdv,liq:p.liquidity.usd,m5:p.priceChange.m5,price:+p.priceNative,t:Date.now()})}
-  cand=cand.filter(c=>Date.now()-c.t<12e5).slice(0,8)}catch(e){say("erro na varredura: "+e.message,"r")}
- $("sc").textContent="";render()}
-async function buy(i){
- if(busy)return;const c=cand[i],size=+$("sz").value||0.01;
+ if(!pk&&!bpk)return;$("sc").textContent="(varrendo…)";
+ try{let all=[];
+  try{all=(await(await fetch("https://api.dexscreener.com/token-profiles/latest/v1")).json()).filter(x=>x.chainId==="solana").map(x=>x.tokenAddress)}catch(e){}
+  for(const u of ["recent","toptrending/5m"]){try{all=all.concat((await(await fetch("https://lite-api.jup.ag/tokens/v2/"+u+"?limit=40")).json()).map(t=>t.id))}catch(e){}}
+  const ms=[...new Set(all)].filter(m=>!(seen[m]&&Date.now()-seen[m]<9e5)).slice(0,40);
+  lastN=ms.length;
+  for(const m of ms){seen[m]=Date.now();const p=await pairFor(m),lv=p?good(p):0;if(lv&&!cand.some(c=>c.mint===m)&&!pos.some(x=>x.mint===m))
+   cand.unshift({mint:m,lv,pump:/pump/i.test(p.dexId||""),sym:p.baseToken.symbol,mc:p.marketCap||p.fdv,liq:p.liquidity.usd,m5:p.priceChange.m5,price:+p.priceNative,t:Date.now()})}
+  cand=cand.filter(c=>Date.now()-c.t<12e5).sort((a,b)=>b.lv-a.lv).slice(0,10)}catch(e){say("erro na varredura: "+e.message,"r")}
+ $("sc").textContent=lastN?"(última varredura: "+lastN+" moedas novas)":"";render();autoBuy()}
+async function buy(i,a){
+ if(busy)return;if(!a&&!pk)return say("Conecte a Phantom para comprar manualmente.","r");const c=cand[i],size=+$("sz").value||0.01;
  if(pos.length>=(+$("mp").value||2))return say("Limite de posições atingido.","r");
  busy=true;render();
  try{say("Checando rota de venda de "+c.sym+"…");
   const q=await jq(WSOL,c.mint,Math.round(size*1e9),300),qs=await jq(c.mint,WSOL,q.outAmount,1000);
   if(+qs.outAmount<size*1e9*.75)throw new Error("perda de ida e volta acima de 25%, pulei");
-  say("Aprove a compra na Phantom…");await trade(q);
-  await sleep(1500);const u=(await tokBal(c.mint)).toString();
+  say(a?"Comprando "+c.sym+" (automático)…":"Aprove a compra na Phantom…");await trade(q,a);
+  await sleep(1500);const u=(await tokBal(c.mint,a)).toString();
   const p=await pairFor(c.mint),e=p?+p.priceNative:c.price;
-  pos.push({mint:c.mint,sym:c.sym,e,pk:e,x:1,u,size,s30:false,liq0:(p&&p.liquidity?p.liquidity.usd:c.liq),t:Date.now(),alert:null});
+  pos.push({mint:c.mint,sym:c.sym,e,pk:e,x:1,u,size,s30:false,liq0:(p&&p.liquidity?p.liquidity.usd:c.liq),t:Date.now(),alert:null,auto:!!a});
   cand.splice(i,1);save();say("Comprou "+c.sym+" ("+size+" SOL)","g")}
  catch(e){say("Compra cancelada: "+e.message,"r")}
  busy=false;render()}
 async function sell(i,frac){
  if(busy)return;const p=pos[i];busy=true;render();
- try{const bal=await tokBal(p.mint),amt=(bal*BigInt(Math.round(frac*100))/100n).toString();
+ try{const bal=await tokBal(p.mint,p.auto),amt=(bal*BigInt(Math.round(frac*100))/100n).toString();
   if(amt==="0"){pos.splice(i,1);save();throw new Error("sem saldo dessa moeda, removi da lista")}
-  const q=await jq(p.mint,WSOL,amt,1000);say("Aprove a venda na Phantom…");await trade(q);
+  const q=await jq(p.mint,WSOL,amt,1000);say(p.auto?"Vendendo "+p.sym+" (automático)…":"Aprove a venda na Phantom…");await trade(q,p.auto);
   const out=(+q.outAmount/1e9).toFixed(4);
   if(frac>=1)pos.splice(i,1);else{p.s30=true;p.alert=null}
   save();say("Vendeu "+Math.round(frac*100)+"% de "+p.sym+" por "+out+" SOL","g")}
@@ -113,12 +124,12 @@ async function watch(){
   else if(Date.now()-p.t>3*36e5)a={why:"3 horas de posição",frac:1};
   if(a&&!(p.alert&&p.alert.why===a.why)){say("Alerta em "+p.sym+": "+a.why,"r");navigator.vibrate&&navigator.vibrate([200,100,200])}
   p.alert=a}
- save();render()}
+ save();render();const j=pos.findIndex(p=>p.auto&&p.alert);if(j>=0&&!busy)sell(j,pos[j].alert.frac)}
 function render(){
  $("ps").innerHTML=pos.length?pos.map((p,i)=>`<div class="it"><div class="row"><b>${esc(p.sym)}</b><span class="${p.x>=1?"g":"r"}">${p.x.toFixed(2)}x · ${(p.size*p.x).toFixed(4)} SOL</span></div>
   ${p.alert?`<div class="row" style="margin-top:6px"><span class="r">${esc(p.alert.why)}</span><button class="w" data-s="${i}" data-f="${p.alert.frac}" ${busy?"disabled":""}>Vender ${Math.round(p.alert.frac*100)}%</button></div>`:""}
   <div style="margin-top:6px"><button data-s="${i}" data-f="1" ${busy?"disabled":""}>Vender tudo</button></div></div>`).join(""):"Nenhuma posição aberta.";
- $("cd").innerHTML=cand.length?cand.map((c,i)=>`<div class="it"><div class="row"><b>${esc(c.sym)}</b><button class="p" data-b="${i}" ${busy?"disabled":""}>Comprar ${+$("sz").value||0.01} SOL</button></div>
+ $("cd").innerHTML=cand.length?cand.map((c,i)=>`<div class="it"><div class="row"><span><b>${esc(c.sym)}</b>${c.pump?' <span class="mu">pump.fun</span>':""}${c.lv===2?"":' <span class="mu">(filtro leve, mais arriscado)</span>'}</span><button class="p" data-b="${i}" ${busy?"disabled":""}>Comprar ${+$("sz").value||0.01} SOL</button></div>
   <div class="mu">mcap $${Math.round(c.mc/1000)}K · liquidez $${Math.round(c.liq/1000)}K · ${c.m5>0?"+":""}${c.m5}% em 5 min</div></div>`).join(""):(pk?"Nenhuma moeda passou nos filtros agora. A varredura repete a cada 30 segundos.":"Conecte a carteira para começar a varredura.")}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.b!==undefined)buy(+b.dataset.b);if(b.dataset.s!==undefined)sell(+b.dataset.s,+b.dataset.f)});
@@ -128,9 +139,36 @@ $("cw").onclick=async()=>{
  try{const r=await prov.connect();pk=r.publicKey.toString();
   let bal="";try{bal=" · "+((await rpc("getBalance",[pk])).value/1e9).toFixed(4)+" SOL"}catch(e){say("Não consegui ler o saldo (RPC bloqueado). Cole um endereço RPC no campo acima.","r")}
   $("w").textContent=pk.slice(0,4)+"…"+pk.slice(-4)+bal;$("cw").style.display="none";
-  say("Carteira conectada.","g");scan();setInterval(scan,30000);setInterval(watch,10000)}
+  say("Carteira conectada.","g");begin()}
  catch(e){say("Não conectou: "+e.message,"r")}};
 try{$("rp").value=localStorage.getItem("rpc")||""}catch(e){}
 $("rp").onchange=()=>{try{localStorage.setItem("rpc",$("rp").value.trim())}catch(e){}};
+async function bBal(){return (await rpc("getBalance",[bpk])).value/1e9}
+async function refB(){if(!bpk)return;$("bc").style.display="none";$("ba").style.display="";$("br").style.display="";
+ try{$("bw").textContent="Carteira do bot: "+bpk+" · "+(await bBal()).toFixed(4)+" SOL. Para dar saldo, use Enviar na Phantom para este endereço. Envie só o que aceita perder."}catch(e){}}
+async function autoBuy(){
+ if(!auto||busy||!bpk)return;
+ try{const b=await bBal(),size=+$("sz").value||0.01,open=pos.filter(p=>p.auto),eq=b+open.reduce((t,p)=>t+p.size*p.x,0);
+  if(eq<=startEq*.7){auto=false;$("ba").textContent="Ligar automático";return say("Perda de 30% atingida. Automático desligado.","r")}
+  buys=buys.filter(t=>Date.now()-t<36e5);
+  if(open.length>=(+$("mp").value||2)||buys.length>=6||b<size+0.01)return;
+  const i=cand.findIndex(c=>!pos.some(p=>p.mint===c.mint));
+  if(i<0)return;buys.push(Date.now());await buy(i,true)}catch(e){say("Automático: "+e.message,"r")}}
+$("bc").onclick=()=>{try{const k=solanaWeb3.Keypair.generate();localStorage.setItem("bk",JSON.stringify(Array.from(k.secretKey)));bkp=k;bpk=k.publicKey.toString();say("Carteira do bot criada.","g");refB();begin()}catch(e){say("Não consegui criar a carteira: "+e.message,"r")}};
+$("ba").onclick=async()=>{
+ if(auto){auto=false;$("ba").textContent="Ligar automático";return say("Automático desligado.")}
+ try{startEq=await bBal()+pos.filter(p=>p.auto).reduce((t,p)=>t+p.size*p.x,0)}catch(e){return say("Não consegui ler o saldo: "+e.message,"r")}
+ if(startEq<0.02)return say("Envie pelo menos 0,02 SOL para a carteira do bot antes de ligar.","r");
+ auto=true;$("ba").textContent="Desligar automático";say("Automático ligado. Mantenha esta página aberta.","g");autoBuy()};
+$("br").onclick=async()=>{
+ if(!pk)return say("Conecte a Phantom para receber o SOL de volta.","r");if(busy)return;
+ try{const lam=(await rpc("getBalance",[bpk])).value-10000;if(lam<=0)throw new Error("sem saldo");
+  const bh=(await rpc("getLatestBlockhash",[{commitment:"finalized"}])).value.blockhash;
+  const m=new solanaWeb3.TransactionMessage({payerKey:bkp.publicKey,recentBlockhash:bh,instructions:[solanaWeb3.SystemProgram.transfer({fromPubkey:bkp.publicKey,toPubkey:new solanaWeb3.PublicKey(pk),lamports:lam})]}).compileToV0Message();
+  const tx=new solanaWeb3.VersionedTransaction(m);tx.sign([bkp]);
+  await rpc("sendTransaction",[btoa(String.fromCharCode(...tx.serialize())),{encoding:"base64"}]);
+  say("Devolvi "+(lam/1e9).toFixed(4)+" SOL para a Phantom.","g");refB()}catch(e){say("Não consegui devolver: "+e.message,"r")}};
+function begin(){if(begun)return;begun=true;scan();setInterval(scan,30000);setInterval(watch,10000);setInterval(refB,60000)}
+refB();if(bpk)begin();
 render();
 </script></body></html>
