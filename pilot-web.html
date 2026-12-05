@@ -1,174 +1,1192 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pilot Web · Solana</title>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Phantom Bot Real — HTML único</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/@solana/web3.js@1.95.3/lib/index.iife.min.js"></script>
 <style>
-:root{--bg:#f5f4f8;--cd:#fff;--tx:#17141f;--mu:#6d6880;--ln:#e2dfec;--gr:#12935a;--rd:#d63b3b;--ac:#6b4fe0;--wn:#b36b00}
-@media (prefers-color-scheme:dark){:root{--bg:#0e0c14;--cd:#181521;--tx:#efecf7;--mu:#9a94b0;--ln:#2b2639;--gr:#3ddc97;--rd:#ff6b6b;--ac:#ab9ff2;--wn:#ffb84d}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-main{max-width:560px;margin:0 auto;padding:16px}
-h1{font-size:18px;margin:0 0 2px}h2{font-size:14px;margin:0 0 8px}
-.mu{color:var(--mu);font-size:13px}.g{color:var(--gr)}.r{color:var(--rd)}
-.card{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-top:12px}
-button,input{font:inherit;color:var(--tx)}
-button{background:var(--cd);border:1px solid var(--ln);border-radius:9px;padding:9px 12px;cursor:pointer}
-button.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
-button.w{border-color:var(--wn);color:var(--wn);font-weight:600}
-button:disabled{opacity:.5}
-button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-input{width:90px;padding:8px;border-radius:9px;border:1px solid var(--ln);background:var(--bg)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.it{padding:10px 0;border-top:1px solid var(--ln)}.it:first-of-type{border-top:0}
-#log{max-height:200px;overflow:auto;font-size:13px}#log p{margin:0;padding:3px 0;border-top:1px solid var(--ln)}
-</style></head><body><main>
-<h1>Pilot Web</h1>
-<div class="mu">Acha moedas novas na Solana. Você aprova cada compra e venda na Phantom. Nada é enviado sem a sua aprovação.</div>
+  :root{
+    color-scheme: dark;
+    --bg:#08040f;
+    --bg2:#0e0819;
+    --panel:#130b24;
+    --panel2:#180e2e;
+    --line:#2b1b4d;
+    --line-soft:#20143c;
+    --txt:#f2eeff;
+    --muted:#b3a6d9;
+    --faint:#7e6fa8;
+    --purple:#9945ff;
+    --purple2:#ab9ff2;
+    --violet:#6d28d9;
+    --green:#14f195;
+    --green-dk:#0bbf76;
+    --red:#ff5c7a;
+    --amber:#ffb84d;
+    --radius:14px;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(153,69,255,.22), transparent 60%),
+      radial-gradient(700px 420px at -10% 30%, rgba(109,40,217,.16), transparent 60%),
+      var(--bg);
+    color:var(--txt);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.5;
+    min-height:100vh;
+  }
+  button,[role="button"],select,input{font-family:inherit}
+  button,select,input:not([type="checkbox"]){min-height:40px}
+  a{color:var(--purple2)}
+  .mono{font-family:var(--mono)}
+  .muted{color:var(--muted)}
+  .small{font-size:.82rem}
+  .green{color:var(--green)} .red{color:var(--red)} .amber{color:var(--amber)}
 
-<div class="card">
- <div class="row"><div><b>Carteira</b><div class="mu" id="w">Não conectada</div></div><button class="p" id="cw">Conectar Phantom</button></div>
- <div id="dl" class="mu" style="display:none;margin-top:8px">A Phantom não foi detectada neste navegador. <a id="dla" href="#">Abrir no app da Phantom</a></div>
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    padding:12px 18px;
+    background:rgba(10,5,20,.88);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.02rem;letter-spacing:.01em}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--purple);box-shadow:0 0 12px var(--purple),0 0 26px rgba(153,69,255,.7)}
+  .brand .dot.on{background:var(--green);box-shadow:0 0 12px var(--green),0 0 26px rgba(20,241,149,.6)}
+  .topbar .spacer{flex:1}
+  .wallet-box{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .wallet-addr{font-family:var(--mono);font-size:.8rem;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+  .wallet-bal{font-family:var(--mono);font-size:.85rem;color:var(--green)}
+
+  .btn{
+    appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--txt);
+    border-radius:10px;padding:9px 16px;font-weight:700;font-size:.9rem;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;justify-content:center;
+    transition:border-color .15s, background .15s, transform .1s;
+  }
+  .btn:hover{border-color:var(--purple)}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:linear-gradient(135deg,var(--purple),var(--violet));border-color:transparent;color:#fff;box-shadow:0 0 18px rgba(153,69,255,.35)}
+  .btn.primary:hover{box-shadow:0 0 26px rgba(153,69,255,.55)}
+  .btn.green{background:linear-gradient(135deg,#0d9d66,#0bbf76);border-color:transparent;color:#04160d}
+  .btn.danger{background:transparent;border-color:rgba(255,92,122,.5);color:var(--red)}
+  .btn.ghost{background:transparent}
+  .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+  .btn.sm{min-height:36px;padding:6px 12px;font-size:.83rem}
+
+  /* ---------- layout ---------- */
+  .shell{display:grid;grid-template-columns:228px 1fr;gap:0;max-width:1440px;margin:0 auto}
+  nav.side{
+    padding:20px 14px;border-right:1px solid var(--line-soft);
+    position:sticky;top:65px;height:calc(100vh - 65px);overflow:auto;
+  }
+  nav.side .nav-label{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:14px 8px 8px}
+  nav.side button{
+    width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--muted);
+    padding:10px 12px;border-radius:10px;font-weight:700;font-size:.92rem;cursor:pointer;margin-bottom:3px;
+    display:flex;align-items:center;gap:10px;min-height:44px;
+  }
+  nav.side button svg{flex:none}
+  nav.side button:hover{color:var(--txt);background:var(--panel)}
+  nav.side button.active{color:#fff;background:linear-gradient(135deg,rgba(153,69,255,.32),rgba(109,40,217,.18));border-color:rgba(153,69,255,.45)}
+  main{padding:22px 22px 60px;min-width:0}
+  .view{display:none}
+  .view.active{display:block}
+  h1{font-size:1.45rem;margin:0 0 4px;font-weight:800}
+  h2{font-size:1.08rem;margin:0 0 10px;font-weight:800}
+  .view-head{margin-bottom:18px}
+  .view-head p{margin:0;color:var(--muted);max-width:70ch}
+
+  .risk-banner{
+    border:1px solid rgba(255,184,77,.45);background:linear-gradient(135deg,rgba(255,184,77,.10),rgba(255,92,122,.06));
+    border-radius:var(--radius);padding:14px 16px;margin-bottom:18px;font-size:.9rem;
+  }
+  .risk-banner strong{color:var(--amber)}
+
+  .grid{display:grid;gap:14px}
+  .grid.cols4{grid-template-columns:repeat(4,1fr)}
+  .grid.cols3{grid-template-columns:repeat(3,1fr)}
+  .grid.cols2{grid-template-columns:repeat(2,1fr)}
+  .card{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px;
+  }
+  .card .k{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+  .card .v{font-family:var(--mono);font-size:1.35rem;font-weight:600;line-height:1.15}
+  .card .sub{font-size:.82rem;color:var(--muted);margin-top:4px}
+  .progress{height:10px;border-radius:99px;background:#241543;overflow:hidden;margin-top:10px}
+  .progress > div{height:100%;background:linear-gradient(90deg,var(--purple),var(--green));border-radius:99px;transition:width .4s}
+
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th{ text-align:left;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:9px 10px;border-bottom:1px solid var(--line)}
+  td{padding:10px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+  tr.rowlink{cursor:pointer}
+  tr.rowlink:hover td{background:rgba(153,69,255,.06)}
+  tr.selected td{background:rgba(153,69,255,.12)}
+  .coin-name{font-weight:800}
+  .coin-sym{color:var(--muted);font-size:.8rem}
+  .score-badge{font-family:var(--mono);font-weight:600;border-radius:8px;padding:3px 9px;font-size:.82rem;display:inline-block}
+  .score-hi{background:rgba(20,241,149,.14);color:var(--green);border:1px solid rgba(20,241,149,.35)}
+  .score-mid{background:rgba(255,184,77,.12);color:var(--amber);border:1px solid rgba(255,184,77,.35)}
+  .score-lo{background:rgba(255,92,122,.10);color:var(--red);border:1px solid rgba(255,92,122,.3)}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.76rem;color:var(--muted);font-family:var(--mono)}
+  .pill.on{border-color:rgba(20,241,149,.5);color:var(--green)}
+  .pill.off{border-color:rgba(255,92,122,.4);color:var(--red)}
+
+  .bar-row{display:grid;grid-template-columns:130px 1fr 64px;gap:10px;align-items:center;margin:9px 0;font-size:.87rem}
+  .bar{height:8px;background:#241543;border-radius:99px;overflow:hidden}
+  .bar > div{height:100%;background:linear-gradient(90deg,var(--violet),var(--purple2));border-radius:99px}
+  .bar-row .val{font-family:var(--mono);text-align:right;font-size:.83rem}
+
+  .log{
+    background:#07030d;border:1px solid var(--line-soft);border-radius:var(--radius);
+    font-family:var(--mono);font-size:.78rem;padding:12px 14px;height:230px;overflow:auto;white-space:pre-wrap;word-break:break-word;
+  }
+  .log .t{color:var(--faint)}
+  .empty{border:1px dashed var(--line);border-radius:var(--radius);padding:26px;text-align:center;color:var(--muted)}
+
+  .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .field label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+  .field input,.field select{
+    width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--txt);
+    padding:9px 12px;font-family:var(--mono);font-size:.95rem;
+  }
+  .field input:focus,.field select:focus{outline:2px solid rgba(153,69,255,.55);border-color:var(--purple)}
+  .field .hint{font-size:.76rem;color:var(--faint);margin-top:5px}
+  .switch-row{display:flex;align-items:center;gap:12px;padding:12px 0}
+  .switch{position:relative;width:52px;height:30px;flex:none}
+  .switch input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+  .switch .track{position:absolute;inset:0;background:#2a1a4d;border-radius:99px;border:1px solid var(--line);transition:background .15s}
+  .switch .track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#8d7cc0;transition:all .15s}
+  .switch input:checked + .track{background:rgba(153,69,255,.5)}
+  .switch input:checked + .track::after{left:25px;background:#fff;box-shadow:0 0 10px rgba(153,69,255,.8)}
+  .switch input:focus-visible + .track{outline:2px solid var(--purple2)}
+
+  .rule{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-soft);align-items:flex-start}
+  .rule:last-child{border-bottom:none}
+  .rule .ic{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(20,241,149,.12);color:var(--green);border:1px solid rgba(20,241,149,.3);font-weight:800;font-size:.8rem}
+  .rule.warn .ic{background:rgba(255,184,77,.12);color:var(--amber);border-color:rgba(255,184,77,.35)}
+  .rule b{display:block}
+  .rule span{color:var(--muted);font-size:.87rem}
+
+  .steps{counter-reset:st;display:grid;gap:12px}
+  .steps li{list-style:none;position:relative;padding-left:44px}
+  .steps{padding:0;margin:0}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--violet));display:grid;place-items:center;font-weight:800;font-size:.85rem;color:#fff}
+  code{font-family:var(--mono);background:#241543;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.83em}
+
+  .modal-wrap{position:fixed;inset:0;background:rgba(4,2,10,.75);display:none;place-items:center;z-index:60;padding:16px}
+  .modal-wrap.open{display:grid}
+  .modal{background:var(--panel2);border:1px solid var(--purple);border-radius:16px;max-width:480px;width:100%;padding:22px;box-shadow:0 0 40px rgba(153,69,255,.35)}
+  .modal h2{margin-top:0}
+  .modal .row-btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--panel2);border:1px solid var(--purple);color:var(--txt);border-radius:12px;padding:11px 18px;font-size:.88rem;opacity:0;pointer-events:none;transition:all .25s;z-index:70;max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:960px){
+    .grid.cols4{grid-template-columns:repeat(2,1fr)}
+    .grid.cols3{grid-template-columns:1fr}
+    .grid.cols2{grid-template-columns:1fr}
+    .form-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .shell{grid-template-columns:1fr}
+    nav.side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line-soft);padding:12px;display:flex;flex-wrap:wrap;gap:6px}
+    nav.side .nav-label{width:100%;margin:6px 4px 2px}
+    nav.side button{width:auto;padding:9px 13px}
+    main{padding:18px 14px 50px}
+    .table-wrap{overflow-x:auto}
+    .bar-row{grid-template-columns:100px 1fr 54px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="dot" id="statusDot"></span> Phantom Bot Real <span class="pill" id="modePill">HTML único</span></div>
+  <div class="spacer"></div>
+  <div class="wallet-box">
+    <span class="wallet-bal" id="walletBal"></span>
+    <span class="wallet-addr" id="walletAddr" style="display:none"></span>
+    <button class="btn primary" id="btnConnect">Conectar Phantom</button>
+    <button class="btn ghost sm" id="btnDisconnect" style="display:none">Desconectar</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="side" id="sideNav" aria-label="Menu do bot">
+    <div class="nav-label">Agentes</div>
+    <button data-view="overview" class="active">Visão Geral</button>
+    <button data-view="scanner">Scanner</button>
+    <button data-view="analista">Analista</button>
+    <button data-view="trader">Trader</button>
+    <button data-view="risco">Gestor de Risco</button>
+    <div class="nav-label">Painel</div>
+    <button data-view="radar">Radar de Moedas</button>
+    <button data-view="banca">Banca &amp; P&amp;L</button>
+    <button data-view="historico">Histórico</button>
+    <button data-view="config">Configurações</button>
+    <div class="nav-label">Publicar</div>
+    <button data-view="github">GitHub Pages</button>
+  </nav>
+
+  <main>
+    <div class="risk-banner">
+      <strong>Aviso de risco:</strong> meme coins da pump.fun são extremamente voláteis e a maioria vai a zero.
+      Você pode perder <strong>todos os 0,0059 SOL</strong> da banca. Com entrada de 0,002 SOL, o atrito
+      (aluguel da conta do token + taxas de rede e da DEX) é de <strong>~23% por trade</strong> — a moeda precisa
+      subir isso só para empatar. Este painel <strong>nunca</strong> pede seed ou chave privada: a conexão é só pelo
+      provider oficial da Phantom no navegador (<span class="mono">window.solana</span>) e toda transação é assinada por você na Phantom.
+    </div>
+
+    <!-- ============ VISÃO GERAL ============ -->
+    <section class="view active" id="view-overview">
+      <div class="view-head">
+        <h1>Visão Geral</h1>
+        <p>Resumo da banca, da posição aberta e da atividade dos agentes. O bot começa desligado — nada executa até você ligar no Trader.</p>
+      </div>
+      <div class="grid cols4">
+        <div class="card"><div class="k">Banca atual</div><div class="v" id="ovBanca">0,0059 SOL</div><div class="sub">Banca configurada do bot</div></div>
+        <div class="card"><div class="k">Meta</div><div class="v" id="ovMeta">0,25 SOL</div><div class="sub" id="ovMetaSub">Faltam 0,2441 SOL</div><div class="progress"><div id="ovMetaBar" style="width:2%"></div></div></div>
+        <div class="card"><div class="k">P&amp;L total</div><div class="v" id="ovPnl">0,0000 SOL</div><div class="sub" id="ovTrades">0 trades fechados</div></div>
+        <div class="card"><div class="k">Bot</div><div class="v" id="ovBot" style="font-size:1.05rem;padding-top:6px">Desligado</div><div class="sub" id="ovPosSub">Sem posição aberta</div></div>
+      </div>
+      <div class="grid cols2" style="margin-top:14px">
+        <div class="card">
+          <h2>Posição aberta</h2>
+          <div id="ovPosition"><p class="muted" style="margin:0">Nenhuma posição aberta. Escolha uma moeda no Radar e abra pelo Trader.</p></div>
+        </div>
+        <div class="card">
+          <h2>Configuração ativa</h2>
+          <div id="ovConfig" class="mono small" style="line-height:1.9"></div>
+          <button class="btn sm" data-goto="config" style="margin-top:10px">Editar configuração</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h2>Log dos agentes</h2>
+        <div class="log" id="mainLog" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ SCANNER ============ -->
+    <section class="view" id="view-scanner">
+      <div class="view-head">
+        <h1>Scanner</h1>
+        <p>Varre pares novos da Solana na DexScreener e aplica os filtros da sua configuração: score mínimo, teto de liquidez e idade mínima. Quem passa vai para o Analista.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+          <button class="btn primary" id="btnScan">Varrer agora</button>
+          <span class="pill" id="scanStatus">Aguardando varredura</span>
+          <span class="small muted" id="scanUpdated"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Moeda</th><th>Score</th><th>Preço</th><th>Liquidez</th><th>Vol. 24h</th><th>1h</th><th>Idade</th><th></th></tr></thead>
+            <tbody id="scanBody"><tr><td colspan="8" class="muted">Nenhuma varredura ainda. Clique em “Varrer agora”.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ANALISTA ============ -->
+    <section class="view" id="view-analista">
+      <div class="view-head">
+        <h1>Analista</h1>
+        <p>Quebra o score da moeda selecionada em fatores. O score é uma heurística deste painel (liquidez, volume, momento, atividade e idade) — não é garantia de nada.</p>
+      </div>
+      <div id="analistaEmpty" class="empty">Selecione uma moeda no Scanner ou no Radar para ver a análise.</div>
+      <div id="analistaBody" style="display:none">
+        <div class="grid cols2">
+          <div class="card">
+            <h2 id="anName">—</h2>
+            <div class="mono small muted" id="anAddr" style="word-break:break-all"></div>
+            <div style="margin:14px 0" id="anBars"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <span class="score-badge score-mid" id="anScore">Score —</span>
+              <span class="pill" id="anVerdict">—</span>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Dados do par</h2>
+            <div class="mono small" id="anStats" style="line-height:2"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+              <a class="btn sm" id="anDex" href="#" target="_blank" rel="noopener">Abrir na DexScreener</a>
+              <button class="btn primary sm" id="anGoTrader">Montar ticket no Trader</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRADER ============ -->
+    <section class="view" id="view-trader">
+      <div class="view-head">
+        <h1>Trader</h1>
+        <p>Executa via Jupiter usando a Phantom conectada. Cada swap abre a Phantom para você assinar — a chave nunca sai da sua carteira. Uma posição por vez.</p>
+      </div>
+      <div class="grid cols2">
+        <div class="card">
+          <h2>Ticket de compra</h2>
+          <div id="ticketBody"><p class="muted" style="margin:0">Selecione uma moeda no Scanner/Radar para montar o ticket.</p></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+            <button class="btn green" id="btnBuy" disabled>Comprar e assinar na Phantom</button>
+          </div>
+          <p class="small muted" style="margin-bottom:0">Slippage de 15% (padrão pump.fun). Moedas ainda na bonding curve sem rota na Jupiter retornam erro — nesse caso o ticket é descartado e o motivo aparece no log.</p>
+        </div>
+        <div class="card">
+          <h2>Posição &amp; saída</h2>
+          <div id="traderPosition"><p class="muted" style="margin:0">Sem posição aberta.</p></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+            <button class="btn danger" id="btnSell" disabled>Vender tudo e assinar</button>
+            <button class="btn sm" id="btnRefreshPos" disabled>Atualizar preço</button>
+          </div>
+          <div class="switch-row">
+            <label class="switch"><input type="checkbox" id="autoToggle" /><span class="track"></span></label>
+            <div>
+              <b>Modo automático</b> <span class="pill off" id="autoPill">Desligado</span>
+              <div class="small muted">Ligado: o bot varre a cada 60s, compra a primeira moeda com score ≥ mínimo (se não houver posição) e vende sozinho ao bater o alvo de +100% ou o stop de −35%. Cada swap ainda pode pedir sua aprovação na Phantom.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RISCO ============ -->
+    <section class="view" id="view-risco">
+      <div class="view-head">
+        <h1>Gestor de Risco</h1>
+        <p>Regras duras que o Scanner e o Trader obedecem. Elas são verificadas antes de qualquer compra.</p>
+      </div>
+      <div class="card" id="riskRules"></div>
+      <div class="card" style="margin-top:14px">
+        <h2>A conta do atrito (entrada de <span id="riskEntryLbl">0,002</span> SOL)</h2>
+        <div class="mono small" style="line-height:2" id="riskMath"></div>
+      </div>
+    </section>
+
+    <!-- ============ RADAR ============ -->
+    <section class="view" id="view-radar">
+      <div class="view-head">
+        <h1>Radar de Moedas</h1>
+        <p>Feed ao vivo da DexScreener (Solana): pares recentes ordenados por score. Toque numa moeda para analisar. Dados externos — confira sempre o par na DexScreener antes de operar.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+          <button class="btn primary" id="btnRadar">Atualizar radar</button>
+          <label class="small muted" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="radarPassOnly" style="width:20px;height:20px" /> Só quem passa nos filtros</label>
+          <span class="small muted" id="radarUpdated"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Moeda</th><th>Score</th><th>Preço (USD)</th><th>Liquidez</th><th>Vol. 24h</th><th>Txns 24h</th><th>24h</th><th></th></tr></thead>
+            <tbody id="radarBody"><tr><td colspan="8" class="muted">Clique em “Atualizar radar” para buscar os pares atuais.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BANCA ============ -->
+    <section class="view" id="view-banca">
+      <div class="view-head">
+        <h1>Banca &amp; P&amp;L</h1>
+        <p>A banca é o valor que você separou para o bot (não é o saldo total da wallet). O P&amp;L é calculado pelos trades fechados registrados neste navegador.</p>
+      </div>
+      <div class="grid cols4">
+        <div class="card"><div class="k">Banca inicial</div><div class="v" id="bkStart">0,0059 SOL</div><div class="sub">Configurada por você</div></div>
+        <div class="card"><div class="k">Banca atual</div><div class="v" id="bkNow">0,0059 SOL</div><div class="sub" id="bkNowSub">Sem trades fechados</div></div>
+        <div class="card"><div class="k">P&amp;L realizado</div><div class="v" id="bkPnl">0,0000 SOL</div><div class="sub" id="bkWin">Win rate —</div></div>
+        <div class="card"><div class="k">Saldo on-chain</div><div class="v" id="bkChain" style="font-size:1.05rem;padding-top:6px">Wallet desconectada</div><div class="sub">Lido da rede Solana</div></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h2>Progresso até a meta de <span id="bkGoalLbl">0,25 SOL</span></h2>
+        <div class="progress"><div id="bkBar" style="width:2%"></div></div>
+        <p class="small muted" id="bkGoalSub" style="margin-bottom:0"></p>
+      </div>
+    </section>
+
+    <!-- ============ HISTÓRICO ============ -->
+    <section class="view" id="view-historico">
+      <div class="view-head">
+        <h1>Histórico</h1>
+        <p>Trades fechados registrados neste navegador (localStorage). Exporta em JSON para você guardar fora daqui.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+          <button class="btn sm" id="btnExport">Exportar JSON</button>
+          <button class="btn danger sm" id="btnClearHist">Apagar histórico</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Data</th><th>Moeda</th><th>Entrada</th><th>Saída</th><th>Resultado</th><th>Motivo</th><th>Tx</th></tr></thead>
+            <tbody id="histBody"><tr><td colspan="7" class="muted">Nenhum trade fechado ainda.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONFIG ============ -->
+    <section class="view" id="view-config">
+      <div class="view-head">
+        <h1>Configurações</h1>
+        <p>Salvas neste navegador (localStorage) e aplicadas na hora ao Scanner, Trader e Gestor de Risco. Nada disso sai do seu navegador.</p>
+      </div>
+      <form class="card" id="configForm">
+        <div class="form-grid">
+          <div class="field"><label for="cfgEntry">Entrada por trade (SOL)</label><input id="cfgEntry" type="number" step="0.0001" min="0.0005" max="1" /><div class="hint">Padrão: 0,002 SOL</div></div>
+          <div class="field"><label for="cfgBankroll">Banca (SOL)</label><input id="cfgBankroll" type="number" step="0.0001" min="0.001" max="100" /><div class="hint">Padrão: 0,0059 SOL — valor que você topa perder</div></div>
+          <div class="field"><label for="cfgTarget">Alvo de lucro (%)</label><input id="cfgTarget" type="number" step="1" min="10" max="1000" /><div class="hint">Padrão: 100 — vender só quando dobrar</div></div>
+          <div class="field"><label for="cfgStop">Stop loss (%)</label><input id="cfgStop" type="number" step="1" min="5" max="90" /><div class="hint">Padrão: 35 — vende ao cair 35%</div></div>
+          <div class="field"><label for="cfgScore">Score mínimo</label><input id="cfgScore" type="number" step="1" min="0" max="100" /><div class="hint">Padrão: 65</div></div>
+          <div class="field"><label for="cfgLiq">Teto de liquidez (USD)</label><input id="cfgLiq" type="number" step="500" min="1000" max="10000000" /><div class="hint">Padrão: 50000 — ignora pares acima disso</div></div>
+          <div class="field"><label for="cfgGoal">Meta de banca (SOL)</label><input id="cfgGoal" type="number" step="0.01" min="0.01" max="1000" /><div class="hint">Padrão: 0,25 SOL</div></div>
+          <div class="field"><label for="cfgMaxPos">Posições simultâneas</label><input id="cfgMaxPos" type="number" step="1" min="1" max="1" /><div class="hint">Travado em 1 nesta estratégia</div></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+          <button type="submit" class="btn primary">Salvar configuração</button>
+          <button type="button" class="btn" id="btnResetCfg">Voltar ao padrão</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ GITHUB ============ -->
+    <section class="view" id="view-github">
+      <div class="view-head">
+        <h1>Publicar no GitHub Pages</h1>
+        <p>Este painel é um arquivo HTML único, sem servidor. Baixe o arquivo, suba num repositório e ligue o Pages — a Phantom conecta direto no navegador de quem abrir.</p>
+      </div>
+      <div class="card">
+        <ol class="steps">
+          <li><b>Baixe o arquivo</b> com o botão abaixo e renomeie para <code>index.html</code> se precisar.</li>
+          <li><b>Crie um repositório</b> no GitHub (ex.: <code>phantom-bot-real</code>) e faça upload do <code>index.html</code>.</li>
+          <li><b>Ative o Pages:</b> Settings → Pages → Source: <i>Deploy from a branch</i> → branch <code>main</code>, pasta <code>/ (root)</code> → Save.</li>
+          <li><b>Abra o endereço</b> <code>https://seu-usuario.github.io/phantom-bot-real/</code> num navegador com a extensão Phantom instalada.</li>
+          <li><b>Conecte a wallet dedicada</b> do bot (só com a banca que você topa perder) e confira o saldo on-chain antes de ligar qualquer coisa.</li>
+        </ol>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+          <button class="btn primary" id="btnDownload">Baixar este HTML</button>
+        </div>
+        <p class="small muted">A configuração e o histórico ficam salvos no navegador de quem abrir a página (localStorage) — não vão para o GitHub nem para nenhum servidor.</p>
+      </div>
+    </section>
+  </main>
 </div>
 
-<div class="card row">
- <label class="mu">Valor por compra (SOL) <input id="sz" type="number" step="0.005" min="0.005" value="0.01"></label>
- <label class="mu">Máx. posições <input id="mp" type="number" min="1" max="5" value="2"></label>
- <label class="mu" style="width:100%">Endereço RPC (opcional, recomendado) <input id="rp" type="text" placeholder="https://mainnet.helius-rpc.com/?api-key=..." style="width:100%;margin-top:4px"></label>
+<!-- modal de confirmação -->
+<div class="modal-wrap" id="modalWrap" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h2 id="modalTitle">Confirmar</h2>
+    <div id="modalBody" class="small" style="line-height:1.65"></div>
+    <div class="row-btns">
+      <button class="btn primary" id="modalOk">Confirmar</button>
+      <button class="btn" id="modalCancel">Cancelar</button>
+    </div>
+  </div>
 </div>
+<div class="toast" id="toast"></div>
 
-<div class="card"><h2>Modo automático</h2>
- <div class="mu" id="bw">A Phantom não assina sozinha, então o automático usa uma carteira só do bot, guardada neste navegador. Envie só o que aceita perder.</div>
- <div class="row" style="margin-top:8px"><button id="bc">Criar carteira do bot</button><button id="ba" class="p" style="display:none">Ligar automático</button><button id="br" style="display:none">Devolver SOL à Phantom</button></div>
-</div>
-<div class="card"><h2>Minhas posições</h2><div id="ps" class="mu">Nenhuma posição aberta.</div></div>
-<div class="card"><h2>Oportunidades <span class="mu" id="sc"></span></h2><div id="cd" class="mu">Conecte a carteira para começar a varredura.</div></div>
-<div class="card"><h2>Registro</h2><div id="log"></div></div>
-<p class="mu">Memecoins novas perdem dinheiro com frequência. Use só valores que você aceita perder. As regras de saída são alertas: a venda só acontece quando você toca em vender.</p>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.95.3/lib/index.iife.min.js"></script>
 <script>
-const $=id=>document.getElementById(id),WSOL="So11111111111111111111111111111111111111112",
-JUP="https://lite-api.jup.ag/swap/v1",RPCS=["https://solana-rpc.publicnode.com","https://api.mainnet-beta.solana.com"];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let prov=null,pk=null,cand=[],seen={},busy=false,pos=[],bkp=null,bpk=null,auto=false,begun=false,buys=[],startEq=0;
-try{const k=localStorage.getItem("bk");if(k){bkp=solanaWeb3.Keypair.fromSecretKey(Uint8Array.from(JSON.parse(k)));bpk=bkp.publicKey.toString()}}catch(e){}
-try{pos=JSON.parse(localStorage.getItem("pos")||"[]")}catch(e){}
-const save=()=>{try{localStorage.setItem("pos",JSON.stringify(pos))}catch(e){}};
-const say=(m,c)=>{const p=document.createElement("p");p.className=c||"";p.textContent=new Date().toLocaleTimeString()+" "+m;$("log").prepend(p)};
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function rpc(method,params){
- const mine=localStorage.getItem("rpc"),list=(mine?[mine]:[]).concat(RPCS);let last;
- for(const u of list){try{const r=await(await fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})})).json();if(r.error)throw new Error(r.error.message);return r.result}catch(e){last=e}}
- throw last}
-async function tokBal(m,a){const r=await rpc("getTokenAccountsByOwner",[a?bpk:pk,{mint:m},{encoding:"jsonParsed"}]);return r.value.reduce((a,x)=>a+BigInt(x.account.data.parsed.info.tokenAmount.amount),0n)}
-async function jq(i,o,amt,slip){const r=await fetch(`${JUP}/quote?inputMint=${i}&outputMint=${o}&amount=${amt}&slippageBps=${slip}`);if(!r.ok)throw new Error("sem rota de negociação");return r.json()}
-async function trade(q,a){
- const r=await fetch(`${JUP}/swap`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({quoteResponse:q,userPublicKey:a?bpk:pk,wrapAndUnwrapSol:true,dynamicComputeUnitLimit:true,prioritizationFeeLamports:{priorityLevelWithMaxLamports:{maxLamports:100000,priorityLevel:"high"}}})});
- if(!r.ok)throw new Error("não consegui montar a transação");
- const tx=solanaWeb3.VersionedTransaction.deserialize(Uint8Array.from(atob((await r.json()).swapTransaction),c=>c.charCodeAt(0)));
- let signature;if(a){tx.sign([bkp]);signature=await rpc("sendTransaction",[btoa(String.fromCharCode(...tx.serialize())),{encoding:"base64",maxRetries:3}])}else signature=(await prov.signAndSendTransaction(tx)).signature;
- for(let i=0;i<30;i++){await sleep(1500);const s=(await rpc("getSignatureStatuses",[[signature]])).value[0];
-  if(s&&s.err)throw new Error("a transação falhou na rede");
-  if(s&&["confirmed","finalized"].includes(s.confirmationStatus))return signature}
- throw new Error("a transação não confirmou a tempo")}
-async function pairFor(m){try{const j=await(await fetch("https://api.dexscreener.com/latest/dex/tokens/"+m)).json();
- const ps=(j.pairs||[]).filter(p=>p.chainId==="solana"&&p.quoteToken.address===WSOL);
- return ps.sort((a,b)=>((b.liquidity||{}).usd||0)-((a.liquidity||{}).usd||0))[0]||null}catch(e){return null}}
-function good(p){const liq=(p.liquidity||{}).usd||0,mc=p.marketCap||p.fdv||0,age=(Date.now()-(p.pairCreatedAt||0))/6e4,pc=p.priceChange||{},tx=(p.txns||{}).m5||{},vol=(p.volume||{}).h1||0;
- if(liq>=15000&&mc>0&&mc<8e5&&age>=5&&age<=360&&(pc.m5||0)>3&&(pc.h1||0)>0&&(tx.buys||0)>(tx.sells||0)*1.2&&vol>=2e4)return 2;
- if(liq>=8000&&mc>0&&mc<1.5e6&&age>=5&&age<=720&&(pc.m5||0)>0&&(tx.buys||0)>=(tx.sells||0)&&vol>=5000)return 1;
- return 0}
-var lastN=0;
-async function scan(){
- if(!pk&&!bpk)return;$("sc").textContent="(varrendo…)";
- try{let all=[];
-  try{all=(await(await fetch("https://api.dexscreener.com/token-profiles/latest/v1")).json()).filter(x=>x.chainId==="solana").map(x=>x.tokenAddress)}catch(e){}
-  for(const u of ["recent","toptrending/5m"]){try{all=all.concat((await(await fetch("https://lite-api.jup.ag/tokens/v2/"+u+"?limit=40")).json()).map(t=>t.id))}catch(e){}}
-  const ms=[...new Set(all)].filter(m=>!(seen[m]&&Date.now()-seen[m]<9e5)).slice(0,40);
-  lastN=ms.length;
-  for(const m of ms){seen[m]=Date.now();const p=await pairFor(m),lv=p?good(p):0;if(lv&&!cand.some(c=>c.mint===m)&&!pos.some(x=>x.mint===m))
-   cand.unshift({mint:m,lv,pump:/pump/i.test(p.dexId||""),sym:p.baseToken.symbol,mc:p.marketCap||p.fdv,liq:p.liquidity.usd,m5:p.priceChange.m5,price:+p.priceNative,t:Date.now()})}
-  cand=cand.filter(c=>Date.now()-c.t<12e5).sort((a,b)=>b.lv-a.lv).slice(0,10)}catch(e){say("erro na varredura: "+e.message,"r")}
- $("sc").textContent=lastN?"(última varredura: "+lastN+" moedas novas)":"";render();autoBuy()}
-async function buy(i,a){
- if(busy)return;if(!a&&!pk)return say("Conecte a Phantom para comprar manualmente.","r");const c=cand[i],size=+$("sz").value||0.01;
- if(pos.length>=(+$("mp").value||2))return say("Limite de posições atingido.","r");
- busy=true;render();
- try{say("Checando rota de venda de "+c.sym+"…");
-  const q=await jq(WSOL,c.mint,Math.round(size*1e9),300),qs=await jq(c.mint,WSOL,q.outAmount,1000);
-  if(+qs.outAmount<size*1e9*.75)throw new Error("perda de ida e volta acima de 25%, pulei");
-  say(a?"Comprando "+c.sym+" (automático)…":"Aprove a compra na Phantom…");await trade(q,a);
-  await sleep(1500);const u=(await tokBal(c.mint,a)).toString();
-  const p=await pairFor(c.mint),e=p?+p.priceNative:c.price;
-  pos.push({mint:c.mint,sym:c.sym,e,pk:e,x:1,u,size,s30:false,liq0:(p&&p.liquidity?p.liquidity.usd:c.liq),t:Date.now(),alert:null,auto:!!a});
-  cand.splice(i,1);save();say("Comprou "+c.sym+" ("+size+" SOL)","g")}
- catch(e){say("Compra cancelada: "+e.message,"r")}
- busy=false;render()}
-async function sell(i,frac){
- if(busy)return;const p=pos[i];busy=true;render();
- try{const bal=await tokBal(p.mint,p.auto),amt=(bal*BigInt(Math.round(frac*100))/100n).toString();
-  if(amt==="0"){pos.splice(i,1);save();throw new Error("sem saldo dessa moeda, removi da lista")}
-  const q=await jq(p.mint,WSOL,amt,1000);say(p.auto?"Vendendo "+p.sym+" (automático)…":"Aprove a venda na Phantom…");await trade(q,p.auto);
-  const out=(+q.outAmount/1e9).toFixed(4);
-  if(frac>=1)pos.splice(i,1);else{p.s30=true;p.alert=null}
-  save();say("Vendeu "+Math.round(frac*100)+"% de "+p.sym+" por "+out+" SOL","g")}
- catch(e){say("Venda não concluída: "+e.message,"r")}
- busy=false;render()}
-async function watch(){
- for(const p of pos){const pr=await pairFor(p.mint);if(!pr){p.miss=(p.miss||0)+1;if(p.miss>=3)p.alert={why:"par sumiu, possível rug",frac:1};continue}
-  const price=+pr.priceNative,liq=(pr.liquidity||{}).usd||0;p.x=price/p.e;p.pk=Math.max(p.pk,price);let a=null;
-  if(liq<p.liq0*.65)a={why:"liquidez caiu, possível rug",frac:1};
-  else if(p.x<=.82)a={why:"stop de "+Math.round((p.x-1)*100)+"%",frac:1};
-  else if(!p.s30&&p.x>=2)a={why:"chegou em "+p.x.toFixed(1)+"x, realize 30%",frac:.3};
-  else if(p.x>1.15&&price<=p.pk*.75)a={why:"caiu 25% do topo",frac:1};
-  else if(Date.now()-p.t>3*36e5)a={why:"3 horas de posição",frac:1};
-  if(a&&!(p.alert&&p.alert.why===a.why)){say("Alerta em "+p.sym+": "+a.why,"r");navigator.vibrate&&navigator.vibrate([200,100,200])}
-  p.alert=a}
- save();render();const j=pos.findIndex(p=>p.auto&&p.alert);if(j>=0&&!busy)sell(j,pos[j].alert.frac)}
-function render(){
- $("ps").innerHTML=pos.length?pos.map((p,i)=>`<div class="it"><div class="row"><b>${esc(p.sym)}</b><span class="${p.x>=1?"g":"r"}">${p.x.toFixed(2)}x · ${(p.size*p.x).toFixed(4)} SOL</span></div>
-  ${p.alert?`<div class="row" style="margin-top:6px"><span class="r">${esc(p.alert.why)}</span><button class="w" data-s="${i}" data-f="${p.alert.frac}" ${busy?"disabled":""}>Vender ${Math.round(p.alert.frac*100)}%</button></div>`:""}
-  <div style="margin-top:6px"><button data-s="${i}" data-f="1" ${busy?"disabled":""}>Vender tudo</button></div></div>`).join(""):"Nenhuma posição aberta.";
- $("cd").innerHTML=cand.length?cand.map((c,i)=>`<div class="it"><div class="row"><span><b>${esc(c.sym)}</b>${c.pump?' <span class="mu">pump.fun</span>':""}${c.lv===2?"":' <span class="mu">(filtro leve, mais arriscado)</span>'}</span><button class="p" data-b="${i}" ${busy?"disabled":""}>Comprar ${+$("sz").value||0.01} SOL</button></div>
-  <div class="mu">mcap $${Math.round(c.mc/1000)}K · liquidez $${Math.round(c.liq/1000)}K · ${c.m5>0?"+":""}${c.m5}% em 5 min</div></div>`).join(""):(pk?"Nenhuma moeda passou nos filtros agora. A varredura repete a cada 30 segundos.":"Conecte a carteira para começar a varredura.")}
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
- if(b.dataset.b!==undefined)buy(+b.dataset.b);if(b.dataset.s!==undefined)sell(+b.dataset.s,+b.dataset.f)});
-$("cw").onclick=async()=>{
- prov=(window.phantom&&window.phantom.solana)||window.solana;
- if(!prov||!prov.isPhantom){$("dl").style.display="block";$("dla").href="https://phantom.app/ul/browse/"+encodeURIComponent(location.href)+"?ref="+encodeURIComponent(location.origin);return}
- try{const r=await prov.connect();pk=r.publicKey.toString();
-  let bal="";try{bal=" · "+((await rpc("getBalance",[pk])).value/1e9).toFixed(4)+" SOL"}catch(e){say("Não consegui ler o saldo (RPC bloqueado). Cole um endereço RPC no campo acima.","r")}
-  $("w").textContent=pk.slice(0,4)+"…"+pk.slice(-4)+bal;$("cw").style.display="none";
-  say("Carteira conectada.","g");begin()}
- catch(e){say("Não conectou: "+e.message,"r")}};
-try{$("rp").value=localStorage.getItem("rpc")||""}catch(e){}
-$("rp").onchange=()=>{try{localStorage.setItem("rpc",$("rp").value.trim())}catch(e){}};
-async function bBal(){return (await rpc("getBalance",[bpk])).value/1e9}
-async function refB(){if(!bpk)return;$("bc").style.display="none";$("ba").style.display="";$("br").style.display="";
- try{$("bw").textContent="Carteira do bot: "+bpk+" · "+(await bBal()).toFixed(4)+" SOL. Para dar saldo, use Enviar na Phantom para este endereço. Envie só o que aceita perder."}catch(e){}}
-async function autoBuy(){
- if(!auto||busy||!bpk)return;
- try{const b=await bBal(),size=+$("sz").value||0.01,open=pos.filter(p=>p.auto),eq=b+open.reduce((t,p)=>t+p.size*p.x,0);
-  if(eq<=startEq*.7){auto=false;$("ba").textContent="Ligar automático";return say("Perda de 30% atingida. Automático desligado.","r")}
-  buys=buys.filter(t=>Date.now()-t<36e5);
-  if(open.length>=(+$("mp").value||2)||buys.length>=6||b<size+0.01)return;
-  const i=cand.findIndex(c=>!pos.some(p=>p.mint===c.mint));
-  if(i<0)return;buys.push(Date.now());await buy(i,true)}catch(e){say("Automático: "+e.message,"r")}}
-$("bc").onclick=()=>{try{const k=solanaWeb3.Keypair.generate();localStorage.setItem("bk",JSON.stringify(Array.from(k.secretKey)));bkp=k;bpk=k.publicKey.toString();say("Carteira do bot criada.","g");refB();begin()}catch(e){say("Não consegui criar a carteira: "+e.message,"r")}};
-$("ba").onclick=async()=>{
- if(auto){auto=false;$("ba").textContent="Ligar automático";return say("Automático desligado.")}
- try{startEq=await bBal()+pos.filter(p=>p.auto).reduce((t,p)=>t+p.size*p.x,0)}catch(e){return say("Não consegui ler o saldo: "+e.message,"r")}
- if(startEq<0.02)return say("Envie pelo menos 0,02 SOL para a carteira do bot antes de ligar.","r");
- auto=true;$("ba").textContent="Desligar automático";say("Automático ligado. Mantenha esta página aberta.","g");autoBuy()};
-$("br").onclick=async()=>{
- if(!pk)return say("Conecte a Phantom para receber o SOL de volta.","r");if(busy)return;
- try{const lam=(await rpc("getBalance",[bpk])).value-10000;if(lam<=0)throw new Error("sem saldo");
-  const bh=(await rpc("getLatestBlockhash",[{commitment:"finalized"}])).value.blockhash;
-  const m=new solanaWeb3.TransactionMessage({payerKey:bkp.publicKey,recentBlockhash:bh,instructions:[solanaWeb3.SystemProgram.transfer({fromPubkey:bkp.publicKey,toPubkey:new solanaWeb3.PublicKey(pk),lamports:lam})]}).compileToV0Message();
-  const tx=new solanaWeb3.VersionedTransaction(m);tx.sign([bkp]);
-  await rpc("sendTransaction",[btoa(String.fromCharCode(...tx.serialize())),{encoding:"base64"}]);
-  say("Devolvi "+(lam/1e9).toFixed(4)+" SOL para a Phantom.","g");refB()}catch(e){say("Não consegui devolver: "+e.message,"r")}};
-function begin(){if(begun)return;begun=true;scan();setInterval(scan,30000);setInterval(watch,10000);setInterval(refB,60000)}
-refB();if(bpk)begin();
-render();
-</script></body></html>
+(function(){
+"use strict";
+var LS_KEY = "phantomBotRealHtml.v1";
+var SOL_MINT = "So11111111111111111111111111111111111111112";
+var DEFAULTS = { entry:0.002, bankroll:0.0059, target:100, stop:35, minScore:65, liqCap:50000, goal:0.25, maxPos:1 };
+
+var state = {
+  cfg: Object.assign({}, DEFAULTS),
+  wallet: null,          // endereço público (string) ou null
+  chainBalance: null,    // SOL on-chain
+  coins: [],             // último radar/scan
+  selected: null,        // moeda selecionada (objeto)
+  position: null,        // {mint,symbol,name,entrySol,tokenAmount,entryPriceUsd,openedAt,buyTx}
+  history: [],           // trades fechados
+  auto: false,
+  botOn: false,
+  logs: []
+};
+
+function save(){
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      cfg: state.cfg, history: state.history, position: state.position,
+      auto: state.auto, wallet: state.wallet
+    }));
+  }catch(e){}
+}
+function load(){
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if(!raw) return;
+    var d = JSON.parse(raw);
+    if(d.cfg) state.cfg = Object.assign({}, DEFAULTS, d.cfg);
+    if(Array.isArray(d.history)) state.history = d.history;
+    if(d.position) state.position = d.position;
+    if(typeof d.auto === "boolean") state.auto = d.auto;
+    if(d.wallet) state.wallet = d.wallet;
+  }catch(e){}
+}
+
+/* ---------- utils ---------- */
+function $(id){ return document.getElementById(id); }
+function fmtSol(n, dec){ return (Number(n)||0).toLocaleString("pt-BR",{minimumFractionDigits:(dec==null?4:dec), maximumFractionDigits:(dec==null?4:dec)}); }
+function fmtUsd(n){
+  n = Number(n)||0;
+  if(n >= 1000) return "$" + n.toLocaleString("en-US",{maximumFractionDigits:0});
+  if(n >= 1) return "$" + n.toFixed(2);
+  if(n >= 0.01) return "$" + n.toFixed(4);
+  return "$" + n.toPrecision(2);
+}
+function fmtPct(n){ n = Number(n)||0; return (n>0?"+":"") + n.toFixed(1) + "%"; }
+function shortAddr(a){ return a ? a.slice(0,4) + "…" + a.slice(-4) : ""; }
+function ageStr(ts){
+  if(!ts) return "—";
+  var mins = Math.max(0, (Date.now()-ts)/60000);
+  if(mins < 60) return Math.floor(mins) + "min";
+  if(mins < 1440) return Math.floor(mins/60) + "h";
+  return Math.floor(mins/1440) + "d";
+}
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  setTimeout(function(){ t.classList.remove("show"); }, 3400);
+}
+function log(agent, msg){
+  var line = { t: new Date(), agent: agent, msg: msg };
+  state.logs.push(line); if(state.logs.length > 200) state.logs.shift();
+  var el = $("mainLog"); if(!el) return;
+  var div = document.createElement("div");
+  div.innerHTML = '<span class="t">' + line.t.toLocaleTimeString("pt-BR") + '</span> <b style="color:#ab9ff2">[' + esc(agent) + ']</b> ' + esc(msg);
+  el.appendChild(div); el.scrollTop = el.scrollHeight;
+}
+function confirmModal(title, bodyHtml){
+  return new Promise(function(resolve){
+    $("modalTitle").textContent = title;
+    $("modalBody").innerHTML = bodyHtml;
+    $("modalWrap").classList.add("open");
+    function done(v){
+      $("modalWrap").classList.remove("open");
+      $("modalOk").onclick = null; $("modalCancel").onclick = null;
+      resolve(v);
+    }
+    $("modalOk").onclick = function(){ done(true); };
+    $("modalCancel").onclick = function(){ done(false); };
+  });
+}
+
+/* ---------- navegação ---------- */
+function goto(view){
+  var btns = document.querySelectorAll("#sideNav button[data-view]");
+  btns.forEach(function(b){ b.classList.toggle("active", b.dataset.view === view); });
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-" + view); });
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#sideNav button[data-view]").forEach(function(b){
+  b.addEventListener("click", function(){ goto(b.dataset.view); });
+});
+document.querySelectorAll("[data-goto]").forEach(function(b){
+  b.addEventListener("click", function(){ goto(b.dataset.goto); });
+});
+
+/* ---------- wallet Phantom ---------- */
+function getProvider(){
+  if(window.phantom && window.phantom.solana && window.phantom.solana.isPhantom) return window.phantom.solana;
+  if(window.solana && window.solana.isPhantom) return window.solana;
+  return null;
+}
+function renderWallet(){
+  var connected = !!state.wallet;
+  $("btnConnect").style.display = connected ? "none" : "";
+  $("btnDisconnect").style.display = connected ? "" : "none";
+  $("walletAddr").style.display = connected ? "" : "none";
+  if(connected) $("walletAddr").textContent = shortAddr(state.wallet);
+  $("walletBal").textContent = (connected && state.chainBalance != null) ? fmtSol(state.chainBalance) + " SOL on-chain" : "";
+  $("statusDot").classList.toggle("on", connected);
+  $("bkChain").textContent = connected ? (state.chainBalance != null ? fmtSol(state.chainBalance) + " SOL" : "Lendo…") : "Wallet desconectada";
+  renderPosition();
+}
+async function refreshBalance(){
+  if(!state.wallet) return;
+  try{
+    if(typeof solanaWeb3 === "undefined") throw new Error("web3.js não carregou");
+    var conn = new solanaWeb3.Connection("https://api.mainnet-beta.solana.com", "confirmed");
+    var bal = await conn.getBalance(new solanaWeb3.PublicKey(state.wallet));
+    state.chainBalance = bal / 1e9;
+  }catch(e){
+    state.chainBalance = null;
+    log("Wallet", "Não consegui ler o saldo on-chain agora (" + e.message + ").");
+  }
+  renderWallet();
+}
+async function connectWallet(){
+  var provider = getProvider();
+  if(!provider){
+    await confirmModal("Phantom não encontrada",
+      "Este navegador não tem a Phantom instalada (provider <span class='mono'>window.solana</span> ausente).<br><br>" +
+      "Instale a extensão oficial em <b>phantom.app</b>, recarregue a página e conecte de novo. Nunca digite sua seed em nenhum site — a Phantom conecta só com o endereço público.");
+    window.open("https://phantom.app", "_blank", "noopener");
+    return;
+  }
+  try{
+    var resp = await provider.connect();
+    state.wallet = resp.publicKey.toString();
+    save();
+    log("Wallet", "Phantom conectada: " + state.wallet);
+    toast("Phantom conectada: " + shortAddr(state.wallet));
+    await refreshBalance();
+    maybeEnableTrade();
+  }catch(e){
+    log("Wallet", "Conexão recusada: " + e.message);
+    toast("Conexão recusada na Phantom.");
+  }
+}
+async function disconnectWallet(){
+  var provider = getProvider();
+  try{ if(provider) await provider.disconnect(); }catch(e){}
+  state.wallet = null; state.chainBalance = null; save();
+  log("Wallet", "Phantom desconectada.");
+  renderWallet(); maybeEnableTrade();
+}
+$("btnConnect").addEventListener("click", connectWallet);
+$("btnDisconnect").addEventListener("click", disconnectWallet);
+
+/* ---------- score ---------- */
+function scoreCoin(c){
+  var liq = c.liquidityUsd || 0, vol = c.volume24h || 0;
+  var txns = (c.txnsBuy24h||0) + (c.txnsSell24h||0);
+  var ch1 = c.change1h || 0, ch24 = c.change24h || 0;
+  var ageH = c.createdAt ? (Date.now()-c.createdAt)/3600000 : 999;
+  var f = {};
+  f.liquidez = liq <= 0 ? 0 : Math.min(25, Math.log10(liq) * 6);            // até 25
+  f.volume = vol <= 0 ? 0 : Math.min(25, Math.log10(vol) * 5.2);            // até 25
+  f.momento = Math.max(0, Math.min(20, 10 + ch1 * 0.9 + ch24 * 0.12));       // até 20
+  f.atividade = txns <= 0 ? 0 : Math.min(20, Math.log10(txns) * 6.4);        // até 20
+  f.idade = ageH < 0.25 ? 2 : ageH < 2 ? 6 : ageH < 24 ? 10 : 7;             // até 10
+  var total = Math.round(f.liquidez + f.volume + f.momento + f.atividade + f.idade);
+  return { total: Math.max(0, Math.min(100, total)), factors: f };
+}
+function passesFilters(c){
+  var s = scoreCoin(c).total;
+  return s >= state.cfg.minScore && (c.liquidityUsd||0) <= state.cfg.liqCap && (c.liquidityUsd||0) > 0;
+}
+function scoreBadge(score){
+  var cls = score >= state.cfg.minScore ? "score-hi" : score >= 40 ? "score-mid" : "score-lo";
+  return '<span class="score-badge ' + cls + '">' + score + '</span>';
+}
+
+/* ---------- radar / scanner (DexScreener) ---------- */
+async function fetchRadar(){
+  var urls = [
+    "https://api.dexscreener.com/latest/dex/search?q=pump",
+    "https://api.dexscreener.com/latest/dex/search?q=pump.fun"
+  ];
+  var seen = {}, out = [];
+  for(var u = 0; u < urls.length; u++){
+    var r = await fetch(urls[u]);
+    if(!r.ok) throw new Error("DexScreener HTTP " + r.status);
+    var j = await r.json();
+    (j.pairs || []).forEach(function(p){
+      if(p.chainId !== "solana" || !p.baseToken) return;
+      if(seen[p.pairAddress]) return; seen[p.pairAddress] = 1;
+      out.push({
+        mint: p.baseToken.address,
+        name: p.baseToken.name || "—",
+        symbol: p.baseToken.symbol || "?",
+        pairAddress: p.pairAddress,
+        priceUsd: parseFloat(p.priceUsd) || 0,
+        liquidityUsd: (p.liquidity && p.liquidity.usd) || 0,
+        volume24h: (p.volume && p.volume.h24) || 0,
+        change1h: (p.priceChange && p.priceChange.h1) || 0,
+        change24h: (p.priceChange && p.priceChange.h24) || 0,
+        txnsBuy24h: (p.txns && p.txns.h24 && p.txns.h24.buys) || 0,
+        txnsSell24h: (p.txns && p.txns.h24 && p.txns.h24.sells) || 0,
+        createdAt: p.pairCreatedAt || null,
+        url: p.url || ("https://dexscreener.com/solana/" + p.pairAddress)
+      });
+    });
+  }
+  out.sort(function(a,b){ return scoreCoin(b).total - scoreCoin(a).total; });
+  return out.slice(0, 40);
+}
+function coinRow(c, withTxns){
+  var s = scoreCoin(c).total;
+  var sel = state.selected && state.selected.mint === c.mint ? ' class="rowlink selected"' : ' class="rowlink"';
+  var cells = '<td><div class="coin-name">' + esc(c.name) + '</div><div class="coin-sym">$' + esc(c.symbol) + ' · ' + shortAddr(c.mint) + '</div></td>' +
+    '<td>' + scoreBadge(s) + '</td>' +
+    '<td class="mono">' + fmtUsd(c.priceUsd) + '</td>' +
+    '<td class="mono">' + fmtUsd(c.liquidityUsd) + '</td>' +
+    '<td class="mono">' + fmtUsd(c.volume24h) + '</td>';
+  if(withTxns) cells += '<td class="mono">' + ((c.txnsBuy24h||0)+(c.txnsSell24h||0)) + '</td><td class="mono ' + (c.change24h>=0?"green":"red") + '">' + fmtPct(c.change24h) + '</td>';
+  else cells += '<td class="mono ' + (c.change1h>=0?"green":"red") + '">' + fmtPct(c.change1h) + '</td><td>' + ageStr(c.createdAt) + '</td>';
+  cells += '<td><button class="btn sm" data-analyze="' + esc(c.mint) + '">Analisar</button></td>';
+  return '<tr' + sel + ' data-mint="' + esc(c.mint) + '">' + cells + '</tr>';
+}
+function bindCoinRows(tbody){
+  tbody.querySelectorAll("[data-analyze]").forEach(function(btn){
+    btn.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      selectCoin(btn.dataset.analyze);
+      goto("analista");
+    });
+  });
+  tbody.querySelectorAll("tr[data-mint]").forEach(function(tr){
+    tr.addEventListener("click", function(){ selectCoin(tr.dataset.mint); });
+  });
+}
+async function runScan(source){
+  var statusEl = source === "radar" ? $("radarUpdated") : $("scanStatus");
+  if(source === "scanner") $("scanStatus").textContent = "Varrendo…";
+  try{
+    var coins = await fetchRadar();
+    state.coins = coins;
+    var pass = coins.filter(passesFilters);
+    log("Scanner", "Varredura completa: " + coins.length + " pares lidos, " + pass.length + " passaram nos filtros (score ≥ " + state.cfg.minScore + ", liquidez ≤ " + fmtUsd(state.cfg.liqCap) + ").");
+    $("scanBody").innerHTML = coins.length ? coins.map(function(c){ return coinRow(c,false); }).join("") : '<tr><td colspan="8" class="muted">Nenhum par retornado agora.</td></tr>';
+    $("scanStatus").textContent = pass.length + " aprovadas de " + coins.length;
+    $("scanUpdated").textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR");
+    renderRadar();
+    if(state.selected) selectCoin(state.selected.mint, true);
+    return coins;
+  }catch(e){
+    log("Scanner", "Falha na varredura: " + e.message);
+    if(source === "scanner"){ $("scanStatus").textContent = "Falha — tente de novo"; }
+    toast("Falha ao buscar dados da DexScreener.");
+    return [];
+  }
+}
+function renderRadar(){
+  var only = $("radarPassOnly").checked;
+  var list = only ? state.coins.filter(passesFilters) : state.coins;
+  $("radarBody").innerHTML = list.length ? list.map(function(c){ return coinRow(c,true); }).join("") :
+    '<tr><td colspan="8" class="muted">' + (state.coins.length ? "Nenhuma moeda passa nos filtros atuais." : "Clique em “Atualizar radar” para buscar os pares atuais.") + '</td></tr>';
+  $("radarUpdated").textContent = state.coins.length ? "Atualizado às " + new Date().toLocaleTimeString("pt-BR") + " · fonte: DexScreener" : "";
+  bindCoinRows($("radarBody"));
+  bindCoinRows($("scanBody"));
+}
+$("btnScan").addEventListener("click", function(){ runScan("scanner"); });
+$("btnRadar").addEventListener("click", function(){ runScan("radar"); });
+$("radarPassOnly").addEventListener("change", renderRadar);
+
+/* ---------- analista ---------- */
+function selectCoin(mint, keepView){
+  var c = state.coins.find(function(x){ return x.mint === mint; });
+  if(!c) return;
+  state.selected = c;
+  var sc = scoreCoin(c);
+  $("analistaEmpty").style.display = "none";
+  $("analistaBody").style.display = "";
+  $("anName").textContent = c.name + " ($" + c.symbol + ")";
+  $("anAddr").textContent = "Mint: " + c.mint;
+  var bars = [["Liquidez", sc.factors.liquidez, 25],["Volume 24h", sc.factors.volume, 25],["Momento", sc.factors.momento, 20],["Atividade", sc.factors.atividade, 20],["Idade do par", sc.factors.idade, 10]];
+  $("anBars").innerHTML = bars.map(function(b){
+    return '<div class="bar-row"><span>' + b[0] + '</span><div class="bar"><div style="width:' + Math.round(b[1]/b[2]*100) + '%"></div></div><span class="val">' + b[1].toFixed(1) + '/' + b[2] + '</span></div>';
+  }).join("");
+  var badge = $("anScore");
+  badge.textContent = "Score " + sc.total + "/100";
+  badge.className = "score-badge " + (sc.total >= state.cfg.minScore ? "score-hi" : sc.total >= 40 ? "score-mid" : "score-lo");
+  var ok = passesFilters(c);
+  $("anVerdict").textContent = ok ? "Passa nos filtros do bot" : "Fora dos filtros (score, liquidez ou sem liquidez)";
+  $("anVerdict").className = "pill " + (ok ? "on" : "off");
+  $("anStats").innerHTML =
+    "Preço: " + fmtUsd(c.priceUsd) + "<br>" +
+    "Liquidez: " + fmtUsd(c.liquidityUsd) + "<br>" +
+    "Volume 24h: " + fmtUsd(c.volume24h) + "<br>" +
+    "Compras/Vendas 24h: " + (c.txnsBuy24h||0) + " / " + (c.txnsSell24h||0) + "<br>" +
+    "Variação 1h / 24h: " + fmtPct(c.change1h) + " / " + fmtPct(c.change24h) + "<br>" +
+    "Idade do par: " + ageStr(c.createdAt);
+  $("anDex").href = c.url;
+  renderTicket();
+  if(!keepView){ /* fica na view atual */ }
+  document.querySelectorAll("tr[data-mint]").forEach(function(tr){
+    tr.classList.toggle("selected", tr.dataset.mint === mint);
+  });
+}
+$("anGoTrader").addEventListener("click", function(){ goto("trader"); });
+
+/* ---------- trader / Jupiter ---------- */
+function frictionSol(entry){
+  // aluguel da conta do token (~0,00204) + rede ida/volta (~0,00041) proporcionais à referência de 0,002
+  return 0.00204 + 0.00041 + entry * 0.025;
+}
+function renderTicket(){
+  var c = state.selected, el = $("ticketBody");
+  if(!c){ el.innerHTML = '<p class="muted" style="margin:0">Selecione uma moeda no Scanner/Radar para montar o ticket.</p>'; $("btnBuy").disabled = true; return; }
+  var entry = state.cfg.entry;
+  var tokensEst = c.priceUsd > 0 ? (entry * (solPriceUsd || 150)) / c.priceUsd : 0;
+  el.innerHTML =
+    '<div class="mono small" style="line-height:2">' +
+    "Moeda: <b>" + esc(c.name) + "</b> ($" + esc(c.symbol) + ")<br>" +
+    "Mint: " + esc(shortAddr(c.mint)) + "<br>" +
+    "Entrada: <b>" + fmtSol(entry) + " SOL</b><br>" +
+    "Preço atual: " + fmtUsd(c.priceUsd) + "<br>" +
+    "Score: " + scoreCoin(c).total + " (mínimo " + state.cfg.minScore + ")<br>" +
+    "Alvo: +" + state.cfg.target + "% · Stop: −" + state.cfg.stop + "%<br>" +
+    '<span class="amber">Atrito estimado: ~' + fmtSol(frictionSol(entry)) + " SOL (~23% nesta entrada)</span>" +
+    "</div>";
+  maybeEnableTrade();
+}
+function maybeEnableTrade(){
+  var can = !!state.selected && !!state.wallet && !state.position;
+  $("btnBuy").disabled = !can;
+  $("btnSell").disabled = !(state.position && state.wallet);
+  $("btnRefreshPos").disabled = !state.position;
+}
+var solPriceUsd = null;
+async function fetchSolPrice(){
+  try{
+    var r = await fetch("https://api.dexscreener.com/latest/dex/tokens/" + SOL_MINT);
+    var j = await r.json();
+    if(j.pairs && j.pairs.length){
+      var best = j.pairs.sort(function(a,b){ return ((b.liquidity&&b.liquidity.usd)||0) - ((a.liquidity&&a.liquidity.usd)||0); })[0];
+      solPriceUsd = parseFloat(best.priceUsd) || null;
+    }
+  }catch(e){}
+  return solPriceUsd;
+}
+async function jupiterSwap(inputMint, outputMint, amountRaw, isBuy){
+  var provider = getProvider();
+  if(!provider || !state.wallet) throw new Error("Phantom não conectada.");
+  if(typeof solanaWeb3 === "undefined") throw new Error("web3.js não carregou — verifique a conexão.");
+  var qUrl = "https://quote-api.jup.ag/v6/quote?inputMint=" + inputMint + "&outputMint=" + outputMint + "&amount=" + amountRaw + "&slippageBps=1500";
+  var qr = await fetch(qUrl);
+  if(!qr.ok) throw new Error("Jupiter sem rota para este par (moeda pode estar só na bonding curve).");
+  var quote = await qr.json();
+  var sr = await fetch("https://quote-api.jup.ag/v6/swap", {
+    method: "POST", headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ quoteResponse: quote, userPublicKey: state.wallet, wrapAndUnwrapSol: true })
+  });
+  if(!sr.ok) throw new Error("Jupiter recusou montar o swap.");
+  var sj = await sr.json();
+  var txBytes = Uint8Array.from(atob(sj.swapTransaction), function(ch){ return ch.charCodeAt(0); });
+  var tx = solanaWeb3.VersionedTransaction.deserialize(txBytes);
+  var conn = new solanaWeb3.Connection("https://api.mainnet-beta.solana.com", "confirmed");
+  var sig = await provider.signAndSendTransaction(tx);
+  var signature = typeof sig === "string" ? sig : sig.signature;
+  await conn.confirmTransaction(signature, "confirmed");
+  return { signature: signature, outAmount: Number(quote.outAmount) || 0 };
+}
+async function buySelected(){
+  var c = state.selected; if(!c) return;
+  if(state.position){ toast("Já existe uma posição aberta (máx. 1)."); return; }
+  if(!passesFilters(c)){
+    var okF = await confirmModal("Fora dos filtros",
+      "Esta moeda <b>não passa</b> nos filtros do Gestor de Risco (score " + scoreCoin(c).total + ", mínimo " + state.cfg.minScore + "; liquidez " + fmtUsd(c.liquidityUsd) + ", teto " + fmtUsd(state.cfg.liqCap) + ").<br><br>Comprar mesmo assim ignora sua própria regra de risco.");
+    if(!okF) return;
+  }
+  var entry = state.cfg.entry;
+  var ok = await confirmModal("Confirmar compra real",
+    "Você vai comprar <b>" + esc(c.name) + " ($" + esc(c.symbol) + ")</b> com <b>" + fmtSol(entry) + " SOL</b> reais.<br><br>" +
+    "Atrito estimado de ~23% nesta entrada. Meme coins podem ir a zero. A Phantom vai abrir para você assinar.");
+  if(!ok) return;
+  $("btnBuy").disabled = true;
+  log("Trader", "Comprando " + c.symbol + " com " + fmtSol(entry) + " SOL via Jupiter…");
+  try{
+    var lamports = Math.round(entry * 1e9);
+    var res = await jupiterSwap(SOL_MINT, c.mint, lamports, true);
+    state.position = {
+      mint: c.mint, symbol: c.symbol, name: c.name,
+      entrySol: entry, tokenAmount: res.outAmount,
+      entryPriceUsd: c.priceUsd, openedAt: Date.now(), buyTx: res.signature,
+      lastPriceUsd: c.priceUsd
+    };
+    save();
+    log("Trader", "Compra confirmada. Tx: " + res.signature);
+    toast("Compra confirmada: " + c.symbol);
+    renderPosition(); maybeEnableTrade(); refreshBalance();
+  }catch(e){
+    log("Trader", "Compra falhou: " + e.message);
+    toast("Compra falhou: " + e.message);
+    maybeEnableTrade();
+  }
+}
+async function refreshPositionPrice(){
+  var p = state.position; if(!p) return null;
+  try{
+    var r = await fetch("https://api.dexscreener.com/latest/dex/tokens/" + p.mint);
+    var j = await r.json();
+    if(j.pairs && j.pairs.length){
+      var pair = j.pairs.find(function(x){ return x.chainId === "solana"; }) || j.pairs[0];
+      p.lastPriceUsd = parseFloat(pair.priceUsd) || p.lastPriceUsd;
+      save(); renderPosition();
+      return positionPnlPct();
+    }
+  }catch(e){}
+  return null;
+}
+function positionPnlPct(){
+  var p = state.position; if(!p || !p.entryPriceUsd || !p.lastPriceUsd) return 0;
+  return (p.lastPriceUsd / p.entryPriceUsd - 1) * 100;
+}
+async function sellPosition(reason){
+  var p = state.position; if(!p) return;
+  if(!state.wallet){ toast("Conecte a Phantom para vender."); return; }
+  if(!p.tokenAmount){ toast("Quantidade de tokens desconhecida — venda manual na Phantom."); return; }
+  log("Trader", "Vendendo " + p.symbol + " (" + reason + ")…");
+  try{
+    var res = await jupiterSwap(p.mint, SOL_MINT, Math.floor(p.tokenAmount), false);
+    var outSol = res.outAmount / 1e9;
+    var pnl = outSol - p.entrySol;
+    state.history.unshift({
+      date: Date.now(), symbol: p.symbol, name: p.name, mint: p.mint,
+      entrySol: p.entrySol, exitSol: outSol, pnlSol: pnl, reason: reason, tx: res.signature
+    });
+    log("Trader", "Venda confirmada: " + fmtSol(outSol) + " SOL (P&L " + fmtSol(pnl) + "). Tx: " + res.signature);
+    toast("Venda confirmada · P&L " + fmtSol(pnl) + " SOL");
+    state.position = null; save();
+    renderPosition(); renderBank(); renderHistory(); maybeEnableTrade(); refreshBalance();
+  }catch(e){
+    log("Trader", "Venda falhou: " + e.message);
+    toast("Venda falhou: " + e.message);
+  }
+}
+$("btnBuy").addEventListener("click", buySelected);
+$("btnSell").addEventListener("click", function(){ sellPosition("manual"); });
+$("btnRefreshPos").addEventListener("click", async function(){
+  var pct = await refreshPositionPrice();
+  if(pct != null) toast("Posição: " + fmtPct(pct));
+});
+
+/* ---------- posição ---------- */
+function renderPosition(){
+  var p = state.position;
+  var html;
+  if(!p){
+    html = '<p class="muted" style="margin:0">Nenhuma posição aberta.</p>';
+    $("ovPosition").innerHTML = html;
+    $("traderPosition").innerHTML = html;
+    $("ovPosSub").textContent = "Sem posição aberta";
+  } else {
+    var pct = positionPnlPct();
+    html = '<div class="mono small" style="line-height:2">' +
+      "<b>" + esc(p.name) + "</b> ($" + esc(p.symbol) + ")<br>" +
+      "Entrada: " + fmtSol(p.entrySol) + " SOL a " + fmtUsd(p.entryPriceUsd) + "<br>" +
+      "Preço atual: " + fmtUsd(p.lastPriceUsd || p.entryPriceUsd) + "<br>" +
+      'Resultado: <b class="' + (pct>=0?"green":"red") + '">' + fmtPct(pct) + "</b> · alvo +" + state.cfg.target + "% · stop −" + state.cfg.stop + "%<br>" +
+      'Tx compra: <a href="https://solscan.io/tx/' + esc(p.buyTx||"") + '" target="_blank" rel="noopener">' + shortAddr(p.buyTx||"") + "</a></div>";
+    $("ovPosition").innerHTML = html;
+    $("traderPosition").innerHTML = html;
+    $("ovPosSub").textContent = "Posição: " + p.symbol + " " + fmtPct(pct);
+  }
+  maybeEnableTrade();
+}
+
+/* ---------- banca / histórico ---------- */
+function realizedPnl(){ return state.history.reduce(function(a,h){ return a + (h.pnlSol||0); }, 0); }
+function renderBank(){
+  var pnl = realizedPnl();
+  var now = state.cfg.bankroll + pnl;
+  var wins = state.history.filter(function(h){ return h.pnlSol > 0; }).length;
+  $("ovBanca").textContent = fmtSol(now) + " SOL";
+  $("bkStart").textContent = fmtSol(state.cfg.bankroll) + " SOL";
+  $("bkNow").textContent = fmtSol(now) + " SOL";
+  $("bkNowSub").textContent = state.history.length ? state.history.length + " trades fechados" : "Sem trades fechados";
+  $("ovPnl").textContent = (pnl>0?"+":"") + fmtSol(pnl) + " SOL";
+  $("ovPnl").className = "v " + (pnl>0?"green":pnl<0?"red":"");
+  $("bkPnl").textContent = (pnl>0?"+":"") + fmtSol(pnl) + " SOL";
+  $("bkPnl").className = "v " + (pnl>0?"green":pnl<0?"red":"");
+  $("ovTrades").textContent = state.history.length + " trades fechados";
+  $("bkWin").textContent = state.history.length ? "Win rate " + Math.round(wins/state.history.length*100) + "% (" + wins + "/" + state.history.length + ")" : "Win rate —";
+  var pctGoal = Math.max(0, Math.min(100, now / state.cfg.goal * 100));
+  $("ovMeta").textContent = fmtSol(state.cfg.goal, 2) + " SOL";
+  $("ovMetaSub").textContent = "Faltam " + fmtSol(Math.max(0, state.cfg.goal - now)) + " SOL";
+  $("ovMetaBar").style.width = pctGoal + "%";
+  $("bkBar").style.width = pctGoal + "%";
+  $("bkGoalLbl").textContent = fmtSol(state.cfg.goal, 2) + " SOL";
+  $("bkGoalSub").textContent = "Banca atual de " + fmtSol(now) + " SOL = " + pctGoal.toFixed(1) + "% da meta. Faltam " + fmtSol(Math.max(0, state.cfg.goal - now)) + " SOL.";
+  renderRisk();
+}
+function renderHistory(){
+  var tb = $("histBody");
+  if(!state.history.length){ tb.innerHTML = '<tr><td colspan="7" class="muted">Nenhum trade fechado ainda.</td></tr>'; return; }
+  tb.innerHTML = state.history.map(function(h){
+    return "<tr><td class='mono'>" + new Date(h.date).toLocaleString("pt-BR") + "</td>" +
+      "<td><b>" + esc(h.name) + "</b> <span class='coin-sym'>$" + esc(h.symbol) + "</span></td>" +
+      "<td class='mono'>" + fmtSol(h.entrySol) + "</td>" +
+      "<td class='mono'>" + fmtSol(h.exitSol) + "</td>" +
+      "<td class='mono " + (h.pnlSol>=0?"green":"red") + "'>" + (h.pnlSol>0?"+":"") + fmtSol(h.pnlSol) + " SOL</td>" +
+      "<td>" + esc(h.reason) + "</td>" +
+      "<td><a href='https://solscan.io/tx/" + esc(h.tx||"") + "' target='_blank' rel='noopener'>" + shortAddr(h.tx||"") + "</a></td></tr>";
+  }).join("");
+}
+$("btnExport").addEventListener("click", function(){
+  var blob = new Blob([JSON.stringify(state.history, null, 2)], {type:"application/json"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "phantom-bot-historico.json"; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+});
+$("btnClearHist").addEventListener("click", async function(){
+  var ok = await confirmModal("Apagar histórico", "Isso apaga todos os trades registrados <b>neste navegador</b> e zera o P&amp;L exibido. Não mexe na sua wallet.");
+  if(!ok) return;
+  state.history = []; save(); renderHistory(); renderBank();
+  log("Histórico", "Histórico apagado pelo usuário.");
+});
+
+/* ---------- risco ---------- */
+function renderRisk(){
+  var c = state.cfg;
+  var rules = [
+    ["1 posição por vez", "Máximo de " + c.maxPos + " posição aberta. Com banca de " + fmtSol(c.bankroll) + " SOL, dividir a entrada só aumenta o atrito.", false],
+    ["Alvo único: +" + c.target + "%", "Vende tudo quando a posição dobra. Sem venda parcial, sem 'deixar correr'.", false],
+    ["Stop: −" + c.stop + "%", "Vende tudo ao cair " + c.stop + "% do preço de entrada, sem exceção.", false],
+    ["Score mínimo " + c.minScore, "O Scanner só aprova moedas com score ≥ " + c.minScore + " na heurística do painel.", false],
+    ["Teto de liquidez " + fmtUsd(c.liqCap), "Pares com liquidez acima do teto ficam fora (foco em moedas pequenas, onde o risco também é maior).", true],
+    ["Banca isolada", "Use uma Phantom dedicada só para o bot, com no máximo " + fmtSol(c.bankroll) + " SOL. Nunca sua wallet principal.", true]
+  ];
+  $("riskRules").innerHTML = rules.map(function(r){
+    return '<div class="rule' + (r[2] ? " warn" : "") + '"><div class="ic">' + (r[2] ? "!" : "✓") + '</div><div><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + "</span></div></div>";
+  }).join("");
+  var e = c.entry, fr = frictionSol(e);
+  $("riskEntryLbl").textContent = fmtSol(e, 3);
+  $("riskMath").innerHTML =
+    "Entrada: " + fmtSol(e) + " SOL<br>" +
+    "Aluguel da conta do token: ~0,00204 SOL (fica travado enquanto a posição está aberta)<br>" +
+    "Taxas de rede (ida e volta): ~0,00041 SOL<br>" +
+    "Taxas da DEX (~1,25% × 2): ~" + fmtSol(e*0.025) + " SOL<br>" +
+    "<b class='amber'>Ponto de empate: a moeda precisa subir ~" + Math.round(fr/e*100) + "% só para cobrir custos.</b><br>" +
+    "Um stop de −" + c.stop + "% numa entrada de " + fmtSol(e) + " SOL perde ~" + fmtSol(e*c.stop/100 + fr*0.4) + " SOL com custos — cerca de " + Math.round((e*c.stop/100)/c.bankroll*100) + "% da banca num trade só.";
+  $("ovConfig").innerHTML =
+    "Entrada: " + fmtSol(c.entry) + " SOL<br>" +
+    "Banca: " + fmtSol(c.bankroll) + " SOL · Meta: " + fmtSol(c.goal,2) + " SOL<br>" +
+    "Alvo: +" + c.target + "% · Stop: −" + c.stop + "%<br>" +
+    "Score mínimo: " + c.minScore + " · Liquidez máx: " + fmtUsd(c.liqCap) + "<br>" +
+    "Posições: " + c.maxPos + " · Automático: " + (state.auto ? "ligado" : "desligado");
+}
+
+/* ---------- config ---------- */
+function fillConfig(){
+  $("cfgEntry").value = state.cfg.entry;
+  $("cfgBankroll").value = state.cfg.bankroll;
+  $("cfgTarget").value = state.cfg.target;
+  $("cfgStop").value = state.cfg.stop;
+  $("cfgScore").value = state.cfg.minScore;
+  $("cfgLiq").value = state.cfg.liqCap;
+  $("cfgGoal").value = state.cfg.goal;
+  $("cfgMaxPos").value = state.cfg.maxPos;
+}
+$("configForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  state.cfg = {
+    entry: Math.max(0.0005, parseFloat($("cfgEntry").value) || DEFAULTS.entry),
+    bankroll: Math.max(0.001, parseFloat($("cfgBankroll").value) || DEFAULTS.bankroll),
+    target: Math.max(10, parseInt($("cfgTarget").value,10) || DEFAULTS.target),
+    stop: Math.min(90, Math.max(5, parseInt($("cfgStop").value,10) || DEFAULTS.stop)),
+    minScore: Math.min(100, Math.max(0, parseInt($("cfgScore").value,10) || DEFAULTS.minScore)),
+    liqCap: Math.max(1000, parseFloat($("cfgLiq").value) || DEFAULTS.liqCap),
+    goal: Math.max(0.01, parseFloat($("cfgGoal").value) || DEFAULTS.goal),
+    maxPos: 1
+  };
+  save(); fillConfig(); renderBank(); renderTicket();
+  log("Config", "Configuração salva: entrada " + fmtSol(state.cfg.entry) + " SOL, banca " + fmtSol(state.cfg.bankroll) + " SOL.");
+  toast("Configuração salva neste navegador.");
+});
+$("btnResetCfg").addEventListener("click", function(){
+  state.cfg = Object.assign({}, DEFAULTS);
+  save(); fillConfig(); renderBank(); renderTicket();
+  toast("Configuração restaurada para o padrão.");
+});
+
+/* ---------- modo automático ---------- */
+var autoTimer = null, posTimer = null;
+function renderAuto(){
+  $("autoToggle").checked = state.auto;
+  $("autoPill").textContent = state.auto ? "Ligado" : "Desligado";
+  $("autoPill").className = "pill " + (state.auto ? "on" : "off");
+  $("ovBot").textContent = state.auto ? "Automático ligado" : "Desligado";
+  renderRisk();
+}
+$("autoToggle").addEventListener("change", async function(){
+  if($("autoToggle").checked){
+    if(!state.wallet){
+      $("autoToggle").checked = false;
+      toast("Conecte a Phantom dedicada antes de ligar o automático.");
+      return;
+    }
+    var ok = await confirmModal("Ligar modo automático",
+      "O bot vai <b>comprar e vender sozinho</b> seguindo a configuração: entrada de " + fmtSol(state.cfg.entry) + " SOL, alvo +" + state.cfg.target + "%, stop −" + state.cfg.stop + "%, score ≥ " + state.cfg.minScore + ".<br><br>" +
+      "Você pode perder <b>toda a banca de " + fmtSol(state.cfg.bankroll) + " SOL</b>. Cada swap ainda pode pedir aprovação na Phantom. Mantenha esta aba aberta — fechou, parou.");
+    if(!ok){ $("autoToggle").checked = false; return; }
+    state.auto = true; save(); renderAuto();
+    log("Trader", "Modo automático LIGADO.");
+    autoCycle();
+  } else {
+    state.auto = false; save(); renderAuto();
+    log("Trader", "Modo automático desligado.");
+  }
+});
+async function autoCycle(){
+  if(!state.auto) return;
+  if(!state.position){
+    var coins = await runScan("scanner");
+    var pick = (coins || []).find(passesFilters);
+    if(pick){
+      selectCoin(pick.mint, true);
+      log("Trader", "Automático: comprando " + pick.symbol + " (score " + scoreCoin(pick).total + ").");
+      state.selected = pick; renderTicket();
+      // compra sem o modal de confirmação manual, mas a Phantom ainda assina
+      var entry = state.cfg.entry;
+      try{
+        var res = await jupiterSwap(SOL_MINT, pick.mint, Math.round(entry*1e9), true);
+        state.position = { mint: pick.mint, symbol: pick.symbol, name: pick.name, entrySol: entry, tokenAmount: res.outAmount, entryPriceUsd: pick.priceUsd, openedAt: Date.now(), buyTx: res.signature, lastPriceUsd: pick.priceUsd };
+        save(); renderPosition(); refreshBalance();
+        log("Trader", "Automático: compra de " + pick.symbol + " confirmada. Tx " + res.signature);
+      }catch(e){ log("Trader", "Automático: compra falhou (" + e.message + ")."); }
+    } else {
+      log("Scanner", "Automático: nenhuma moeda passou nos filtros nesta varredura.");
+    }
+  }
+}
+async function positionWatch(){
+  if(!state.position) return;
+  var pct = await refreshPositionPrice();
+  if(pct == null) return;
+  if(pct >= state.cfg.target){
+    log("Gestor de Risco", "Alvo atingido (" + fmtPct(pct) + "). " + (state.auto ? "Vendendo…" : "Venda manual recomendada no Trader."));
+    if(state.auto) await sellPosition("alvo +" + state.cfg.target + "%");
+  } else if(pct <= -state.cfg.stop){
+    log("Gestor de Risco", "Stop atingido (" + fmtPct(pct) + "). " + (state.auto ? "Vendendo…" : "Venda manual recomendada no Trader."));
+    if(state.auto) await sellPosition("stop −" + state.cfg.stop + "%");
+  }
+}
+
+/* ---------- download do HTML ---------- */
+$("btnDownload").addEventListener("click", function(){
+  var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+  var blob = new Blob([html], {type:"text/html"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "index.html"; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  toast("index.html baixado — suba no seu repositório do GitHub.");
+});
+
+/* ---------- init ---------- */
+load();
+fillConfig();
+renderWallet();
+renderBank();
+renderHistory();
+renderPosition();
+renderAuto();
+renderTicket();
+fetchSolPrice();
+log("Sistema", "Phantom Bot Real (HTML único) carregado. Config: entrada " + fmtSol(state.cfg.entry) + " SOL · banca " + fmtSol(state.cfg.bankroll) + " SOL · alvo +" + state.cfg.target + "% · stop −" + state.cfg.stop + "% · score ≥ " + state.cfg.minScore + ".");
+log("Sistema", "Modo automático " + (state.auto ? "ligado" : "desligado") + ". Nenhuma chave privada é pedida ou armazenada — só o endereço público.");
+if(state.wallet){ log("Wallet", "Endereço lembrado: " + shortAddr(state.wallet) + ". Reconecte na Phantom se ela pedir."); refreshBalance(); }
+if(window.solana){ /* provider presente */ }
+
+autoTimer = setInterval(function(){ if(state.auto) autoCycle(); }, 60000);
+posTimer = setInterval(positionWatch, 20000);
+})();
+</script>
+</body>
+</html>
