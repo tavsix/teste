@@ -235,6 +235,19 @@
   .src-gecko{color:#ffb84d;border-color:rgba(255,184,77,.5);background:rgba(255,184,77,.10)}
   .badge-new{display:inline-block;background:#14f195;color:#04160d;font-size:.64rem;font-weight:800;letter-spacing:.05em;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:middle;text-transform:uppercase}
   .badge-hot{display:inline-block;background:#ffb84d;color:#241300;font-size:.64rem;font-weight:800;letter-spacing:.05em;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:middle;text-transform:uppercase}
+  .badge-old{display:inline-block;background:#ff5c7a;color:#2b000a;font-size:.64rem;font-weight:800;letter-spacing:.05em;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:middle;text-transform:uppercase}
+  .badge-block{display:inline-block;background:transparent;color:#ff5c7a;border:1px solid rgba(255,92,122,.55);font-size:.64rem;font-weight:800;letter-spacing:.05em;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:middle;text-transform:uppercase}
+  .badge-rug{display:inline-block;background:#ff5c7a;color:#2b000a;font-size:.64rem;font-weight:800;letter-spacing:.05em;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:middle;text-transform:uppercase}
+  .badge-rugok{display:inline-block;background:transparent;color:#14f195;border:1px solid rgba(20,241,149,.5);font-size:.64rem;font-weight:800;letter-spacing:.05em;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:middle;text-transform:uppercase}
+  .rot-steps{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 6px}
+  .rot-step{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;font-size:.84rem;color:var(--muted);background:var(--panel)}
+  .rot-step.active{color:#04160d;background:var(--green);border-color:var(--green)}
+  .rot-arrow{color:var(--faint);font-weight:800}
+  .rug-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:.88rem;align-items:flex-start}
+  .rug-row:last-child{border-bottom:none}
+  .rug-row .st{font-weight:800;white-space:nowrap;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+  .rug-row .dt{color:var(--muted);text-align:right}
+  tr.is-old{opacity:.62}
   .sort-filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:center}
   .sort-filters span{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
   .sort-filters button{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 14px;font-weight:800;font-size:.84rem;cursor:pointer;min-height:42px}
@@ -269,8 +282,9 @@
     .wallet-box .btn.primary{grid-column:1 / -1;min-height:50px;font-size:1rem;width:100%}
     .wallet-bal{font-size:.95rem;font-weight:700}
     .wallet-addr{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    html,body{overflow-x:hidden}
     .shell{grid-template-columns:1fr}
-    /* menu vira barra de pílulas fixa logo abaixo do topo — igual app no celular */
+    /* menu em pílulas fixo no TOPO (abaixo da barra da carteira) — nada cobre o conteúdo */
     nav.side{
       position:sticky;top:118px;z-index:25;height:auto;overflow-x:auto;overflow-y:hidden;
       border-right:none;border-bottom:1px solid var(--line);padding:10px 10px;
@@ -279,9 +293,18 @@
     }
     nav.side::-webkit-scrollbar{display:none}
     nav.side .nav-label{display:none}
-    nav.side button{width:auto;flex:none;padding:11px 16px;min-height:48px;border-radius:999px;border:1px solid var(--line-soft);background:var(--panel);font-size:.9rem;white-space:nowrap}
+    nav.side button{width:auto;flex:none;padding:11px 16px;min-height:50px;border-radius:999px;border:1px solid var(--line-soft);background:var(--panel);font-size:.92rem;white-space:nowrap}
     nav.side button.active{border-color:var(--purple)}
-    main{padding:16px 12px 40px}
+    main{padding:16px 12px 48px}
+    /* 16px nos campos = iPhone não dá zoom automático ao tocar */
+    .field input,.field select{font-size:16px;min-height:50px}
+    select#radarSourceFilter{font-size:16px}
+    .sort-filters button,.source-filters button{min-height:48px;font-size:.9rem}
+    .log{font-size:.82rem}
+    .rot-steps{gap:6px}
+    .rot-step{font-size:.78rem;padding:8px 11px}
+    .rug-row{flex-direction:column;gap:2px}
+    .rug-row .dt{text-align:left}
     h1{font-size:1.35rem}
     .view-head p{font-size:.92rem}
     .risk-banner{font-size:.85rem;padding:12px 14px}
@@ -393,7 +416,7 @@
         </div>
         <div id="bbEmpty">
           <div class="bb-name">Qual é a melhor moeda agora?</div>
-          <p class="bb-why">O bot varre <b>Pump.fun + DexScreener + GeckoTerminal</b> focado em <b>moedas criadas agora (minutos de vida) e nas que mais estão subindo na 1h</b> — inclusive liquidez baixa, típica de lançamento. Junta, deduplica por mint e destaca a nº 1 que passa nos seus filtros: score ≥ 65 e liquidez ≤ $50k. Moeda grande e antiga não ganha prioridade só por ter liquidez alta.</p>
+          <p class="bb-why">O bot varre <b>Pump.fun + DexScreener + GeckoTerminal</b> e só destaca moeda <b>NOVA e SUBINDO</b>: criada há no máximo <b>24h</b> e com alta <b>MEDIDA</b> de pelo menos <b>+15% em 1h</b> (configurável) — medida pela DexScreener/GeckoTerminal ou <b>pelo próprio navegador</b>, que grava o preço na 1ª vista e compara nas varreduras seguintes (é assim que token só da Pump.fun entra). Sem alta medida, bloqueado, sem exceção — e o <b>anti-rug</b> pode bloquear mesmo o token novo e subindo. Token velho — de semanas ou meses, mesmo com auditoria 95 ou score alto — fica <b>bloqueado para ordens</b>: este bot é de altos lucros em lançamento, não de moeda estabelecida. Junta, deduplica por mint e destaca a nº 1 que passa em TODAS as travas: idade ≤ 24h, subindo, score ≥ 65 e liquidez ≤ $50k.</p>
           <div class="bb-actions" style="margin-top:14px">
             <button class="btn green" id="btnBestScan">Buscar a melhor compra agora</button>
           </div>
@@ -410,7 +433,7 @@
             <div><span>Preço</span><b id="bbPrice">—</b></div>
             <div><span>Liquidez</span><b id="bbLiq">—</b></div>
             <div><span>Volume 24h</span><b id="bbVol">—</b></div>
-            <div><span>Variação 1h</span><b id="bbChange">—</b></div>
+            <div><span>Alta 1h medida</span><b id="bbChange">—</b></div>
           </div>
           <p class="bb-why" id="bbWhy"></p>
           <div class="bb-actions" style="margin-top:14px">
@@ -421,6 +444,16 @@
             <button class="btn ghost sm" id="btnBestRescan">Buscar de novo</button>
           </div>
         </div>
+      </div>
+
+      <div class="card" id="rotationCard" style="margin-bottom:14px">
+        <h2 style="margin-bottom:4px">Ciclo de rotação — dobrar, vender, próximo token novo</h2>
+        <p class="small muted" style="margin:0">Estratégia de giro: <b>1 posição por vez</b>, entrada de <b>0,002 SOL</b> sobre a banca de <b>0,0059 SOL</b>. Vendeu no alvo (<b>+100%</b>) ou no stop (<b>−35%</b>), o bot volta <b>na hora</b> a escanear só tokens <b>novos e subindo</b> para a próxima compra — sem ficar parado, sem reentrar em token velho nem no que acabou de vender.</p>
+        <div class="rot-steps" id="rotSteps"></div>
+        <div class="mono small" id="rotPhase" style="line-height:1.9"></div>
+        <div class="progress"><div id="rotBar" style="width:2%"></div></div>
+        <p class="small muted" id="rotGoalTxt" style="margin:8px 0 0"></p>
+        <div style="margin-top:12px"><button class="btn sm" id="btnRotScan">Escanear próximo token novo agora</button></div>
       </div>
 
       <div class="card" style="margin-bottom:14px">
@@ -459,7 +492,7 @@
     <section class="view" id="view-scanner">
       <div class="view-head">
         <h1>Scanner — criadas agora &amp; mais subindo</h1>
-        <p>Busca nas 3 fontes as <b>moedas que estão sendo criadas agora</b> e as <b>que mais estão subindo</b>: Pump.fun ordenado por criação (mais novas primeiro), DexScreener pelos perfis/boosts mais recentes e GeckoTerminal pelas <i>new pools</i>. Liquidez baixa de lançamento <b>não</b> elimina a moeda — o teto de $50k continua valendo, mas não há piso alto. Ordem padrão: <b>criadas agora</b>. Troque abaixo para “Mais subindo” (maior alta em 1h) ou “Score”.</p>
+        <p>Busca nas 3 fontes as <b>moedas que estão sendo criadas agora</b> e as <b>que mais estão subindo</b>. <b>Trava de ordem (sem exceção):</b> só entra em ordem token com <b>idade ≤ 24h</b> E <b>alta MEDIDA ≥ +15% em 1h</b> — token <b>sem alta medida</b> é <b>bloqueado igual</b>: market cap alto não substitui medição. A alta vale medida pela DexScreener/GeckoTerminal <b>ou pelo próprio navegador</b> (preço gravado na 1ª vista e comparado nas varreduras seguintes — é o caminho do token só da Pump.fun). Antes da ordem, o <b>anti-rug</b> ainda pode bloquear: dev com muito %, concentração, mint/freeze abertos ou poucos holders. Token de meses, moeda antiga “auditada” (auditoria 95) ou token parado aparece com selo <b>VELHO/BLOQUEADO</b> e o bot <b>não compra</b>, nem no manual. Ordem padrão: <b>criadas agora</b>.</p>
       </div>
       <div class="card">
         <div class="source-stats">
@@ -523,6 +556,11 @@
             </div>
           </div>
         </div>
+        <div class="card" style="margin-top:14px">
+          <h2>Anti-rug — checagem on-chain antes da ordem</h2>
+          <p class="small muted" style="margin:0 0 6px">Dev/criador, concentração de holders, mint/freeze authority e nº de holders, lidos do RPC da Solana e das fontes. <b>Risco alto = ordem bloqueada</b>, mesmo com token novo e subindo. “Sem dados” não é passe: o automático pula, e no manual a conferência é sua.</p>
+          <div id="anRug"><p class="muted" style="margin:0">Selecione uma moeda para verificar.</p></div>
+        </div>
       </div>
     </section>
 
@@ -552,7 +590,7 @@
             <label class="switch"><input type="checkbox" id="autoToggle" /><span class="track"></span></label>
             <div>
               <b>Modo automático</b> <span class="pill off" id="autoPill">Desligado</span>
-              <div class="small muted">Ligado: o bot varre a cada 60s, compra a primeira moeda com score ≥ mínimo (se não houver posição) e vende sozinho ao bater o alvo de +100% ou o stop de −35%. Cada swap ainda pode pedir sua aprovação na Phantom.</div>
+              <div class="small muted">Ligado: o bot varre a cada 60s e só compra moeda NOVA (≤ 24h) E SUBINDO com alta MEDIDA (≥ +15% em 1h — via DexScreener/GeckoTerminal ou medida pelo próprio navegador) com score ≥ mínimo e <b>anti-rug aprovado</b> — token sem alta medida, com risco rug ou velho/de meses nunca entra. Vende sozinho ao bater +100% ou −35% e <b>rotaciona na hora</b> pro próximo token novo, sem reentrar no que vendeu. Cada swap ainda pode pedir sua aprovação na Phantom.</div>
             </div>
           </div>
         </div>
@@ -576,7 +614,7 @@
     <section class="view" id="view-radar">
       <div class="view-head">
         <h1>Radar de Moedas — lançamentos &amp; altas</h1>
-        <p>Feed combinado de <b>Pump.fun, DexScreener e GeckoTerminal</b> (Solana) priorizando <b>lançamentos de agora</b> (selo NOVO = menos de 1h) e <b>maiores altas</b> (selo EM ALTA = +20% ou mais em 1h), com o selo da fonte em cada linha. A ordem segue a escolhida no Scanner. Toque numa moeda para analisar — moeda recém-criada é a mais arriscada de todas, confira sempre o par na fonte antes de operar.</p>
+        <p>Feed combinado de <b>Pump.fun, DexScreener e GeckoTerminal</b> (Solana) priorizando <b>lançamentos de agora</b> (selo NOVO = menos de 1h) e <b>maiores altas</b>. Token com mais de 24h leva selo <b>VELHO</b> e fica fora das ordens — foco é lucro alto em token novo subindo, não meme antigo. A ordem segue a escolhida no Scanner. Toque numa moeda para analisar — moeda recém-criada é a mais arriscada de todas, confira sempre o par na fonte antes de operar.</p>
       </div>
       <div class="card">
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
@@ -652,6 +690,8 @@
           <div class="field"><label for="cfgStop">Stop loss (%)</label><input id="cfgStop" type="number" step="1" min="5" max="90" /><div class="hint">Padrão: 35 — vende ao cair 35%</div></div>
           <div class="field"><label for="cfgScore">Score mínimo</label><input id="cfgScore" type="number" step="1" min="0" max="100" /><div class="hint">Padrão: 65</div></div>
           <div class="field"><label for="cfgLiq">Teto de liquidez (USD)</label><input id="cfgLiq" type="number" step="500" min="1000" max="10000000" /><div class="hint">Padrão: 50000 — ignora pares acima disso</div></div>
+          <div class="field"><label for="cfgMaxAge">Idade máxima do token (horas) — só NOVOS</label><input id="cfgMaxAge" type="number" step="1" min="1" max="168" /><div class="hint">Padrão: 24h — token mais velho que isso é BLOQUEADO para ordens (nada de token de meses)</div></div>
+          <div class="field"><label for="cfgMinRise">Alta mínima em 1h (%) — só SUBINDO</label><input id="cfgMinRise" type="number" step="1" min="0" max="500" /><div class="hint">Padrão: 15 — token sem essa alta MEDIDA em 1h não gera ordem; sem variação medida também é bloqueado (Pump.fun sozinha não conta)</div></div>
           <div class="field"><label for="cfgGoal">Meta de banca (SOL)</label><input id="cfgGoal" type="number" step="0.01" min="0.01" max="1000" /><div class="hint">Padrão: 0,25 SOL</div></div>
           <div class="field"><label for="cfgMaxPos">Posições simultâneas</label><input id="cfgMaxPos" type="number" step="1" min="1" max="1" /><div class="hint">Travado em 1 nesta estratégia</div></div>
         </div>
@@ -702,8 +742,9 @@
 (function(){
 "use strict";
 var LS_KEY = "phantomBotRealHtml.v1";
+var PRICE_KEY = "phantomBotRealHtml.prices.v1";
 var SOL_MINT = "So11111111111111111111111111111111111111112";
-var DEFAULTS = { entry:0.002, bankroll:0.0059, target:100, stop:35, minScore:65, liqCap:50000, goal:0.25, maxPos:1 };
+var DEFAULTS = { entry:0.002, bankroll:0.0059, target:100, stop:35, minScore:65, liqCap:50000, goal:0.25, maxPos:1, maxAgeHours:24, minRise1h:15 };
 
 var state = {
   cfg: Object.assign({}, DEFAULTS),
@@ -715,6 +756,7 @@ var state = {
   history: [],           // trades fechados
   auto: false,
   botOn: false,
+  rugCache: {},          // mint -> resultado da checagem anti-rug (sessão)
   logs: [],
   sourceFilter: "all",
   sortMode: "new",
@@ -888,7 +930,7 @@ if(refBalBtn) refBalBtn.addEventListener("click", async function(){ refBalBtn.te
 
 /* ---------- score ---------- */
 function isNewCoin(c){ return !!(c.createdAt && (Date.now()-c.createdAt) < 3600000); }
-function isRisingCoin(c){ return (c.change1h||0) >= 20 || (c.change5m||0) >= 10; }
+function isRisingCoin(c){ var e = effectiveRise(c); return (e && e.value >= 20) || (c.change5m||0) >= 10; }
 function scoreCoin(c){
   // Score virado para LANÇAMENTO + ALTA: liquidez alta NÃO domina mais.
   // Liquidez/volume valem pouco (teto baixo) — o que manda é ser nova e estar subindo.
@@ -903,8 +945,10 @@ function scoreCoin(c){
   if(f.volume === 0 && c.sources && c.sources.indexOf("pumpfun") !== -1 && c.marketCapUsd > 0){
     f.volume = Math.min(9, Math.log10(c.marketCapUsd) * 1.9);
   }
-  // Momento manda: alta em 5min e 1h (teto 35). Queda forte zera rápido.
-  f.momento = Math.max(0, Math.min(35, 8 + ch5 * 0.9 + ch1 * 0.55 + ch24 * 0.05));
+  // Momento manda: alta em 5min e 1h (teto 35). Sem API, usa a alta medida pelo navegador. Queda forte zera rápido.
+  var erScore = effectiveRise(c);
+  var ch1Eff = hasMeasuredChange1h(c) ? ch1 : (erScore ? erScore.value : ch1);
+  f.momento = Math.max(0, Math.min(35, 8 + ch5 * 0.9 + ch1Eff * 0.55 + ch24 * 0.05));
   f.atividade = txns <= 0 ? 0 : Math.min(18, Math.log10(txns) * 5.8);        // até 18
   // Novidade manda: quanto mais nova, mais pontos (antes era o contrário)
   f.idade = ageH < 0.083 ? 22 : ageH < 0.5 ? 20 : ageH < 1 ? 18 : ageH < 2 ? 15 : ageH < 6 ? 11 : ageH < 24 ? 6 : 2; // até 22
@@ -932,9 +976,281 @@ function sortCoins(list){
   }
   return arr;
 }
-function passesFilters(c){
-  var s = scoreCoin(c).total;
-  return s >= state.cfg.minScore && (c.liquidityUsd||0) <= state.cfg.liqCap && (c.liquidityUsd||0) > 0;
+function ageHours(c){ return c.createdAt ? (Date.now()-c.createdAt)/3600000 : null; }
+function isOldCoin(c){ var ah = ageHours(c); return ah !== null && ah > (state.cfg.maxAgeHours||24); }
+function hasMeasuredChange1h(c){
+  // Variação MEDIDA de verdade: só vale o número de alta em 1h retornado por DexScreener/GeckoTerminal.
+  // Pump.fun não mede variação (change1h fica 0 por padrão e change1hMeasured=false) — nunca conta como medição.
+  return !!(c && c.change1hMeasured === true && typeof c.change1h === "number" && isFinite(c.change1h));
+}
+function effectiveRise(c){
+  // Alta MEDIDA que vale pra trava, em ordem: 1) variação 1h da API (DexScreener/GeckoTerminal);
+  // 2) medição do próprio navegador (preço gravado na 1ª vista, comparado nas varreduras seguintes).
+  // Sem nenhuma das duas, NÃO há alta medida — Pump.fun sozinha e market cap não contam.
+  if(hasMeasuredChange1h(c)) return { value: c.change1h, src: "api", winMin: 60 };
+  if(c && c.browserMeasured && typeof c.browserChange === "number" && isFinite(c.browserChange)) return { value: c.browserChange, src: "navegador", winMin: c.browserWindowMin || 0 };
+  return null;
+}
+function hasRiseData(c){ return !!effectiveRise(c); }
+function fmtChange1h(c){
+  var e = effectiveRise(c);
+  if(!e) return (c && c.browserFirstSeen) ? "medindo no navegador…" : "sem medição";
+  if(e.src === "navegador") return fmtPct(e.value) + " (navegador · " + Math.max(1, Math.round(e.winMin)) + "min)";
+  return fmtPct(e.value);
+}
+function isRisingForOrder(c){
+  // SEM EXCEÇÃO: sem alta medida (API ou navegador), bloqueado — lançamento novo da Pump.fun com market cap alto NÃO passa.
+  var e = effectiveRise(c);
+  if(!e) return false;
+  if(e.value < (state.cfg.minRise1h||15)) return false;
+  if(e.src === "api" && (c.change5m||0) < -3) return false; // 5min desabando derruba mesmo com 1h alto
+  return true;
+}
+function orderBlockReasons(c){
+  // TRAVA DURA DE ORDEM — foco em altos lucros: só token NOVO e SUBINDO.
+  // Token de meses / "auditado 95" / estabelecido é bloqueado pela idade, mesmo com score alto.
+  var reasons = [];
+  var ah = ageHours(c);
+  if(ah === null) reasons.push("idade desconhecida (sem data de criação — não dá pra provar que é novo)");
+  else if(ah > (state.cfg.maxAgeHours||24)) reasons.push("VELHO: " + (ah >= 720 ? Math.round(ah/720) + " mês(es)" : ah >= 48 ? Math.round(ah/24) + " dia(s)" : ah.toFixed(1) + "h") + " de vida — máximo permitido é " + (state.cfg.maxAgeHours||24) + "h");
+  if(!isRisingForOrder(c)){
+    var er = effectiveRise(c);
+    if(er) reasons.push("não está subindo o bastante: alta medida " + (er.src === "navegador" ? "no navegador (" + Math.max(1, Math.round(er.winMin)) + "min desde a 1ª vista)" : "na DexScreener/GeckoTerminal") + " de " + fmtPct(er.value) + " (mínimo +" + (state.cfg.minRise1h||15) + "% em 1h)");
+    else reasons.push("sem alta medida — bloqueado sem exceção: nem a DexScreener/GeckoTerminal mediram a variação em 1h, nem o navegador tem histórico suficiente deste token (o preço é gravado na 1ª varredura e a alta é medida nas seguintes; Pump.fun sozinha e market cap não contam)");
+  }
+  if(scoreCoin(c).total < state.cfg.minScore) reasons.push("score " + scoreCoin(c).total + " < mínimo " + state.cfg.minScore);
+  if(!((c.liquidityUsd||0) > 0)) reasons.push("sem liquidez");
+  else if((c.liquidityUsd||0) > state.cfg.liqCap) reasons.push("liquidez acima do teto " + fmtUsd(state.cfg.liqCap));
+  rugBlockReasons(c).forEach(function(r){ reasons.push(r); });
+  return reasons;
+}
+function passesFilters(c){ return orderBlockReasons(c).length === 0; }
+
+/* ---------- medição de alta no navegador (histórico de preços local) ---------- */
+var priceStore = {}; // mint -> {firstTs, firstPrice, samples:[[ts,price],...]}
+function loadPriceStore(){
+  try{ var raw = localStorage.getItem(PRICE_KEY); priceStore = raw ? (JSON.parse(raw) || {}) : {}; }
+  catch(e){ priceStore = {}; }
+}
+function savePriceStore(){ try{ localStorage.setItem(PRICE_KEY, JSON.stringify(priceStore)); }catch(e){} }
+function annotateBrowser(c, now){
+  var rec = priceStore[c.mint];
+  c.browserFirstSeen = rec ? rec.firstTs : null;
+  c.browserSamples = rec ? rec.samples.length : 0;
+  c.browserRefPrice = rec ? rec.firstPrice : 0;
+  if(!rec || !c.priceUsd || c.priceUsd <= 0){ c.browserChange = null; c.browserWindowMin = 0; c.browserMeasured = false; return; }
+  // referência: amostra mais recente de até 1h atrás; se o histórico é mais curto que 1h, a mais antiga (desde a 1ª vista)
+  var target = now - 3600000, ref = rec.samples[0];
+  for(var i = 0; i < rec.samples.length; i++){ if(rec.samples[i][0] <= target) ref = rec.samples[i]; else break; }
+  c.browserRefPrice = ref[1];
+  c.browserWindowMin = (now - ref[0]) / 60000;
+  c.browserChange = ref[1] > 0 ? (c.priceUsd / ref[1] - 1) * 100 : null;
+  // medição válida: pelo menos 2 amostras e janela mínima de 1min (evita 1 tick isolado)
+  c.browserMeasured = !!(rec.samples.length >= 2 && c.browserWindowMin >= 1 && c.browserChange !== null && isFinite(c.browserChange));
+}
+function trackPrices(coins){
+  var now = Date.now(), changed = false;
+  (coins || []).forEach(function(c){
+    if(c.priceUsd && c.priceUsd > 0){
+      var rec = priceStore[c.mint];
+      if(!rec){
+        priceStore[c.mint] = { firstTs: now, firstPrice: c.priceUsd, samples: [[now, c.priceUsd]], lastSeen: now };
+        changed = true;
+      } else {
+        rec.lastSeen = now;
+        var last = rec.samples[rec.samples.length - 1];
+        if(((now - last[0]) >= 30000 && last[1] !== c.priceUsd) || (now - last[0]) >= 60000){
+          rec.samples.push([now, c.priceUsd]); changed = true;
+        }
+        var cutoff = now - 2 * 3600000;
+        var kept = rec.samples.filter(function(s){ return s[0] >= cutoff; });
+        if(kept.length !== rec.samples.length){ rec.samples = kept.length ? kept : [[now, c.priceUsd]]; changed = true; }
+      }
+    }
+    annotateBrowser(c, now);
+  });
+  // poda: some com token não visto há 24h e limita o histórico a 400 tokens
+  var keys = Object.keys(priceStore), pruned = false;
+  keys.forEach(function(k){ if(now - (priceStore[k].lastSeen || priceStore[k].firstTs) > 24 * 3600000){ delete priceStore[k]; pruned = true; } });
+  keys = Object.keys(priceStore);
+  if(keys.length > 400){
+    keys.sort(function(a,b){ return (priceStore[a].lastSeen||0) - (priceStore[b].lastSeen||0); });
+    keys.slice(0, keys.length - 400).forEach(function(k){ delete priceStore[k]; });
+    pruned = true;
+  }
+  if(changed || pruned) savePriceStore();
+}
+
+/* ---------- anti-rug (checagem on-chain antes de qualquer ordem) ---------- */
+var RUG_LIMITS = { devMaxPct: 10, top1MaxPct: 25, top10MaxPct: 70, minHolders: 50 };
+var RPC_URL = "https://api.mainnet-beta.solana.com";
+async function rpcCall(method, params){
+  var r = await fetch(RPC_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params }) });
+  if(!r.ok) throw new Error("RPC HTTP " + r.status);
+  var j = await r.json();
+  if(j.error) throw new Error((j.error && j.error.message) || "erro no RPC");
+  return j.result;
+}
+function rugEntry(c){ return (c && state.rugCache[c.mint]) || null; }
+function rugBlockReasons(c){
+  var e = rugEntry(c);
+  return (e && e.status === "block") ? e.reasons.map(function(r){ return "ANTI-RUG: " + r; }) : [];
+}
+function rugBadgeHtml(c){
+  var e = rugEntry(c);
+  if(!e) return "";
+  if(e.status === "block") return '<span class="badge-rug">Risco rug</span>';
+  if(e.status === "ok") return '<span class="badge-rugok">Anti-rug ok</span>';
+  if(e.status === "checking") return '<span class="badge-block">Anti-rug…</span>';
+  return "";
+}
+function ensureRugCheck(c, force){
+  if(!c) return Promise.resolve(null);
+  var e = state.rugCache[c.mint];
+  if(e && e.status === "checking" && e.promise) return e.promise;
+  if(e && !force && e.status !== "checking" && (Date.now() - e.checkedAt) < 5 * 60000) return Promise.resolve(e);
+  var entry = { status: "checking", checks: [], reasons: [], checkedAt: Date.now(), promise: null };
+  entry.promise = runRugCheck(c).then(function(done){
+    state.rugCache[c.mint] = done; onRugUpdated(c); return done;
+  }).catch(function(err){
+    var unk = { status: "unknown", checks: [{ label: "Verificação anti-rug", status: "unknown", detail: "falhou agora: " + err.message }], reasons: [], checkedAt: Date.now(), promise: null };
+    state.rugCache[c.mint] = unk; onRugUpdated(c); return unk;
+  });
+  state.rugCache[c.mint] = entry;
+  return entry.promise;
+}
+function onRugUpdated(c){
+  if(state.selected && state.selected.mint === c.mint){ renderRugSection(c); renderTicket(); }
+  renderBestBuy();
+  if($("scanBody")) renderScanTable();
+  if($("radarBody")) renderRadar();
+}
+async function runRugCheck(c){
+  var checks = [], reasons = [], supplyUi = 0, top10Ex = null;
+  function add(label, status, detail){ checks.push({ label: label, status: status, detail: detail }); }
+  function pctTxt(v){ return (Math.round(v * 10) / 10).toLocaleString("pt-BR") + "%"; }
+  // 1) autoridades do mint + supply (RPC Solana, jsonParsed)
+  try{
+    var ai = await rpcCall("getAccountInfo", [c.mint, { encoding: "jsonParsed" }]);
+    var info = ai && ai.value && ai.value.data && ai.value.data.parsed && ai.value.data.parsed.info;
+    if(info){
+      var dec = info.decimals || 0;
+      supplyUi = parseFloat(info.supply) / Math.pow(10, dec);
+      var ma = info.mintAuthority || null, fa = info.freezeAuthority || null;
+      var isPump = c.sources && c.sources.indexOf("pumpfun") !== -1;
+      if(!ma) add("Mint authority", "ok", "revogada — ninguém emite tokens novos");
+      else if(isPump && c.bondingCurve && ma === c.bondingCurve) add("Mint authority", "ok", "na bonding curve da Pump.fun (padrão até o token graduar)");
+      else { add("Mint authority", "risk", "ABERTA (" + shortAddr(ma) + ") — o dev pode emitir mais tokens e diluir todo mundo"); reasons.push("mint authority aberta"); }
+      if(!fa) add("Freeze authority", "ok", "revogada — ninguém congela a sua carteira");
+      else { add("Freeze authority", "risk", "ABERTA (" + shortAddr(fa) + ") — podem congelar holders e impedir a venda"); reasons.push("freeze authority aberta"); }
+    } else add("Mint / freeze authority", "unknown", "o RPC não retornou os dados do mint");
+  }catch(e){ add("Mint / freeze authority", "unknown", "sem dados do RPC agora"); }
+  if(!supplyUi){
+    try{ var ts = await rpcCall("getTokenSupply", [c.mint]); if(ts && ts.value) supplyUi = ts.value.uiAmount || (parseFloat(ts.value.amount) / Math.pow(10, ts.value.decimals || 0)); }catch(e){}
+  }
+  // 2) concentração: maiores contas (excluindo pool e bonding curve) + carteira do dev
+  try{
+    var largest = await rpcCall("getTokenLargestAccounts", [c.mint]);
+    var accts = (largest && largest.value) || [];
+    if(accts.length && supplyUi > 0){
+      var owners = {};
+      try{
+        var multi = await rpcCall("getMultipleAccounts", [accts.slice(0, 10).map(function(a){ return a.address; }), { encoding: "jsonParsed" }]);
+        (multi && multi.value || []).forEach(function(v, i){ if(v && v.data && v.data.parsed && v.data.parsed.info) owners[accts[i].address] = v.data.parsed.info.owner; });
+      }catch(e){}
+      var excl = {};
+      if(c.pairAddress) excl[c.pairAddress] = 1;
+      if(c.bondingCurve) excl[c.bondingCurve] = 1;
+      if(c.assocBondingCurve) excl[c.assocBondingCurve] = 1;
+      var held = accts.filter(function(a){
+        if(c.assocBondingCurve && a.address === c.assocBondingCurve) return false;
+        var ow = owners[a.address];
+        return !(ow && excl[ow]);
+      }).map(function(a){ return (a.uiAmount != null ? a.uiAmount : (parseFloat(a.amount) / Math.pow(10, a.decimals || 0))); });
+      if(held.length){
+        var top1 = held[0] / supplyUi * 100;
+        var top10 = held.slice(0, 10).reduce(function(s, v){ return s + v; }, 0) / supplyUi * 100;
+        top10Ex = top10;
+        var concRisk = top1 > RUG_LIMITS.top1MaxPct || top10 > RUG_LIMITS.top10MaxPct;
+        add("Concentração (sem pool/curve)", concRisk ? "risk" : "ok", "maior holder " + pctTxt(top1) + " · top 10 somam " + pctTxt(top10) + " do supply" + (concRisk ? " — poucas carteiras mandam no token" : ""));
+        if(top1 > RUG_LIMITS.top1MaxPct) reasons.push("maior holder (fora pool/curve) com " + pctTxt(top1) + " do supply");
+        if(top10 > RUG_LIMITS.top10MaxPct) reasons.push("top 10 holders (fora pool/curve) com " + pctTxt(top10) + " do supply");
+      } else add("Concentração de holders", "unknown", "maiores contas são só pool/curve — sem leitura limpa agora");
+    } else add("Concentração de holders", "unknown", "sem dados de maiores contas no RPC");
+  }catch(e){ add("Concentração de holders", "unknown", "sem dados do RPC agora"); }
+  // 3) quanto o dev/criador ainda segura (Pump.fun informa o criador)
+  if(c.creator){
+    try{
+      var ta = await rpcCall("getTokenAccountsByOwner", [c.creator, { mint: c.mint }, { encoding: "jsonParsed" }]);
+      var devBal = 0;
+      ((ta && ta.value) || []).forEach(function(v){ var inf = v.account && v.account.data && v.account.data.parsed && v.account.data.parsed.info; if(inf && inf.tokenAmount) devBal += parseFloat(inf.tokenAmount.uiAmount || 0); });
+      if(supplyUi > 0){
+        var devPct = devBal / supplyUi * 100;
+        add("Carteira do dev/criador", devPct > RUG_LIMITS.devMaxPct ? "risk" : "ok", "dev ainda segura " + pctTxt(devPct) + " do supply" + (devPct > RUG_LIMITS.devMaxPct ? " — pode despejar em cima de quem comprar" : ""));
+        if(devPct > RUG_LIMITS.devMaxPct) reasons.push("dev/criador com " + pctTxt(devPct) + " do supply");
+      } else add("Carteira do dev/criador", "unknown", "sem supply confiável para calcular o % do dev");
+    }catch(e){ add("Carteira do dev/criador", "unknown", "sem dados do RPC agora"); }
+  } else add("Carteira do dev/criador", "unknown", "criador não informado pela fonte (só a Pump.fun informa)");
+  // 4) nº de holders (GeckoTerminal, quando informar)
+  try{
+    var gr = await fetch("https://api.geckoterminal.com/api/v2/networks/solana/tokens/" + c.mint, { headers: { "Accept": "application/json" } });
+    if(gr.ok){
+      var gj = await gr.json();
+      var hc = gj && gj.data && gj.data.attributes && gj.data.attributes.holders && gj.data.attributes.holders.count;
+      if(typeof hc === "number"){
+        add("Nº de holders", hc < RUG_LIMITS.minHolders ? "risk" : "ok", hc + " holders (GeckoTerminal)" + (hc < RUG_LIMITS.minHolders ? " — base minúscula, saída pode não existir" : ""));
+        if(hc < RUG_LIMITS.minHolders) reasons.push("poucos holders (" + hc + ")");
+      } else add("Nº de holders", "unknown", "GeckoTerminal não informou a contagem");
+    } else add("Nº de holders", "unknown", "GeckoTerminal não respondeu agora");
+  }catch(e){ add("Nº de holders", "unknown", "sem dados agora"); }
+  // 5) bundlers/snipers — avaliado pelo sinal on-chain disponível: concentração inicial fora pool/curve
+  if(top10Ex !== null && top10Ex > 60){
+    add("Bundlers / snipers", "risk", "concentração inicial de " + pctTxt(top10Ex) + " nos top 10 fora pool/curve — padrão típico de bundle/sniper comprando o lançamento em bloco");
+    reasons.push("sinais de bundle/sniper (concentração inicial " + pctTxt(top10Ex) + " fora pool/curve)");
+  } else if(top10Ex !== null){
+    add("Bundlers / snipers", "unknown", "sem fonte direta de bundle/sniper; pelo sinal indireto (concentração inicial de " + pctTxt(top10Ex) + " fora pool/curve) nada conclusivo");
+  } else add("Bundlers / snipers", "unknown", "sem fonte direta e sem leitura de concentração nesta checagem — não avaliado como ok");
+  // 6) LP travado/queimado — avaliado pelo estágio do token e pelo que as fontes expõem
+  var pumpSrc = c.sources && c.sources.indexOf("pumpfun") !== -1;
+  if(pumpSrc && c.pumpComplete === false) add("Liquidez travada / queimada (LP)", "unknown", "token ainda na bonding curve da Pump.fun: não existe LP de DEX para travar/queimar — a liquidez é a própria curve e depende do dev continuar");
+  else if(pumpSrc && c.pumpComplete === true) add("Liquidez travada / queimada (LP)", "unknown", "token graduado (Raydium): DexScreener/GeckoTerminal/RPC não expõem lock/burn do LP deste par — confira no Solscan antes de operar");
+  else add("Liquidez travada / queimada (LP)", "unknown", "nenhuma fonte consultada expõe lock/burn do LP deste par — sem dados, nunca tratado como ok");
+  var status = reasons.length ? "block" : (checks.some(function(x){ return x.status === "ok"; }) ? "ok" : "unknown");
+  return { status: status, checks: checks, reasons: reasons, checkedAt: Date.now(), promise: null };
+}
+function rugStatusPill(e){
+  if(!e) return '<span class="pill">não verificado</span>';
+  if(e.status === "checking") return '<span class="pill">verificando…</span>';
+  if(e.status === "block") return '<span class="pill off">RISCO ALTO — bloqueado</span>';
+  if(e.status === "ok") return '<span class="pill on">sem sinais altos</span>';
+  return '<span class="pill">sem dados suficientes</span>';
+}
+function rugChecksHtml(c){
+  // MESMA lista de checks (com selo de risco) usada no Analista e no Ticket
+  var e = rugEntry(c);
+  if(!e) return "";
+  if(e.status === "checking") return '<div class="small muted" style="margin:6px 0">Anti-rug: checando dev, concentração, mint/freeze, holders, bundlers/snipers e LP no RPC da Solana…</div>';
+  var rows = e.checks.map(function(ch){
+    var st = ch.status === "risk" ? '<span class="st red">Risco</span>' : ch.status === "ok" ? '<span class="st green">Ok</span>' : '<span class="st amber">Sem dados</span>';
+    return '<div class="rug-row"><div><b>' + esc(ch.label) + '</b><div class="dt" style="text-align:left">' + esc(ch.detail) + '</div></div>' + st + '</div>';
+  }).join("");
+  return '<div style="margin:8px 0"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px">' + rugStatusPill(e) +
+    '<span class="small muted">anti-rug às ' + new Date(e.checkedAt).toLocaleTimeString("pt-BR") + ' · limites: dev ≤ ' + RUG_LIMITS.devMaxPct + '% · top1 ≤ ' + RUG_LIMITS.top1MaxPct + '% · top10 ≤ ' + RUG_LIMITS.top10MaxPct + '% · holders ≥ ' + RUG_LIMITS.minHolders + '</span></div>' + rows + '</div>';
+}
+function renderRugSection(c){
+  var el = $("anRug"); if(!el || !c) return;
+  var e = rugEntry(c);
+  if(!e){ el.innerHTML = '<p class="muted" style="margin:0">Verificando on-chain…</p>'; ensureRugCheck(c); return; }
+  if(e.status === "checking"){ el.innerHTML = '<p class="muted" style="margin:0">Verificando dev, holders, autoridades, bundlers e LP no RPC da Solana…</p>'; return; }
+  el.innerHTML = rugChecksHtml(c) +
+    (e.status === "block" ? '<p class="small red" style="margin:8px 0 0"><b>Ordem bloqueada:</b> ' + esc(e.reasons.join("; ")) + '.</p>' : e.status === "ok" ? '<p class="small muted" style="margin:8px 0 0">Nenhum sinal alto detectado nestes checks — isso <b>não</b> é garantia contra rug.</p>' : '<p class="small amber" style="margin:8px 0 0">Sem dados suficientes: o modo automático pula este token; no manual, confira holders e autoridades antes de comprar.</p>');
+}
+function rugTicketHtml(c){
+  var e = rugEntry(c);
+  if(!e || e.status === "checking"){ if(!e) ensureRugCheck(c); return '<span class="amber">Anti-rug: verificando on-chain…</span><br>'; }
+  if(e.status === "block") return '<span class="red">Anti-rug: RISCO ALTO — ' + esc(e.reasons.join("; ")) + ' — ordem bloqueada.</span><br>';
+  if(e.status === "ok") return '<span class="green">Anti-rug: sem sinais altos detectados (dev, concentração, mint/freeze on-chain) — não é garantia.</span><br>';
+  return '<span class="amber">Anti-rug: sem dados suficientes — confira holders/autoridades manualmente antes de comprar.</span><br>';
 }
 function scoreBadge(score){
   var cls = score >= state.cfg.minScore ? "score-hi" : score >= 40 ? "score-mid" : "score-lo";
@@ -962,6 +1278,7 @@ function dexPairToCoin(p){
     volume1h: (p.volume && p.volume.h1) || 0,
     change5m: (p.priceChange && p.priceChange.m5) || 0,
     change1h: (p.priceChange && p.priceChange.h1) || 0, change24h: (p.priceChange && p.priceChange.h24) || 0,
+    change1hMeasured: !!(p.priceChange && p.priceChange.h1 !== null && p.priceChange.h1 !== undefined),
     txnsBuy24h: (p.txns && p.txns.h24 && p.txns.h24.buys) || 0, txnsSell24h: (p.txns && p.txns.h24 && p.txns.h24.sells) || 0,
     createdAt: p.pairCreatedAt || null, source:"dexscreener", sources:["dexscreener"],
     url: p.url || ("https://dexscreener.com/solana/" + p.pairAddress), urlDex: p.url || ("https://dexscreener.com/solana/" + p.pairAddress),
@@ -1055,9 +1372,10 @@ async function fetchPumpFunCoins(){
           mint: co.mint, name: co.name || "—", symbol: co.symbol || "?",
           pairAddress: co.raydium_pool || co.associated_bonding_curve || co.mint,
           priceUsd: price, liquidityUsd: liq, volume24h: 0, volume1h: 0,
-          change5m: 0, change1h: 0, change24h: 0,
+          change5m: 0, change1h: 0, change24h: 0, change1hMeasured: false,
           txnsBuy24h: co.reply_count || 0, txnsSell24h: 0,
           createdAt: co.created_timestamp || null, source:"pumpfun", sources:["pumpfun"],
+          creator: co.creator || null, bondingCurve: co.bonding_curve || null, assocBondingCurve: co.associated_bonding_curve || null,
           url: "https://pump.fun/coin/" + co.mint, urlDex: null, urlGecko: null,
           marketCapUsd: mcap || 0, pumpComplete: !!co.complete, pumpKing: !!co.is_king_of_the_hill
         });
@@ -1101,6 +1419,7 @@ async function fetchGeckoTerminalCoins(){
             volume24h: parseFloat(vol.h24) || 0, volume1h: parseFloat(vol.h1) || 0,
             change5m: parseFloat(ch.m5) || 0,
             change1h: parseFloat(ch.h1) || 0, change24h: parseFloat(ch.h24) || 0,
+            change1hMeasured: !!(ch.h1 !== null && ch.h1 !== undefined && ch.h1 !== ""),
             txnsBuy24h: (tx.h24 && tx.h24.buys) || 0, txnsSell24h: (tx.h24 && tx.h24.sells) || 0,
             createdAt: a.pool_created_at ? Date.parse(a.pool_created_at) : null,
             source:"geckoterminal", sources:["geckoterminal"],
@@ -1132,8 +1451,13 @@ function mergeCoins(lists){
       if(c.change5m) ex.change5m = c.change5m;
       if(c.change1h) ex.change1h = c.change1h;
       if(c.change24h) ex.change24h = c.change24h;
+      // medição de alta 1h: se qualquer fonte mediu (DexScreener/GeckoTerminal), o token combinado herda a medição e o valor real — inclusive 0%
+      if(c.change1hMeasured){ ex.change1hMeasured = true; ex.change1h = (typeof c.change1h === "number" ? c.change1h : 0); }
       if(c.urlDex) ex.urlDex = c.urlDex;
       if(c.urlGecko) ex.urlGecko = c.urlGecko;
+      if(c.creator && !ex.creator) ex.creator = c.creator;
+      if(c.bondingCurve && !ex.bondingCurve) ex.bondingCurve = c.bondingCurve;
+      if(c.assocBondingCurve && !ex.assocBondingCurve) ex.assocBondingCurve = c.assocBondingCurve;
       if(c.pairAddress && ex.source !== "dexscreener") ex.pairAddress = c.pairAddress;
       if(!ex.createdAt && c.createdAt) ex.createdAt = c.createdAt;
       if(c.createdAt && ex.createdAt && c.createdAt < ex.createdAt) ex.createdAt = c.createdAt;
@@ -1165,7 +1489,9 @@ async function fetchAllSources(){
   });
   renderSourceStats();
   if(!anyOk) throw new Error("Nenhuma fonte respondeu (Pump.fun, DexScreener e GeckoTerminal). Verifique a internet.");
-  return mergeCoins(lists);
+  var mergedCoins = mergeCoins(lists);
+  trackPrices(mergedCoins); // grava preço/hora no navegador e mede a alta nas próximas varreduras
+  return mergedCoins;
 }
 // compat: nome antigo usado no auto
 async function fetchRadar(){ return fetchAllSources(); }
@@ -1226,29 +1552,35 @@ function renderBestBuy(){
   $("bbPrice").textContent = fmtUsd(c.priceUsd);
   $("bbLiq").textContent = fmtUsd(c.liquidityUsd);
   $("bbVol").textContent = fmtUsd(c.volume24h);
-  $("bbChange").textContent = fmtPct(c.change1h);
+  $("bbChange").textContent = fmtChange1h(c);
   var srcNames = (c.sources||[]).map(function(s){ return s==="pumpfun"?"Pump.fun":s==="dexscreener"?"DexScreener":"GeckoTerminal"; }).join(" + ") || "—";
   var ageTxt = c.createdAt ? "criada há " + ageStr(c.createdAt) : "idade desconhecida";
-  var riseTxt = "variação 1h de " + fmtPct(c.change1h) + (c.change5m ? " (5min: " + fmtPct(c.change5m) + ")" : "");
+  var erBb = effectiveRise(c);
+  var riseTxt = erBb ? (erBb.src === "navegador" ? ("alta medida pelo navegador de " + fmtPct(erBb.value) + " em " + Math.max(1, Math.round(erBb.winMin)) + "min desde a 1ª vista") : ("variação 1h medida de " + fmtPct(erBb.value) + (c.change5m ? " (5min: " + fmtPct(c.change5m) + ")" : ""))) : "sem alta medida ainda (nem API, nem navegador — o navegador grava o preço e mede nas próximas varreduras)";
+  var rugE = rugEntry(c);
+  var rugTxt = !rugE ? "Anti-rug: verificação em andamento antes de qualquer ordem." : rugE.status === "block" ? ("Anti-rug: RISCO ALTO — " + rugE.reasons.join("; ") + ".") : rugE.status === "ok" ? "Anti-rug: sem sinais altos detectados (dev, concentração, mint/freeze)." : rugE.status === "checking" ? "Anti-rug: verificando on-chain…" : "Anti-rug: sem dados suficientes — o automático pula este token.";
   $("bbWhy").textContent = best.passes
-    ? "Fonte: " + srcNames + " · " + ageTxt + " · " + riseTxt + ". É a nº 1 agora porque tem o maior score entre as moedas das 3 fontes que passam nos seus filtros (score ≥ " + state.cfg.minScore + ", liquidez ≤ " + fmtUsd(state.cfg.liqCap) + ") — e o score atual premia moeda nova e subindo, não liquidez alta. Entrada sugerida: " + fmtSol(state.cfg.entry) + " SOL · alvo +" + state.cfg.target + "% · stop −" + state.cfg.stop + "%. Moeda recém-criada é risco máximo: confira o par antes de comprar."
-    : "Fonte: " + srcNames + " · " + ageTxt + " · " + riseTxt + ". Nenhuma moeda das 3 fontes passa nos filtros agora. Esta é a de maior score combinado, mas está FORA dos filtros (score " + sc.total + ", mínimo " + state.cfg.minScore + ") — o bot não compraria ela no automático.";
+    ? "Fonte: " + srcNames + " · " + ageTxt + " · " + riseTxt + ". É a nº 1 agora porque passou nas travas de ordem: nova (≤ " + (state.cfg.maxAgeHours||24) + "h), subindo com alta MEDIDA (≥ +" + (state.cfg.minRise1h||15) + "% em 1h, via API ou navegador), score ≥ " + state.cfg.minScore + " e liquidez ≤ " + fmtUsd(state.cfg.liqCap) + ". " + rugTxt + " Token velho/de meses e token sem alta medida não passam — sem exceção. Entrada sugerida: " + fmtSol(state.cfg.entry) + " SOL · alvo +" + state.cfg.target + "% · stop −" + state.cfg.stop + "%. Moeda recém-criada é risco máximo: confira o par antes de comprar."
+    : "Fonte: " + srcNames + " · " + ageTxt + " · " + riseTxt + ". Nenhum token NOVO e SUBINDO passa nas travas agora. Esta é a de maior score, mas está BLOQUEADA para ordens: " + orderBlockReasons(c).join("; ") + " — o bot não compraria ela, nem no automático nem no manual.";
   var buyBtn = $("btnBestBuy");
-  buyBtn.textContent = state.wallet ? ("Comprar esta — " + fmtSol(state.cfg.entry) + " SOL") : "Conectar Phantom para comprar";
-  buyBtn.disabled = !!state.position;
+  var rugBlocked = rugE && rugE.status === "block";
+  buyBtn.textContent = rugBlocked ? "Bloqueada pelo anti-rug" : (state.wallet ? ("Comprar esta — " + fmtSol(state.cfg.entry) + " SOL") : "Conectar Phantom para comprar");
+  buyBtn.disabled = !!state.position || !!rugBlocked;
+  if(!rugE) ensureRugCheck(c);
 }
 function coinRow(c, withTxns){
   var s = scoreCoin(c).total;
   var best = getBestBuy();
   var isBest = best && best.coin.mint === c.mint;
-  var sel = ' class="rowlink' + (state.selected && state.selected.mint === c.mint ? ' selected' : '') + (isBest ? ' is-best' : '') + '"';
-  var cells = '<td data-label="Moeda"><div class="coin-name">' + esc(c.name) + (isBest ? '<span class="best-badge">Melhor compra</span>' : '') + (isNewCoin(c) ? '<span class="badge-new">Novo · ' + ageStr(c.createdAt) + '</span>' : '') + (isRisingCoin(c) ? '<span class="badge-hot">Em alta ' + fmtPct(c.change1h) + '</span>' : '') + '</div><div class="coin-sym">$' + esc(c.symbol) + ' · ' + shortAddr(c.mint) + '</div><div>' + sourceBadges(c) + '</div></td>' +
+  var blocked = orderBlockReasons(c);
+  var sel = ' class="rowlink' + (state.selected && state.selected.mint === c.mint ? ' selected' : '') + (isBest ? ' is-best' : '') + (isOldCoin(c) ? ' is-old' : '') + '"';
+  var cells = '<td data-label="Moeda"><div class="coin-name">' + esc(c.name) + (isBest ? '<span class="best-badge">Melhor compra</span>' : '') + (isNewCoin(c) ? '<span class="badge-new">Novo · ' + ageStr(c.createdAt) + '</span>' : '') + (isRisingCoin(c) ? '<span class="badge-hot">Em alta ' + fmtChange1h(c) + '</span>' : '') + (isOldCoin(c) ? '<span class="badge-old">Velho · ' + ageStr(c.createdAt) + ' — bloqueado</span>' : '') + (!isOldCoin(c) && blocked.length ? '<span class="badge-block">Fora das ordens</span>' : '') + rugBadgeHtml(c) + '</div><div class="coin-sym">$' + esc(c.symbol) + ' · ' + shortAddr(c.mint) + '</div><div>' + sourceBadges(c) + '</div></td>' +
     '<td data-label="Score">' + scoreBadge(s) + '</td>' +
     '<td data-label="Preço" class="mono">' + fmtUsd(c.priceUsd) + '</td>' +
     '<td data-label="Liquidez" class="mono">' + fmtUsd(c.liquidityUsd) + '</td>' +
     '<td data-label="Volume 24h" class="mono">' + fmtUsd(c.volume24h) + '</td>';
-  if(withTxns) cells += '<td data-label="Transações 24h" class="mono">' + ((c.txnsBuy24h||0)+(c.txnsSell24h||0)) + '</td><td data-label="1h · Idade" class="mono ' + (c.change1h>=0?"green":"red") + '">' + fmtPct(c.change1h) + ' · ' + ageStr(c.createdAt) + '</td>';
-  else cells += '<td data-label="1h" class="mono ' + (c.change1h>=0?"green":"red") + '">' + fmtPct(c.change1h) + '</td><td data-label="Idade">' + ageStr(c.createdAt) + '</td>';
+  if(withTxns) cells += '<td data-label="Transações 24h" class="mono">' + ((c.txnsBuy24h||0)+(c.txnsSell24h||0)) + '</td><td data-label="1h · Idade" class="mono ' + (hasMeasuredChange1h(c) ? (c.change1h>=0?"green":"red") : "") + '">' + fmtChange1h(c) + ' · ' + ageStr(c.createdAt) + '</td>';
+  else cells += '<td data-label="1h" class="mono ' + (hasMeasuredChange1h(c) ? (c.change1h>=0?"green":"red") : "") + '">' + fmtChange1h(c) + '</td><td data-label="Idade">' + ageStr(c.createdAt) + '</td>';
   cells += '<td data-label=""><button class="btn sm" data-analyze="' + esc(c.mint) + '">Analisar</button></td>';
   return '<tr' + sel + ' data-mint="' + esc(c.mint) + '">' + cells + '</tr>';
 }
@@ -1278,6 +1610,8 @@ async function runScan(source){
     var pass = coins.filter(passesFilters);
     var newCount = coins.filter(isNewCoin).length;
     var risingCount = coins.filter(isRisingCoin).length;
+    var oldCount = coins.filter(isOldCoin).length;
+    log("Scanner", "Bloqueados por idade (>" + (state.cfg.maxAgeHours||24) + "h, incl. tokens de meses): " + oldCount + " de " + coins.length + " — esses NÃO geram ordem.");
     log("Scanner", "Varredura completa nas 3 fontes: " + coins.length + " moedas únicas (Pump.fun " + state.sourceStats.pumpfun.count + " · DexScreener " + state.sourceStats.dexscreener.count + " · GeckoTerminal " + state.sourceStats.geckoterminal.count + ") — " + newCount + " criadas há menos de 1h, " + risingCount + " em alta (≥+20% em 1h), " + pass.length + " passaram nos filtros (score ≥ " + state.cfg.minScore + ", liquidez ≤ " + fmtUsd(state.cfg.liqCap) + "). Ordem: " + (state.sortMode === "new" ? "criadas agora" : state.sortMode === "rising" ? "mais subindo" : "score") + ".");
     renderScanTable();
     $("scanStatus").textContent = pass.length + " aprovadas de " + coins.length + " · 3 fontes";
@@ -1331,6 +1665,14 @@ if(radarSrcSel) radarSrcSel.addEventListener("change", function(){
 });
 $("btnBestScan").addEventListener("click", async function(){ $("btnBestScan").textContent = "Buscando em Pump.fun + DexScreener + GeckoTerminal…"; await runScan("scanner"); $("btnBestScan").textContent = "Buscar a melhor compra agora"; });
 $("btnBestRescan").addEventListener("click", function(){ runScan("scanner"); });
+var rotScanBtn = $("btnRotScan");
+if(rotScanBtn) rotScanBtn.addEventListener("click", async function(){
+  rotScanBtn.textContent = "Escaneando tokens novos…";
+  await runScan("scanner");
+  rotScanBtn.textContent = "Escanear próximo token novo agora";
+  var bb = getBestBuy();
+  toast(bb && bb.passes ? "Próximo candidato da rotação: " + bb.coin.symbol + " (score " + scoreCoin(bb.coin).total + ")" : "Nenhum token novo e subindo passou nas travas agora.");
+});
 $("btnBestAnalyze").addEventListener("click", function(){ var b = getBestBuy(); if(b){ selectCoin(b.coin.mint, true); goto("analista"); } });
 $("btnBestBuy").addEventListener("click", async function(){
   var b = getBestBuy(); if(!b) return;
@@ -1358,21 +1700,27 @@ function selectCoin(mint, keepView){
   badge.textContent = "Score " + sc.total + "/100";
   badge.className = "score-badge " + (sc.total >= state.cfg.minScore ? "score-hi" : sc.total >= 40 ? "score-mid" : "score-lo");
   var ok = passesFilters(c);
-  $("anVerdict").textContent = ok ? "Passa nos filtros do bot" : "Fora dos filtros (score, liquidez ou sem liquidez)";
+  var blockReasons = orderBlockReasons(c);
+  $("anVerdict").textContent = ok ? "APROVADA para ordem: nova + subindo" : "BLOQUEADA para ordem: " + blockReasons.join(" · ");
   $("anVerdict").className = "pill " + (ok ? "on" : "off");
+  var erAn = effectiveRise(c);
+  var riseNote = erAn ? (erAn.src === "navegador" ? " — alta medida pelo NAVEGADOR em " + Math.max(1, Math.round(erAn.winMin)) + "min desde a 1ª vista (vale pra trava)" : " — alta medida via DexScreener/GeckoTerminal") : " — sem medição (nem API, nem navegador): ordem bloqueada";
   $("anStats").innerHTML =
     "Preço: " + fmtUsd(c.priceUsd) + "<br>" +
     "Liquidez: " + fmtUsd(c.liquidityUsd) + "<br>" +
     "Volume 24h: " + fmtUsd(c.volume24h) + "<br>" +
     "Market cap: " + (c.marketCapUsd ? fmtUsd(c.marketCapUsd) : "—") + "<br>" +
     "Compras/Vendas 24h: " + (c.txnsBuy24h||0) + " / " + (c.txnsSell24h||0) + "<br>" +
-    "Variação 5min / 1h / 24h: " + fmtPct(c.change5m) + " / " + fmtPct(c.change1h) + " / " + fmtPct(c.change24h) + "<br>" +
+    "Variação 5min / 1h / 24h: " + fmtPct(c.change5m) + " / " + fmtChange1h(c) + " / " + fmtPct(c.change24h) + riseNote + "<br>" +
+    (c.browserFirstSeen ? "Histórico no navegador: 1ª vista há " + ageStr(c.browserFirstSeen) + " a " + fmtUsd(c.browserRefPrice || 0) + " · " + (c.browserSamples || 0) + " amostras gravadas neste aparelho<br>" : "Histórico no navegador: preço gravado nesta varredura — a alta própria aparece nas próximas<br>") +
     "Criada: " + (c.createdAt ? new Date(c.createdAt).toLocaleString("pt-BR") + " (há " + ageStr(c.createdAt) + ")" : "—") + (isNewCoin(c) ? " · NOVO" : "") + (isRisingCoin(c) ? " · EM ALTA" : "") + (c.pumpComplete !== undefined ? "<br>Status Pump.fun: " + (c.pumpComplete ? "graduada (Raydium)" : "ainda na bonding curve") : "");
   var urls = coinUrls(c);
   $("anSources").innerHTML = "<div class='small muted' style='margin-bottom:4px'>Encontrada em:</div>" + sourceBadges(c);
   $("anPump").href = urls.pump;
   $("anDex").href = urls.dex;
   $("anGecko").href = c.urlGecko ? urls.gecko : ("https://www.geckoterminal.com/solana/tokens/" + c.mint);
+  renderRugSection(c);
+  if(!rugEntry(c)) ensureRugCheck(c);
   renderTicket();
   if(!keepView){ /* fica na view atual */ }
   document.querySelectorAll("tr[data-mint]").forEach(function(tr){
@@ -1399,14 +1747,21 @@ function renderTicket(){
     "Entrada: <b>" + fmtSol(entry) + " SOL</b><br>" +
     "Preço atual: " + fmtUsd(c.priceUsd) + "<br>" +
     "Score: " + scoreCoin(c).total + " (mínimo " + state.cfg.minScore + ")<br>" +
+    "Idade: " + (c.createdAt ? ageStr(c.createdAt) + " (máx. " + (state.cfg.maxAgeHours||24) + "h)" : "desconhecida") + " · Alta 1h: " + fmtChange1h(c) + " (mín. medido +" + (state.cfg.minRise1h||15) + "%)<br>" +
+    rugTicketHtml(c) +
+    rugChecksHtml(c) +
+    (passesFilters(c) ? '<span class="green">Trava de ordem: APROVADA — token novo, subindo e sem rug detectado.</span><br>' : '<span class="red">Trava de ordem: BLOQUEADA — ' + esc(orderBlockReasons(c).join("; ")) + '</span><br>') +
     "Alvo: +" + state.cfg.target + "% · Stop: −" + state.cfg.stop + "%<br>" +
     '<span class="amber">Atrito estimado: ~' + fmtSol(frictionSol(entry)) + " SOL (~23% nesta entrada)</span>" +
     "</div>";
   maybeEnableTrade();
 }
 function maybeEnableTrade(){
-  var can = !!state.selected && !!state.wallet && !state.position;
+  var rugE = state.selected ? rugEntry(state.selected) : null;
+  var rugBlocked = !!(rugE && rugE.status === "block");
+  var can = !!state.selected && !!state.wallet && !state.position && !rugBlocked;
   $("btnBuy").disabled = !can;
+  $("btnBuy").textContent = rugBlocked ? "Compra bloqueada pelo anti-rug" : "Comprar e assinar na Phantom";
   $("btnSell").disabled = !(state.position && state.wallet);
   $("btnRefreshPos").disabled = !state.position;
 }
@@ -1447,14 +1802,26 @@ async function jupiterSwap(inputMint, outputMint, amountRaw, isBuy){
 async function buySelected(){
   var c = state.selected; if(!c) return;
   if(state.position){ toast("Já existe uma posição aberta (máx. 1)."); return; }
-  if(!passesFilters(c)){
-    var okF = await confirmModal("Fora dos filtros",
-      "Esta moeda <b>não passa</b> nos filtros do Gestor de Risco (score " + scoreCoin(c).total + ", mínimo " + state.cfg.minScore + "; liquidez " + fmtUsd(c.liquidityUsd) + ", teto " + fmtUsd(state.cfg.liqCap) + ").<br><br>Comprar mesmo assim ignora sua própria regra de risco.");
-    if(!okF) return;
+  var blockReasons = orderBlockReasons(c);
+  if(blockReasons.length){
+    await confirmModal("Ordem bloqueada — só token novo subindo",
+      "Este bot é focado em <b>altos lucros em lançamentos</b> e <b>não gera ordem</b> para este token:<br><br>• " + blockReasons.map(esc).join("<br>• ") + "<br><br>Token velho (semanas/meses), token parado, token sem variação medida ou token estabelecido de auditoria alta não entra — nem no manual. Escolha um token NOVO (≤ " + (state.cfg.maxAgeHours||24) + "h) e SUBINDO com alta MEDIDA (≥ +" + (state.cfg.minRise1h||15) + "% em 1h) no Scanner/Radar.");
+    log("Trader", "Ordem BLOQUEADA para " + c.symbol + ": " + blockReasons.join("; "));
+    return;
+  }
+  // anti-rug roda ANTES de montar a compra — risco alto bloqueia mesmo com token novo e subindo
+  var rugRes = await ensureRugCheck(c);
+  if(rugRes && rugRes.status === "block"){
+    await confirmModal("Ordem bloqueada pelo anti-rug",
+      "O anti-rug encontrou <b>risco alto</b> em <b>" + esc(c.name) + " ($" + esc(c.symbol) + ")</b>:<br><br>• " + rugRes.reasons.map(esc).join("<br>• ") + "<br><br>Token novo e subindo com cara de rug <b>não entra</b> — nem no manual. Veja os checks completos no Analista.");
+    log("Anti-Rug", "Compra BLOQUEADA para " + c.symbol + ": " + rugRes.reasons.join("; "));
+    renderTicket();
+    return;
   }
   var entry = state.cfg.entry;
   var ok = await confirmModal("Confirmar compra real",
     "Você vai comprar <b>" + esc(c.name) + " ($" + esc(c.symbol) + ")</b> com <b>" + fmtSol(entry) + " SOL</b> reais.<br><br>" +
+    (rugRes && rugRes.status === "ok" ? "Anti-rug: sem sinais altos detectados (dev, concentração, mint/freeze) — isso não é garantia.<br><br>" : rugRes && rugRes.status === "unknown" ? "<b>Anti-rug: sem dados suficientes</b> das fontes/RPC — a conferência de holders e autoridades é sua antes de assinar.<br><br>" : "") +
     "Atrito estimado de ~23% nesta entrada. Meme coins podem ir a zero. A Phantom vai abrir para você assinar.");
   if(!ok) return;
   $("btnBuy").disabled = true;
@@ -1512,7 +1879,14 @@ async function sellPosition(reason){
     log("Trader", "Venda confirmada: " + fmtSol(outSol) + " SOL (P&L " + fmtSol(pnl) + "). Tx: " + res.signature);
     toast("Venda confirmada · P&L " + fmtSol(pnl) + " SOL");
     state.position = null; save();
-    renderPosition(); renderBank(); renderHistory(); maybeEnableTrade(); refreshBalance();
+    renderPosition(); renderBank(); renderHistory(); maybeEnableTrade(); refreshBalance(); renderRotation();
+    // ROTAÇÃO imediata: vendeu (alvo ou stop) → volta a escanear só tokens novos e subindo, sem reentrar neste
+    if(state.auto){
+      log("Rotação", "Vendeu " + p.symbol + " (" + reason + ") → rotacionando em 2s: nova varredura só de tokens novos e subindo para a próxima compra de " + fmtSol(state.cfg.entry) + " SOL.");
+      setTimeout(function(){ if(state.auto && !state.position) autoCycle(); }, 2000);
+    } else {
+      log("Rotação", "Vendeu " + p.symbol + " (" + reason + "). Ciclo pronto para a próxima: escanear tokens novos e subindo (botão no painel de rotação da Visão Geral).");
+    }
   }catch(e){
     log("Trader", "Venda falhou: " + e.message);
     toast("Venda falhou: " + e.message);
@@ -1547,6 +1921,31 @@ function renderPosition(){
     $("ovPosSub").textContent = "Posição: " + p.symbol + " " + fmtPct(pct);
   }
   maybeEnableTrade();
+  renderRotation();
+}
+
+/* ---------- ciclo de rotação ---------- */
+function renderRotation(){
+  var stepsEl = $("rotSteps"), phaseEl = $("rotPhase"), barEl = $("rotBar"), goalEl = $("rotGoalTxt");
+  if(!stepsEl || !phaseEl) return;
+  var last = state.history[0] || null;
+  var recentSell = !!(last && (Date.now() - last.date) < 10 * 60000);
+  var active = state.position ? 1 : (recentSell ? 2 : 0);
+  var labels = ["1 · Comprar token novo subindo", "2 · Dobrar +" + state.cfg.target + "% (ou stop −" + state.cfg.stop + "%)", "3 · Vender e rotacionar pro próximo novo"];
+  stepsEl.innerHTML = labels.map(function(l, i){
+    return (i ? '<span class="rot-arrow">→</span>' : '') + '<span class="rot-step' + (i === active ? ' active' : '') + '">' + esc(l) + '</span>';
+  }).join("");
+  var alvoWins = state.history.filter(function(h){ return (h.reason || "").indexOf("alvo") !== -1; }).length;
+  var phaseTxt;
+  if(state.position) phaseTxt = "Fase: EM POSIÇÃO em " + state.position.symbol + " — aguardando dobrar (+" + state.cfg.target + "%) ou o stop (−" + state.cfg.stop + "%). Vendeu, rotaciona na hora.";
+  else if(recentSell) phaseTxt = "Fase: ROTACIONANDO — vendeu " + last.symbol + " (" + esc(last.reason) + ", P&L " + fmtSol(last.pnlSol) + " SOL) e já procura o próximo token novo. Sem reentrar no que vendeu.";
+  else phaseTxt = "Fase: PROCURANDO — varrendo Pump.fun + DexScreener + GeckoTerminal por token novo (≤ " + (state.cfg.maxAgeHours||24) + "h), subindo (≥ +" + (state.cfg.minRise1h||15) + "% medido) e sem rug.";
+  phaseEl.innerHTML = esc(phaseTxt) + "<br>Ciclos concluídos: " + state.history.length + " · vendas no alvo: " + alvoWins + " · entrada por ciclo: " + fmtSol(state.cfg.entry) + " SOL · 1 posição por vez" +
+    (last ? "<br>Última rotação: " + esc(last.symbol) + " · " + esc(last.reason) + " · " + (last.pnlSol > 0 ? "+" : "") + fmtSol(last.pnlSol) + " SOL · " + new Date(last.date).toLocaleString("pt-BR") : "<br>Nenhuma rotação concluída ainda — o ciclo começa na primeira venda.");
+  var now = state.cfg.bankroll + realizedPnl();
+  var pctGoal = Math.max(0, Math.min(100, now / state.cfg.goal * 100));
+  if(barEl) barEl.style.width = pctGoal + "%";
+  if(goalEl) goalEl.textContent = "Banca na rotação: " + fmtSol(now) + " SOL de " + fmtSol(state.cfg.goal, 2) + " SOL da meta (" + pctGoal.toFixed(1) + "%) · banca inicial " + fmtSol(state.cfg.bankroll) + " SOL · faltam " + fmtSol(Math.max(0, state.cfg.goal - now)) + " SOL.";
 }
 
 /* ---------- banca / histórico ---------- */
@@ -1573,6 +1972,7 @@ function renderBank(){
   $("bkGoalLbl").textContent = fmtSol(state.cfg.goal, 2) + " SOL";
   $("bkGoalSub").textContent = "Banca atual de " + fmtSol(now) + " SOL = " + pctGoal.toFixed(1) + "% da meta. Faltam " + fmtSol(Math.max(0, state.cfg.goal - now)) + " SOL.";
   renderRisk();
+  renderRotation();
 }
 function renderHistory(){
   var tb = $("histBody");
@@ -1604,6 +2004,10 @@ $("btnClearHist").addEventListener("click", async function(){
 function renderRisk(){
   var c = state.cfg;
   var rules = [
+    ["SÓ token NOVO (≤ " + (c.maxAgeHours||24) + "h)", "Trava dura de idade: token com mais de " + (c.maxAgeHours||24) + "h — e principalmente token de semanas/meses — é bloqueado para qualquer ordem, mesmo com score 95, auditoria alta ou liquidez grande. Moeda estabelecida não é o foco: o lucro alto está no lançamento.", false],
+    ["SÓ token SUBINDO com alta MEDIDA (≥ +" + (c.minRise1h||15) + "% em 1h)", "Sem exceção: token sem alta medida é bloqueado — a Pump.fun sozinha não mede alta, e lançamento novo com market cap alto NÃO conta como subindo. A medição vale de duas formas: variação 1h real da DexScreener/GeckoTerminal OU a medição do próprio navegador, que grava preço e hora na 1ª vez que vê o token (neste aparelho) e compara nas varreduras seguintes — é assim que token só da Pump.fun pode passar, e só depois de acumular histórico. Token parado, caindo ou ainda sem medição não gera compra — nem no automático, nem no ticket manual.", false],
+    ["ANTI-RUG obrigatório", "Antes de qualquer ordem o bot lê on-chain e mostra cada check no Analista e no Ticket, com selo de risco: quanto o dev/criador ainda segura (bloqueia > 10% do supply), concentração fora pool/curve (bloqueia top 1 > 25% ou top 10 > 70%), mint/freeze authority abertos, nº de holders quando a fonte informa (bloqueia < 50), bundlers/snipers (avaliados pela concentração inicial fora pool/curve — acima de 60% bloqueia) e LP travado/queimado (avaliado pelo estágio do token; quando nenhuma fonte expõe o dado, o check fica 'sem dados', nunca 'ok'). Risco alto de rug = botão de compra bloqueado com o motivo, mesmo com token novo e subindo.", false],
+    ["ROTAÇÃO: dobrou, vendeu, próximo novo", "Vendeu no alvo (+" + c.target + "%) ou no stop (−" + c.stop + "%), o ciclo recomeça na hora: nova varredura só de tokens novos e subindo, sem reentrar em token já negociado nesta banca. Uma posição por vez, sempre.", false],
     ["1 posição por vez", "Máximo de " + c.maxPos + " posição aberta. Com banca de " + fmtSol(c.bankroll) + " SOL, dividir a entrada só aumenta o atrito.", false],
     ["Alvo único: +" + c.target + "%", "Vende tudo quando a posição dobra. Sem venda parcial, sem 'deixar correr'.", false],
     ["Stop: −" + c.stop + "%", "Vende tudo ao cair " + c.stop + "% do preço de entrada, sem exceção.", false],
@@ -1628,6 +2032,7 @@ function renderRisk(){
     "Banca: " + fmtSol(c.bankroll) + " SOL · Meta: " + fmtSol(c.goal,2) + " SOL<br>" +
     "Alvo: +" + c.target + "% · Stop: −" + c.stop + "%<br>" +
     "Score mínimo: " + c.minScore + " · Liquidez máx: " + fmtUsd(c.liqCap) + "<br>" +
+    "Ordem só: token ≤ " + (c.maxAgeHours||24) + "h E alta ≥ +" + (c.minRise1h||15) + "% em 1h (trava dura)<br>" +
     "Posições: " + c.maxPos + " · Automático: " + (state.auto ? "ligado" : "desligado");
 }
 
@@ -1640,6 +2045,8 @@ function fillConfig(){
   $("cfgScore").value = state.cfg.minScore;
   $("cfgLiq").value = state.cfg.liqCap;
   $("cfgGoal").value = state.cfg.goal;
+  if($("cfgMaxAge")) $("cfgMaxAge").value = state.cfg.maxAgeHours;
+  if($("cfgMinRise")) $("cfgMinRise").value = state.cfg.minRise1h;
   $("cfgMaxPos").value = state.cfg.maxPos;
 }
 $("configForm").addEventListener("submit", function(ev){
@@ -1652,6 +2059,8 @@ $("configForm").addEventListener("submit", function(ev){
     minScore: Math.min(100, Math.max(0, parseInt($("cfgScore").value,10) || DEFAULTS.minScore)),
     liqCap: Math.max(1000, parseFloat($("cfgLiq").value) || DEFAULTS.liqCap),
     goal: Math.max(0.01, parseFloat($("cfgGoal").value) || DEFAULTS.goal),
+    maxAgeHours: Math.min(168, Math.max(1, parseInt($("cfgMaxAge").value,10) || DEFAULTS.maxAgeHours)),
+    minRise1h: (function(){ var v = parseInt($("cfgMinRise").value,10); return isNaN(v) ? DEFAULTS.minRise1h : Math.min(500, Math.max(0, v)); })(),
     maxPos: 1
   };
   save(); fillConfig(); renderBank(); renderTicket();
@@ -1694,24 +2103,35 @@ $("autoToggle").addEventListener("change", async function(){
 });
 async function autoCycle(){
   if(!state.auto) return;
-  if(!state.position){
-    var coins = await runScan("scanner");
-    var pick = (coins || []).find(passesFilters);
-    if(pick){
-      selectCoin(pick.mint, true);
-      log("Trader", "Automático: comprando " + pick.symbol + " (score " + scoreCoin(pick).total + ").");
-      state.selected = pick; renderTicket();
-      // compra sem o modal de confirmação manual, mas a Phantom ainda assina
-      var entry = state.cfg.entry;
-      try{
-        var res = await jupiterSwap(SOL_MINT, pick.mint, Math.round(entry*1e9), true);
-        state.position = { mint: pick.mint, symbol: pick.symbol, name: pick.name, entrySol: entry, tokenAmount: res.outAmount, entryPriceUsd: pick.priceUsd, openedAt: Date.now(), buyTx: res.signature, lastPriceUsd: pick.priceUsd };
-        save(); renderPosition(); refreshBalance();
-        log("Trader", "Automático: compra de " + pick.symbol + " confirmada. Tx " + res.signature);
-      }catch(e){ log("Trader", "Automático: compra falhou (" + e.message + ")."); }
-    } else {
-      log("Scanner", "Automático: nenhuma moeda passou nos filtros nesta varredura.");
-    }
+  if(state.position) return;
+  var coins = await runScan("scanner");
+  // ROTAÇÃO: nunca reentra em token já negociado nesta banca (nem no que acabou de vender) — foco é token novo
+  var traded = {};
+  state.history.forEach(function(h){ traded[h.mint] = 1; });
+  var passing = (coins || []).filter(passesFilters);
+  var candidates = passing.filter(function(x){ return !traded[x.mint]; });
+  if(passing.length && !candidates.length) log("Rotação", "Os aprovados desta varredura já foram negociados antes — rotação não reentra em token velho/conhecido.");
+  var bought = false;
+  for(var i = 0; i < candidates.length && i < 3 && !bought; i++){
+    var pick = candidates[i];
+    var rug = await ensureRugCheck(pick);
+    if(rug && rug.status === "block"){ log("Anti-Rug", "Automático pulou " + pick.symbol + " (risco rug): " + rug.reasons.join("; ")); continue; }
+    if(!rug || rug.status !== "ok"){ log("Anti-Rug", "Automático pulou " + pick.symbol + ": anti-rug sem dados suficientes para liberar a ordem."); continue; }
+    selectCoin(pick.mint, true);
+    log("Trader", "Automático: comprando " + pick.symbol + " (score " + scoreCoin(pick).total + ", anti-rug ok).");
+    state.selected = pick; renderTicket();
+    // compra sem o modal de confirmação manual, mas a Phantom ainda assina
+    var entry = state.cfg.entry;
+    try{
+      var res = await jupiterSwap(SOL_MINT, pick.mint, Math.round(entry*1e9), true);
+      state.position = { mint: pick.mint, symbol: pick.symbol, name: pick.name, entrySol: entry, tokenAmount: res.outAmount, entryPriceUsd: pick.priceUsd, openedAt: Date.now(), buyTx: res.signature, lastPriceUsd: pick.priceUsd };
+      save(); renderPosition(); renderRotation(); refreshBalance();
+      log("Trader", "Automático: compra de " + pick.symbol + " confirmada. Tx " + res.signature);
+      bought = true;
+    }catch(e){ log("Trader", "Automático: compra falhou (" + e.message + ")."); }
+  }
+  if(!bought && !candidates.length){
+    log("Scanner", "Automático: nenhum token NOVO (≤ " + (state.cfg.maxAgeHours||24) + "h) e SUBINDO com alta MEDIDA (≥ +" + (state.cfg.minRise1h||15) + "% em 1h, API ou navegador) passou nas travas nesta varredura — sem alta medida ou com risco rug, nenhuma ordem foi gerada.");
   }
 }
 async function positionWatch(){
@@ -1739,6 +2159,7 @@ $("btnDownload").addEventListener("click", function(){
 
 /* ---------- init ---------- */
 load();
+loadPriceStore();
 fillConfig();
 renderWallet();
 renderBank();
@@ -1747,6 +2168,10 @@ renderPosition();
 renderAuto();
 renderTicket();
 fetchSolPrice();
+log("Sistema", "Trava de ordem ATIVA (sem exceção): só token novo (≤ " + (state.cfg.maxAgeHours||24) + "h) e subindo com alta MEDIDA (≥ +" + (state.cfg.minRise1h||15) + "% em 1h). Token sem alta medida e token de meses/estabelecido são bloqueados.");
+log("Sistema", "Medição no navegador ATIVA: preço e hora de cada token ficam gravados neste aparelho (" + Object.keys(priceStore).length + " tokens com histórico) e a alta é medida nas varreduras seguintes — vale pra trava, principalmente em token só da Pump.fun.");
+log("Anti-Rug", "Filtro anti-rug ATIVO: dev > 10% do supply, top 1 > 25% ou top 10 > 70% (fora pool/curve), mint/freeze abertos ou holders < 50 bloqueiam a ordem com o motivo.");
+log("Rotação", "Ciclo de rotação ATIVO: 1 posição de " + fmtSol(state.cfg.entry) + " SOL por vez; vendeu no alvo ou no stop, o bot reescaneia tokens novos e subindo na hora, rumo à meta de " + fmtSol(state.cfg.goal, 2) + " SOL.");
 log("Sistema", "Phantom Bot Real (HTML único) carregado. Fontes: Pump.fun + DexScreener + GeckoTerminal. Config: entrada " + fmtSol(state.cfg.entry) + " SOL · banca " + fmtSol(state.cfg.bankroll) + " SOL · alvo +" + state.cfg.target + "% · stop −" + state.cfg.stop + "% · score ≥ " + state.cfg.minScore + ".");
 log("Sistema", "Modo automático " + (state.auto ? "ligado" : "desligado") + ". Nenhuma chave privada é pedida ou armazenada — só o endereço público.");
 if(state.wallet){ log("Wallet", "Endereço lembrado: " + shortAddr(state.wallet) + ". Reconecte na Phantom se ela pedir."); refreshBalance(); }
