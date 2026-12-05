@@ -195,20 +195,125 @@
   .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--panel2);border:1px solid var(--purple);color:var(--txt);border-radius:12px;padding:11px 18px;font-size:.88rem;opacity:0;pointer-events:none;transition:all .25s;z-index:70;max-width:92vw;text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+  /* ---------- mobile hero: carteira + melhor compra ---------- */
+  .wallet-hero{
+    background:linear-gradient(135deg,rgba(153,69,255,.28),rgba(20,241,149,.10) 55%,rgba(19,11,36,.9));
+    border:1px solid rgba(153,69,255,.55);border-radius:18px;padding:18px;margin-bottom:14px;
+  }
+  .wallet-hero .wh-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .wallet-hero .wh-label{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--purple2)}
+  .wallet-hero .wh-bal{font-family:var(--mono);font-size:2rem;font-weight:700;line-height:1.05;margin:6px 0 2px}
+  .wallet-hero .wh-addr{font-family:var(--mono);font-size:.8rem;color:var(--muted);word-break:break-all}
+  .wallet-hero .wh-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .wallet-hero .wh-actions .btn{flex:1;min-height:50px;font-size:.95rem}
+  .wh-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+  .wh-stats div{background:rgba(8,4,15,.55);border:1px solid var(--line-soft);border-radius:12px;padding:10px}
+  .wh-stats b{display:block;font-family:var(--mono);font-size:.95rem}
+  .wh-stats span{font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+
+  .best-buy{
+    border:1px solid rgba(20,241,149,.55);border-radius:18px;padding:18px;margin-bottom:14px;
+    background:linear-gradient(160deg,rgba(20,241,149,.10),rgba(19,11,36,.95) 55%);
+    box-shadow:0 0 28px rgba(20,241,149,.12);
+  }
+  .best-buy .bb-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .best-buy .bb-tag{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#04160d;background:var(--green);border-radius:999px;padding:5px 11px}
+  .best-buy .bb-name{font-size:1.45rem;font-weight:800;line-height:1.15;margin:2px 0}
+  .best-buy .bb-score{font-family:var(--mono);font-size:2.1rem;font-weight:700;color:var(--green);line-height:1}
+  .best-buy .bb-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+  .best-buy .bb-grid div{background:rgba(8,4,15,.55);border:1px solid var(--line-soft);border-radius:12px;padding:10px 12px}
+  .best-buy .bb-grid span{display:block;font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .best-buy .bb-grid b{font-family:var(--mono);font-size:1rem}
+  .best-buy .bb-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .best-buy .bb-actions .btn{flex:1;min-height:52px;font-size:.98rem}
+  .best-buy .bb-why{font-size:.88rem;color:var(--muted);line-height:1.6;margin:0}
+  .best-badge{display:inline-block;background:var(--green);color:#04160d;font-size:.68rem;font-weight:800;letter-spacing:.05em;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle;text-transform:uppercase}
+  tr.is-best td{background:rgba(20,241,149,.07)}
+  .src-badge{display:inline-block;font-size:.64rem;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:2px 7px;margin:3px 4px 0 0;text-transform:uppercase;border:1px solid}
+  .src-pump{color:#14f195;border-color:rgba(20,241,149,.5);background:rgba(20,241,149,.10)}
+  .src-dex{color:#ab9ff2;border-color:rgba(171,159,242,.55);background:rgba(153,69,255,.14)}
+  .src-gecko{color:#ffb84d;border-color:rgba(255,184,77,.5);background:rgba(255,184,77,.10)}
+  .badge-new{display:inline-block;background:#14f195;color:#04160d;font-size:.64rem;font-weight:800;letter-spacing:.05em;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:middle;text-transform:uppercase}
+  .badge-hot{display:inline-block;background:#ffb84d;color:#241300;font-size:.64rem;font-weight:800;letter-spacing:.05em;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:middle;text-transform:uppercase}
+  .sort-filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:center}
+  .sort-filters span{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .sort-filters button{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 14px;font-weight:800;font-size:.84rem;cursor:pointer;min-height:42px}
+  .sort-filters button.active{color:#04160d;border-color:var(--green);background:var(--green)}
+  .source-filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+  .source-filters button{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 14px;font-weight:800;font-size:.84rem;cursor:pointer;min-height:42px}
+  .source-filters button.active{color:#fff;border-color:var(--purple);background:linear-gradient(135deg,rgba(153,69,255,.38),rgba(109,40,217,.22))}
+  .source-filters button b{font-family:var(--mono);font-weight:700}
+  .source-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .source-stats .ss{background:rgba(8,4,15,.55);border:1px solid var(--line-soft);border-radius:12px;padding:11px 12px}
+  .source-stats .ss b{display:block;font-size:.92rem}
+  .source-stats .ss span{font-size:.74rem;color:var(--muted);line-height:1.45;display:block}
+  .source-stats .ss .dotline{display:flex;align-items:center;gap:7px}
+  .source-stats .ss i{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none;display:inline-block}
+  .source-stats .ss i.ok{background:var(--green);box-shadow:0 0 8px rgba(20,241,149,.7)}
+  .source-stats .ss i.err{background:var(--red)}
+  @media(max-width:760px){.source-stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.source-stats .ss{padding:9px}.source-stats .ss b{font-size:.8rem}.source-stats .ss span{font-size:.68rem}}
+
   @media (max-width:960px){
     .grid.cols4{grid-template-columns:repeat(2,1fr)}
     .grid.cols3{grid-template-columns:1fr}
     .grid.cols2{grid-template-columns:1fr}
     .form-grid{grid-template-columns:1fr}
   }
+  /* ---------- MOBILE-FIRST (celular) ---------- */
   @media (max-width:760px){
+    body{font-size:15.5px}
+    .topbar{padding:10px 12px;gap:8px;position:sticky;top:0}
+    .brand{font-size:.95rem;width:100%}
+    .brand .pill{display:none}
+    .wallet-box{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+    .wallet-box .btn.primary{grid-column:1 / -1;min-height:50px;font-size:1rem;width:100%}
+    .wallet-bal{font-size:.95rem;font-weight:700}
+    .wallet-addr{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .shell{grid-template-columns:1fr}
-    nav.side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line-soft);padding:12px;display:flex;flex-wrap:wrap;gap:6px}
-    nav.side .nav-label{width:100%;margin:6px 4px 2px}
-    nav.side button{width:auto;padding:9px 13px}
-    main{padding:18px 14px 50px}
-    .table-wrap{overflow-x:auto}
-    .bar-row{grid-template-columns:100px 1fr 54px}
+    /* menu vira barra de pílulas fixa logo abaixo do topo — igual app no celular */
+    nav.side{
+      position:sticky;top:118px;z-index:25;height:auto;overflow-x:auto;overflow-y:hidden;
+      border-right:none;border-bottom:1px solid var(--line);padding:10px 10px;
+      display:flex;flex-wrap:nowrap;gap:8px;background:rgba(10,5,20,.94);backdrop-filter:blur(12px);
+      -webkit-overflow-scrolling:touch;scrollbar-width:none;
+    }
+    nav.side::-webkit-scrollbar{display:none}
+    nav.side .nav-label{display:none}
+    nav.side button{width:auto;flex:none;padding:11px 16px;min-height:48px;border-radius:999px;border:1px solid var(--line-soft);background:var(--panel);font-size:.9rem;white-space:nowrap}
+    nav.side button.active{border-color:var(--purple)}
+    main{padding:16px 12px 40px}
+    h1{font-size:1.35rem}
+    .view-head p{font-size:.92rem}
+    .risk-banner{font-size:.85rem;padding:12px 14px}
+    .grid.cols4{grid-template-columns:1fr 1fr;gap:10px}
+    .card{padding:14px;border-radius:16px}
+    .card .v{font-size:1.15rem}
+    .btn{min-height:48px}
+    /* tabelas viram cards empilhados — sem rolagem lateral */
+    .table-wrap{overflow:visible}
+    table,tbody,tr,td{display:block;width:100%}
+    thead{display:none}
+    tr.rowlink{border:1px solid var(--line-soft);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:rgba(24,14,46,.55)}
+    tr.is-best{border-color:rgba(20,241,149,.55)}
+    td{border-bottom:1px solid var(--line-soft);padding:8px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:right}
+    td:last-child{border-bottom:none}
+    td::before{content:attr(data-label);font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:left;flex:none}
+    td:first-child{display:block;text-align:left}
+    td:first-child::before{display:none}
+    td:last-child .btn{width:100%;min-height:48px}
+    .bar-row{grid-template-columns:92px 1fr 52px}
+    .wh-stats{grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .wh-stats b{font-size:.82rem}
+    .wallet-hero .wh-bal{font-size:1.7rem}
+    .best-buy .bb-grid{grid-template-columns:1fr 1fr}
+    .log{height:200px}
+    .modal-wrap{padding:10px;place-items:end center}
+    .modal{border-radius:18px 18px 14px 14px}
+    .toast{bottom:14px;width:calc(100vw - 24px)}
+  }
+  @media (max-width:380px){
+    .grid.cols4{grid-template-columns:1fr}
+    .wh-stats{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -257,6 +362,76 @@
         <h1>Visão Geral</h1>
         <p>Resumo da banca, da posição aberta e da atividade dos agentes. O bot começa desligado — nada executa até você ligar no Trader.</p>
       </div>
+
+      <!-- Carteira + saldo (destaque no celular) -->
+      <div class="wallet-hero" id="walletHero">
+        <div class="wh-top">
+          <div>
+            <div class="wh-label" id="whStatus">Carteira não conectada</div>
+            <div class="wh-bal" id="whBalance">— SOL</div>
+            <div class="wh-addr" id="whAddr">Conecte a Phantom dedicada do bot para ver o saldo on-chain em tempo real.</div>
+          </div>
+          <span class="pill off" id="whPill">Desconectada</span>
+        </div>
+        <div class="wh-stats">
+          <div><span>Banca do bot</span><b id="whBankroll">0,0059 SOL</b></div>
+          <div><span>Entrada</span><b id="whEntry">0,0020 SOL</b></div>
+          <div><span>Meta</span><b id="whGoal">0,25 SOL</b></div>
+        </div>
+        <div class="wh-actions">
+          <button class="btn primary" id="btnConnectHero">Conectar Phantom e ver saldo</button>
+          <button class="btn" id="btnRefreshBal" style="display:none">Atualizar saldo</button>
+        </div>
+        <p class="small muted" style="margin:10px 0 0">Só o endereço público é usado. Seed e chave privada nunca são pedidos — a assinatura acontece dentro da Phantom.</p>
+      </div>
+
+      <!-- Melhor compra possível -->
+      <div class="best-buy" id="bestBuyCard">
+        <div class="bb-head">
+          <span class="bb-tag">Melhor compra possível</span>
+          <span class="small muted" id="bbUpdated">Ainda não buscada</span>
+        </div>
+        <div id="bbEmpty">
+          <div class="bb-name">Qual é a melhor moeda agora?</div>
+          <p class="bb-why">O bot varre <b>Pump.fun + DexScreener + GeckoTerminal</b> focado em <b>moedas criadas agora (minutos de vida) e nas que mais estão subindo na 1h</b> — inclusive liquidez baixa, típica de lançamento. Junta, deduplica por mint e destaca a nº 1 que passa nos seus filtros: score ≥ 65 e liquidez ≤ $50k. Moeda grande e antiga não ganha prioridade só por ter liquidez alta.</p>
+          <div class="bb-actions" style="margin-top:14px">
+            <button class="btn green" id="btnBestScan">Buscar a melhor compra agora</button>
+          </div>
+        </div>
+        <div id="bbBody" style="display:none">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+            <div>
+              <div class="bb-name" id="bbName">—</div>
+              <div class="mono small muted" id="bbMint" style="word-break:break-all"></div>
+            </div>
+            <div style="text-align:right"><div class="bb-score" id="bbScore">—</div><div class="small muted">score / 100</div></div>
+          </div>
+          <div class="bb-grid">
+            <div><span>Preço</span><b id="bbPrice">—</b></div>
+            <div><span>Liquidez</span><b id="bbLiq">—</b></div>
+            <div><span>Volume 24h</span><b id="bbVol">—</b></div>
+            <div><span>Variação 1h</span><b id="bbChange">—</b></div>
+          </div>
+          <p class="bb-why" id="bbWhy"></p>
+          <div class="bb-actions" style="margin-top:14px">
+            <button class="btn green" id="btnBestBuy">Comprar esta — 0,002 SOL</button>
+            <button class="btn" id="btnBestAnalyze">Ver análise completa</button>
+          </div>
+          <div class="bb-actions" style="margin-top:10px">
+            <button class="btn ghost sm" id="btnBestRescan">Buscar de novo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <h2 style="margin-bottom:4px">Fontes de análise — lançamentos &amp; altas</h2>
+        <p class="small muted" style="margin:0 0 12px">A cada varredura o bot consulta as 3 fontes em paralelo pedindo as listas de <b>mais novas</b> (criação/recent pools) e de <b>maiores altas</b>, junta tudo e remove duplicadas pelo endereço (mint). Uma moeda que aparece em mais de uma fonte ganha todos os selos.</p>
+        <div class="source-stats" style="margin-bottom:0">
+          <div class="ss"><div class="dotline"><i id="srcDotPump"></i><b>Pump.fun</b></div><span id="srcInfoPump">Aguardando varredura — lançamentos direto da bonding curve.</span></div>
+          <div class="ss"><div class="dotline"><i id="srcDotDex"></i><b>DexScreener</b></div><span id="srcInfoDex">Aguardando varredura — pares Solana com preço, liquidez e volume.</span></div>
+          <div class="ss"><div class="dotline"><i id="srcDotGecko"></i><b>GeckoTerminal</b></div><span id="srcInfoGecko">Aguardando varredura — pools novas e em alta na Solana.</span></div>
+        </div>
+      </div>
       <div class="grid cols4">
         <div class="card"><div class="k">Banca atual</div><div class="v" id="ovBanca">0,0059 SOL</div><div class="sub">Banca configurada do bot</div></div>
         <div class="card"><div class="k">Meta</div><div class="v" id="ovMeta">0,25 SOL</div><div class="sub" id="ovMetaSub">Faltam 0,2441 SOL</div><div class="progress"><div id="ovMetaBar" style="width:2%"></div></div></div>
@@ -283,19 +458,36 @@
     <!-- ============ SCANNER ============ -->
     <section class="view" id="view-scanner">
       <div class="view-head">
-        <h1>Scanner</h1>
-        <p>Varre pares novos da Solana na DexScreener e aplica os filtros da sua configuração: score mínimo, teto de liquidez e idade mínima. Quem passa vai para o Analista.</p>
+        <h1>Scanner — criadas agora &amp; mais subindo</h1>
+        <p>Busca nas 3 fontes as <b>moedas que estão sendo criadas agora</b> e as <b>que mais estão subindo</b>: Pump.fun ordenado por criação (mais novas primeiro), DexScreener pelos perfis/boosts mais recentes e GeckoTerminal pelas <i>new pools</i>. Liquidez baixa de lançamento <b>não</b> elimina a moeda — o teto de $50k continua valendo, mas não há piso alto. Ordem padrão: <b>criadas agora</b>. Troque abaixo para “Mais subindo” (maior alta em 1h) ou “Score”.</p>
       </div>
       <div class="card">
+        <div class="source-stats">
+          <div class="ss"><div class="dotline"><i id="scanDotPump"></i><b>Pump.fun</b></div><span id="scanInfoPump">— moedas</span></div>
+          <div class="ss"><div class="dotline"><i id="scanDotDex"></i><b>DexScreener</b></div><span id="scanInfoDex">— moedas</span></div>
+          <div class="ss"><div class="dotline"><i id="scanDotGecko"></i><b>GeckoTerminal</b></div><span id="scanInfoGecko">— moedas</span></div>
+        </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
-          <button class="btn primary" id="btnScan">Varrer agora</button>
+          <button class="btn primary" id="btnScan">Varrer nas 3 fontes agora</button>
           <span class="pill" id="scanStatus">Aguardando varredura</span>
           <span class="small muted" id="scanUpdated"></span>
         </div>
+        <div class="source-filters" id="scanSourceFilters" role="group" aria-label="Filtrar por fonte">
+          <button data-src="all" class="active">Todas <b id="cntAll">0</b></button>
+          <button data-src="pumpfun">Pump.fun <b id="cntPump">0</b></button>
+          <button data-src="dexscreener">DexScreener <b id="cntDex">0</b></button>
+          <button data-src="geckoterminal">GeckoTerminal <b id="cntGecko">0</b></button>
+        </div>
+        <div class="sort-filters" id="scanSortFilters" role="group" aria-label="Ordenar moedas">
+          <span>Ordenar por</span>
+          <button data-sort="new" class="active">Criadas agora</button>
+          <button data-sort="rising">Mais subindo (1h)</button>
+          <button data-sort="score">Score</button>
+        </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Moeda</th><th>Score</th><th>Preço</th><th>Liquidez</th><th>Vol. 24h</th><th>1h</th><th>Idade</th><th></th></tr></thead>
-            <tbody id="scanBody"><tr><td colspan="8" class="muted">Nenhuma varredura ainda. Clique em “Varrer agora”.</td></tr></tbody>
+            <thead><tr><th>Moeda / Fonte</th><th>Score</th><th>Preço</th><th>Liquidez</th><th>Vol. 24h</th><th>1h</th><th>Idade</th><th></th></tr></thead>
+            <tbody id="scanBody"><tr><td colspan="8" class="muted">Nenhuma varredura ainda. Clique em “Varrer nas 3 fontes agora”.</td></tr></tbody>
           </table>
         </div>
       </div>
@@ -322,8 +514,11 @@
           <div class="card">
             <h2>Dados do par</h2>
             <div class="mono small" id="anStats" style="line-height:2"></div>
+            <div id="anSources" style="margin-top:10px"></div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-              <a class="btn sm" id="anDex" href="#" target="_blank" rel="noopener">Abrir na DexScreener</a>
+              <a class="btn sm" id="anPump" href="#" target="_blank" rel="noopener">Pump.fun</a>
+              <a class="btn sm" id="anDex" href="#" target="_blank" rel="noopener">DexScreener</a>
+              <a class="btn sm" id="anGecko" href="#" target="_blank" rel="noopener">GeckoTerminal</a>
               <button class="btn primary sm" id="anGoTrader">Montar ticket no Trader</button>
             </div>
           </div>
@@ -380,18 +575,24 @@
     <!-- ============ RADAR ============ -->
     <section class="view" id="view-radar">
       <div class="view-head">
-        <h1>Radar de Moedas</h1>
-        <p>Feed ao vivo da DexScreener (Solana): pares recentes ordenados por score. Toque numa moeda para analisar. Dados externos — confira sempre o par na DexScreener antes de operar.</p>
+        <h1>Radar de Moedas — lançamentos &amp; altas</h1>
+        <p>Feed combinado de <b>Pump.fun, DexScreener e GeckoTerminal</b> (Solana) priorizando <b>lançamentos de agora</b> (selo NOVO = menos de 1h) e <b>maiores altas</b> (selo EM ALTA = +20% ou mais em 1h), com o selo da fonte em cada linha. A ordem segue a escolhida no Scanner. Toque numa moeda para analisar — moeda recém-criada é a mais arriscada de todas, confira sempre o par na fonte antes de operar.</p>
       </div>
       <div class="card">
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
-          <button class="btn primary" id="btnRadar">Atualizar radar</button>
+          <button class="btn primary" id="btnRadar">Atualizar radar (3 fontes)</button>
           <label class="small muted" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="radarPassOnly" style="width:20px;height:20px" /> Só quem passa nos filtros</label>
+          <select id="radarSourceFilter" aria-label="Fonte do radar" style="background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:9px 12px;min-height:44px">
+            <option value="all">Todas as fontes</option>
+            <option value="pumpfun">Só Pump.fun</option>
+            <option value="dexscreener">Só DexScreener</option>
+            <option value="geckoterminal">Só GeckoTerminal</option>
+          </select>
           <span class="small muted" id="radarUpdated"></span>
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Moeda</th><th>Score</th><th>Preço (USD)</th><th>Liquidez</th><th>Vol. 24h</th><th>Txns 24h</th><th>24h</th><th></th></tr></thead>
+            <thead><tr><th>Moeda / Fonte</th><th>Score</th><th>Preço (USD)</th><th>Liquidez</th><th>Vol. 24h</th><th>Txns 24h</th><th>1h · Idade</th><th></th></tr></thead>
             <tbody id="radarBody"><tr><td colspan="8" class="muted">Clique em “Atualizar radar” para buscar os pares atuais.</td></tr></tbody>
           </table>
         </div>
@@ -514,7 +715,10 @@ var state = {
   history: [],           // trades fechados
   auto: false,
   botOn: false,
-  logs: []
+  logs: [],
+  sourceFilter: "all",
+  sortMode: "new",
+  sourceStats: { pumpfun:{count:0,ok:null,msg:""}, dexscreener:{count:0,ok:null,msg:""}, geckoterminal:{count:0,ok:null,msg:""} }
 };
 
 function save(){
@@ -614,6 +818,23 @@ function renderWallet(){
   $("walletBal").textContent = (connected && state.chainBalance != null) ? fmtSol(state.chainBalance) + " SOL on-chain" : "";
   $("statusDot").classList.toggle("on", connected);
   $("bkChain").textContent = connected ? (state.chainBalance != null ? fmtSol(state.chainBalance) + " SOL" : "Lendo…") : "Wallet desconectada";
+  /* hero mobile da carteira */
+  var heroBtn = $("btnConnectHero"), refBtn = $("btnRefreshBal");
+  if(heroBtn){
+    heroBtn.textContent = connected ? "Phantom conectada ✓" : "Conectar Phantom e ver saldo";
+    heroBtn.disabled = connected;
+    if(refBtn) refBtn.style.display = connected ? "" : "none";
+    $("whStatus").textContent = connected ? "Carteira conectada · saldo on-chain" : "Carteira não conectada";
+    $("whBalance").textContent = connected ? (state.chainBalance != null ? fmtSol(state.chainBalance) + " SOL" : "Lendo saldo…") : "— SOL";
+    $("whAddr").textContent = connected ? state.wallet : "Conecte a Phantom dedicada do bot para ver o saldo on-chain em tempo real.";
+    var pill = $("whPill");
+    pill.textContent = connected ? "Conectada" : "Desconectada";
+    pill.className = "pill " + (connected ? "on" : "off");
+    $("whBankroll").textContent = fmtSol(state.cfg.bankroll) + " SOL";
+    $("whEntry").textContent = fmtSol(state.cfg.entry) + " SOL";
+    $("whGoal").textContent = fmtSol(state.cfg.goal, 2) + " SOL";
+  }
+  if(typeof renderBestBuy === "function") renderBestBuy();
   renderPosition();
 }
 async function refreshBalance(){
@@ -660,21 +881,56 @@ async function disconnectWallet(){
 }
 $("btnConnect").addEventListener("click", connectWallet);
 $("btnDisconnect").addEventListener("click", disconnectWallet);
+var heroConnect = $("btnConnectHero");
+if(heroConnect) heroConnect.addEventListener("click", connectWallet);
+var refBalBtn = $("btnRefreshBal");
+if(refBalBtn) refBalBtn.addEventListener("click", async function(){ refBalBtn.textContent = "Lendo saldo…"; await refreshBalance(); refBalBtn.textContent = "Atualizar saldo"; toast(state.chainBalance != null ? "Saldo: " + fmtSol(state.chainBalance) + " SOL" : "Não consegui ler o saldo agora."); });
 
 /* ---------- score ---------- */
+function isNewCoin(c){ return !!(c.createdAt && (Date.now()-c.createdAt) < 3600000); }
+function isRisingCoin(c){ return (c.change1h||0) >= 20 || (c.change5m||0) >= 10; }
 function scoreCoin(c){
+  // Score virado para LANÇAMENTO + ALTA: liquidez alta NÃO domina mais.
+  // Liquidez/volume valem pouco (teto baixo) — o que manda é ser nova e estar subindo.
   var liq = c.liquidityUsd || 0, vol = c.volume24h || 0;
   var txns = (c.txnsBuy24h||0) + (c.txnsSell24h||0);
-  var ch1 = c.change1h || 0, ch24 = c.change24h || 0;
+  var ch5 = c.change5m || 0, ch1 = c.change1h || 0, ch24 = c.change24h || 0;
   var ageH = c.createdAt ? (Date.now()-c.createdAt)/3600000 : 999;
   var f = {};
-  f.liquidez = liq <= 0 ? 0 : Math.min(25, Math.log10(liq) * 6);            // até 25
-  f.volume = vol <= 0 ? 0 : Math.min(25, Math.log10(vol) * 5.2);            // até 25
-  f.momento = Math.max(0, Math.min(20, 10 + ch1 * 0.9 + ch24 * 0.12));       // até 20
-  f.atividade = txns <= 0 ? 0 : Math.min(20, Math.log10(txns) * 6.4);        // até 20
-  f.idade = ageH < 0.25 ? 2 : ageH < 2 ? 6 : ageH < 24 ? 10 : 7;             // até 10
+  f.liquidez = liq <= 0 ? 0 : Math.min(12, Math.log10(liq) * 3.2);           // até 12 (era 25)
+  f.volume = vol <= 0 ? 0 : Math.min(13, Math.log10(vol) * 3.0);             // até 13 (era 25)
+  // Pump.fun não expõe volume 24h na listagem: usa market cap como sinal parcial de tração
+  if(f.volume === 0 && c.sources && c.sources.indexOf("pumpfun") !== -1 && c.marketCapUsd > 0){
+    f.volume = Math.min(9, Math.log10(c.marketCapUsd) * 1.9);
+  }
+  // Momento manda: alta em 5min e 1h (teto 35). Queda forte zera rápido.
+  f.momento = Math.max(0, Math.min(35, 8 + ch5 * 0.9 + ch1 * 0.55 + ch24 * 0.05));
+  f.atividade = txns <= 0 ? 0 : Math.min(18, Math.log10(txns) * 5.8);        // até 18
+  // Novidade manda: quanto mais nova, mais pontos (antes era o contrário)
+  f.idade = ageH < 0.083 ? 22 : ageH < 0.5 ? 20 : ageH < 1 ? 18 : ageH < 2 ? 15 : ageH < 6 ? 11 : ageH < 24 ? 6 : 2; // até 22
   var total = Math.round(f.liquidez + f.volume + f.momento + f.atividade + f.idade);
   return { total: Math.max(0, Math.min(100, total)), factors: f };
+}
+function sortCoins(list){
+  var arr = list.slice();
+  if(state.sortMode === "rising"){
+    arr.sort(function(a,b){
+      var d = (b.change1h||0) - (a.change1h||0);
+      if(d) return d;
+      var d5 = (b.change5m||0) - (a.change5m||0);
+      if(d5) return d5;
+      return (b.createdAt||0) - (a.createdAt||0);
+    });
+  } else if(state.sortMode === "score"){
+    arr.sort(function(a,b){ return scoreCoin(b).total - scoreCoin(a).total; });
+  } else { // "new" — criadas agora primeiro; empate: quem está subindo mais
+    arr.sort(function(a,b){
+      var d = (b.createdAt||0) - (a.createdAt||0);
+      if(d) return d;
+      return (b.change1h||0) - (a.change1h||0);
+    });
+  }
+  return arr;
 }
 function passesFilters(c){
   var s = scoreCoin(c).total;
@@ -685,51 +941,315 @@ function scoreBadge(score){
   return '<span class="score-badge ' + cls + '">' + score + '</span>';
 }
 
-/* ---------- radar / scanner (DexScreener) ---------- */
-async function fetchRadar(){
-  var urls = [
-    "https://api.dexscreener.com/latest/dex/search?q=pump",
-    "https://api.dexscreener.com/latest/dex/search?q=pump.fun"
-  ];
+/* ---------- radar / scanner — Pump.fun + DexScreener + GeckoTerminal ---------- */
+function sourceBadges(c){
+  var srcs = c.sources && c.sources.length ? c.sources : (c.source ? [c.source] : []);
+  var map = { pumpfun:['Pump.fun','src-pump'], dexscreener:['DexScreener','src-dex'], geckoterminal:['GeckoTerminal','src-gecko'] };
+  return srcs.map(function(s){ var m = map[s]; return m ? '<span class="src-badge '+m[1]+'">'+m[0]+'</span>' : ''; }).join('');
+}
+function coinUrls(c){
+  return {
+    pump: 'https://pump.fun/coin/' + c.mint,
+    dex: c.urlDex || c.url || ('https://dexscreener.com/solana/' + (c.pairAddress || c.mint)),
+    gecko: c.urlGecko || ('https://www.geckoterminal.com/solana/pools/' + (c.pairAddress || ''))
+  };
+}
+function dexPairToCoin(p){
+  return {
+    mint: p.baseToken.address, name: p.baseToken.name || "—", symbol: p.baseToken.symbol || "?",
+    pairAddress: p.pairAddress, priceUsd: parseFloat(p.priceUsd) || 0,
+    liquidityUsd: (p.liquidity && p.liquidity.usd) || 0, volume24h: (p.volume && p.volume.h24) || 0,
+    volume1h: (p.volume && p.volume.h1) || 0,
+    change5m: (p.priceChange && p.priceChange.m5) || 0,
+    change1h: (p.priceChange && p.priceChange.h1) || 0, change24h: (p.priceChange && p.priceChange.h24) || 0,
+    txnsBuy24h: (p.txns && p.txns.h24 && p.txns.h24.buys) || 0, txnsSell24h: (p.txns && p.txns.h24 && p.txns.h24.sells) || 0,
+    createdAt: p.pairCreatedAt || null, source:"dexscreener", sources:["dexscreener"],
+    url: p.url || ("https://dexscreener.com/solana/" + p.pairAddress), urlDex: p.url || ("https://dexscreener.com/solana/" + p.pairAddress),
+    urlGecko: null, marketCapUsd: p.marketCap || p.fdv || 0
+  };
+}
+async function fetchDexScreenerCoins(){
   var seen = {}, out = [];
-  for(var u = 0; u < urls.length; u++){
-    var r = await fetch(urls[u]);
-    if(!r.ok) throw new Error("DexScreener HTTP " + r.status);
-    var j = await r.json();
-    (j.pairs || []).forEach(function(p){
-      if(p.chainId !== "solana" || !p.baseToken) return;
-      if(seen[p.pairAddress]) return; seen[p.pairAddress] = 1;
-      out.push({
-        mint: p.baseToken.address,
-        name: p.baseToken.name || "—",
-        symbol: p.baseToken.symbol || "?",
-        pairAddress: p.pairAddress,
-        priceUsd: parseFloat(p.priceUsd) || 0,
-        liquidityUsd: (p.liquidity && p.liquidity.usd) || 0,
-        volume24h: (p.volume && p.volume.h24) || 0,
-        change1h: (p.priceChange && p.priceChange.h1) || 0,
-        change24h: (p.priceChange && p.priceChange.h24) || 0,
-        txnsBuy24h: (p.txns && p.txns.h24 && p.txns.h24.buys) || 0,
-        txnsSell24h: (p.txns && p.txns.h24 && p.txns.h24.sells) || 0,
-        createdAt: p.pairCreatedAt || null,
-        url: p.url || ("https://dexscreener.com/solana/" + p.pairAddress)
-      });
+  function addPairs(pairs, preferNewest){
+    // agrupa por mint: para moeda nova, o par que representa é o MAIS NOVO (não o de maior liquidez)
+    var byMint = {};
+    (pairs || []).forEach(function(p){
+      if(!p || p.chainId !== "solana" || !p.baseToken || !p.baseToken.address) return;
+      var m = p.baseToken.address;
+      if(!byMint[m]){ byMint[m] = p; return; }
+      if(preferNewest){ if((p.pairCreatedAt||0) > (byMint[m].pairCreatedAt||0)) byMint[m] = p; }
+      else if(((p.liquidity&&p.liquidity.usd)||0) > ((byMint[m].liquidity&&byMint[m].liquidity.usd)||0)) byMint[m] = p;
+    });
+    Object.keys(byMint).forEach(function(m){
+      if(seen[m]) return; seen[m] = 1;
+      out.push(dexPairToCoin(byMint[m]));
     });
   }
-  out.sort(function(a,b){ return scoreCoin(b).total - scoreCoin(a).total; });
-  return out.slice(0, 40);
+  var anyOk = false, lastErr = null;
+  // 1) Criadas agora: perfis de token mais recentes + boosts mais recentes (listas de novidade da DexScreener)
+  var latestLists = [
+    "https://api.dexscreener.com/token-profiles/latest/v1",
+    "https://api.dexscreener.com/token-boosts/latest/v1",
+    "https://api.dexscreener.com/token-boosts/top/v1"
+  ];
+  for(var li = 0; li < latestLists.length; li++){
+    try{
+      var lr = await fetch(latestLists[li]);
+      if(!lr.ok) throw new Error("DexScreener latest HTTP " + lr.status);
+      var lj = await lr.json();
+      var mints = (Array.isArray(lj) ? lj : []).filter(function(t){ return t && t.chainId === "solana" && t.tokenAddress; }).map(function(t){ return t.tokenAddress; }).slice(0, 30);
+      // resolve os pares desses mints em lotes de 10 (par mais novo por moeda)
+      for(var b = 0; b < mints.length; b += 10){
+        try{
+          var tr = await fetch("https://api.dexscreener.com/latest/dex/tokens/" + mints.slice(b, b+10).join(","));
+          if(!tr.ok) continue;
+          var tj = await tr.json();
+          addPairs(tj.pairs, true);
+          anyOk = true;
+        }catch(e){ lastErr = e; }
+      }
+    }catch(e){ lastErr = e; }
+  }
+  // 2) Busca complementar (moedas em tração) — não é mais a fonte principal
+  var queries = ["pump","pump.fun"];
+  for(var u = 0; u < queries.length; u++){
+    try{
+      var r = await fetch("https://api.dexscreener.com/latest/dex/search?q=" + encodeURIComponent(queries[u]));
+      if(!r.ok) throw new Error("DexScreener HTTP " + r.status);
+      var j = await r.json();
+      addPairs(j.pairs, false);
+      anyOk = true;
+    }catch(e){ lastErr = e; }
+  }
+  if(!out.length && !anyOk && lastErr) throw lastErr;
+  // mais novas primeiro dentro da própria fonte
+  out.sort(function(a,b){ return (b.createdAt||0) - (a.createdAt||0); });
+  return out;
+}
+async function fetchPumpFunCoins(){
+  if(!solPriceUsd) { try{ await fetchSolPrice(); }catch(e){} }
+  var solP = solPriceUsd || 150;
+  var urls = [
+    // criadas AGORA primeiro: 100 mais novas por data de criação + página 2 (moedas de minutos atrás)
+    "https://frontend-api-v3.pump.fun/coins?offset=0&limit=100&sort=created_timestamp&order=DESC&includeNsfw=false",
+    "https://frontend-api-v3.pump.fun/coins?offset=100&limit=100&sort=created_timestamp&order=DESC&includeNsfw=false",
+    "https://frontend-api-v3.pump.fun/coins?offset=0&limit=50&sort=last_trade_timestamp&order=DESC&includeNsfw=false"
+  ];
+  var seen = {}, out = [];
+  var lastErr = null;
+  for(var u = 0; u < urls.length; u++){
+    try{
+      var r = await fetch(urls[u]);
+      if(!r.ok) throw new Error("Pump.fun HTTP " + r.status);
+      var arr = await r.json();
+      if(!Array.isArray(arr)) continue;
+      arr.forEach(function(co){
+        if(!co || !co.mint || seen[co.mint]) return; seen[co.mint] = 1;
+        var supplyTokens = co.total_supply ? (co.total_supply / 1e6) : 1000000000;
+        if(!supplyTokens || supplyTokens < 1000) supplyTokens = 1000000000;
+        var mcap = co.usd_market_cap || (co.market_cap ? co.market_cap * solP : 0);
+        var price = mcap && supplyTokens ? (mcap / supplyTokens) : 0;
+        // liquidez da bonding curve: SOL virtual reservado convertido p/ USD (se já graduou, usa parte do mcap)
+        var liq = co.virtual_sol_reserves ? ((co.virtual_sol_reserves / 1e9) * solP) : (mcap ? mcap * 0.25 : 0);
+        out.push({
+          mint: co.mint, name: co.name || "—", symbol: co.symbol || "?",
+          pairAddress: co.raydium_pool || co.associated_bonding_curve || co.mint,
+          priceUsd: price, liquidityUsd: liq, volume24h: 0, volume1h: 0,
+          change5m: 0, change1h: 0, change24h: 0,
+          txnsBuy24h: co.reply_count || 0, txnsSell24h: 0,
+          createdAt: co.created_timestamp || null, source:"pumpfun", sources:["pumpfun"],
+          url: "https://pump.fun/coin/" + co.mint, urlDex: null, urlGecko: null,
+          marketCapUsd: mcap || 0, pumpComplete: !!co.complete, pumpKing: !!co.is_king_of_the_hill
+        });
+      });
+    }catch(e){ lastErr = e; }
+  }
+  if(!out.length && lastErr) throw lastErr;
+  return out;
+}
+async function fetchGeckoTerminalCoins(){
+  var urls = [
+    // pools NOVAS primeiro (páginas 1–3 = lançamentos mais recentes da Solana), trending só complementa
+    "https://api.geckoterminal.com/api/v2/networks/solana/new_pools?page=1",
+    "https://api.geckoterminal.com/api/v2/networks/solana/new_pools?page=2",
+    "https://api.geckoterminal.com/api/v2/networks/solana/new_pools?page=3",
+    "https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?page=1"
+  ];
+  var seen = {}, out = [];
+  var lastErr = null;
+  for(var u = 0; u < urls.length; u++){
+    try{
+      var r = await fetch(urls[u], { headers:{ "Accept":"application/json" } });
+      if(!r.ok) throw new Error("GeckoTerminal HTTP " + r.status);
+      var j = await r.json();
+      (j.data || []).forEach(function(pool){
+        try{
+          var a = pool.attributes || {};
+          var rel = pool.relationships && pool.relationships.base_token && pool.relationships.base_token.data;
+          var mint = rel && rel.id ? String(rel.id).replace(/^solana_/,"") : null;
+          if(!mint || seen[mint]) return; seen[mint] = 1;
+          var poolName = a.name || "—";
+          var sym = poolName.split("/")[0].trim() || "?";
+          var vol = a.volume_usd || {};
+          var tx = a.transactions || {};
+          var ch = a.price_change_percentage || {};
+          out.push({
+            mint: mint, name: poolName, symbol: sym,
+            pairAddress: a.address || pool.id || mint,
+            priceUsd: parseFloat(a.base_token_price_usd) || 0,
+            liquidityUsd: parseFloat(a.reserve_in_usd) || 0,
+            volume24h: parseFloat(vol.h24) || 0, volume1h: parseFloat(vol.h1) || 0,
+            change5m: parseFloat(ch.m5) || 0,
+            change1h: parseFloat(ch.h1) || 0, change24h: parseFloat(ch.h24) || 0,
+            txnsBuy24h: (tx.h24 && tx.h24.buys) || 0, txnsSell24h: (tx.h24 && tx.h24.sells) || 0,
+            createdAt: a.pool_created_at ? Date.parse(a.pool_created_at) : null,
+            source:"geckoterminal", sources:["geckoterminal"],
+            url: "https://www.geckoterminal.com/solana/pools/" + (a.address || ""),
+            urlDex: null, urlGecko: "https://www.geckoterminal.com/solana/pools/" + (a.address || ""),
+            marketCapUsd: parseFloat(a.market_cap_usd) || parseFloat(a.fdv_usd) || 0
+          });
+        }catch(e){}
+      });
+    }catch(e){ lastErr = e; }
+  }
+  if(!out.length && lastErr) throw lastErr;
+  return out;
+}
+function mergeCoins(lists){
+  var byMint = {};
+  lists.forEach(function(list){
+    (list || []).forEach(function(c){
+      if(!byMint[c.mint]){ byMint[c.mint] = c; return; }
+      var ex = byMint[c.mint];
+      // junta fontes
+      (c.sources || [c.source]).forEach(function(s){ if(ex.sources.indexOf(s) === -1) ex.sources.push(s); });
+      // mantém os dados mais completos: maior liquidez/volume/preço válido vence
+      if((c.liquidityUsd||0) > (ex.liquidityUsd||0)) ex.liquidityUsd = c.liquidityUsd;
+      if((c.volume24h||0) > (ex.volume24h||0)) ex.volume24h = c.volume24h;
+      if(!ex.priceUsd && c.priceUsd) ex.priceUsd = c.priceUsd;
+      if(c.priceUsd && c.source === "dexscreener") ex.priceUsd = c.priceUsd;
+      if((c.txnsBuy24h||0)+(c.txnsSell24h||0) > (ex.txnsBuy24h||0)+(ex.txnsSell24h||0)){ ex.txnsBuy24h = c.txnsBuy24h; ex.txnsSell24h = c.txnsSell24h; }
+      if(c.change5m) ex.change5m = c.change5m;
+      if(c.change1h) ex.change1h = c.change1h;
+      if(c.change24h) ex.change24h = c.change24h;
+      if(c.urlDex) ex.urlDex = c.urlDex;
+      if(c.urlGecko) ex.urlGecko = c.urlGecko;
+      if(c.pairAddress && ex.source !== "dexscreener") ex.pairAddress = c.pairAddress;
+      if(!ex.createdAt && c.createdAt) ex.createdAt = c.createdAt;
+      if(c.createdAt && ex.createdAt && c.createdAt < ex.createdAt) ex.createdAt = c.createdAt;
+      if((c.marketCapUsd||0) > (ex.marketCapUsd||0)) ex.marketCapUsd = c.marketCapUsd;
+    });
+  });
+  var out = Object.keys(byMint).map(function(k){ return byMint[k]; });
+  // NÃO corta por score/liquidez: mantém até 150 moedas priorizando as mais novas e as que mais sobem,
+  // para lançamento de liquidez baixa não sumir atrás de moeda grande e antiga.
+  out = sortCoins(out);
+  return out.slice(0, 150);
+}
+async function fetchAllSources(){
+  var results = await Promise.allSettled([fetchPumpFunCoins(), fetchDexScreenerCoins(), fetchGeckoTerminalCoins()]);
+  var names = ["pumpfun","dexscreener","geckoterminal"];
+  var lists = [], anyOk = false;
+  results.forEach(function(res, idx){
+    var key = names[idx];
+    if(res.status === "fulfilled"){
+      anyOk = true;
+      state.sourceStats[key] = { count: res.value.length, ok:true, msg: res.value.length + " moedas retornadas" };
+      lists.push(res.value);
+      log(key === "pumpfun" ? "Pump.fun" : key === "dexscreener" ? "DexScreener" : "GeckoTerminal", res.value.length + " moedas lidas.");
+    } else {
+      state.sourceStats[key] = { count:0, ok:false, msg: (res.reason && res.reason.message) || "falha" };
+      lists.push([]);
+      log("Scanner", "Fonte " + key + " falhou: " + ((res.reason && res.reason.message) || res.reason));
+    }
+  });
+  renderSourceStats();
+  if(!anyOk) throw new Error("Nenhuma fonte respondeu (Pump.fun, DexScreener e GeckoTerminal). Verifique a internet.");
+  return mergeCoins(lists);
+}
+// compat: nome antigo usado no auto
+async function fetchRadar(){ return fetchAllSources(); }
+function renderSourceStats(){
+  function set(prefix, key, label){
+    var st = state.sourceStats[key] || {count:0,ok:null};
+    var dotIds = { pumpfun: prefix+"Pump", dexscreener: prefix+"Dex", geckoterminal: prefix+"Gecko" };
+    // overview usa srcDot/srcInfo, scanner usa scanDot/scanInfo
+  }
+  var pairs = [
+    ["srcDotPump","srcInfoPump","pumpfun"],["scanDotPump","scanInfoPump","pumpfun"],
+    ["srcDotDex","srcInfoDex","dexscreener"],["scanDotDex","scanInfoDex","dexscreener"],
+    ["srcDotGecko","srcInfoGecko","geckoterminal"],["scanDotGecko","scanInfoGecko","geckoterminal"]
+  ];
+  pairs.forEach(function(p){
+    var dot = $(p[0]), info = $(p[1]); if(!dot || !info) return;
+    var st = state.sourceStats[p[2]] || {count:0,ok:null,msg:""};
+    dot.className = st.ok === true ? "ok" : st.ok === false ? "err" : "";
+    // dot é <i>, class ok/err estiliza via .ss i.ok — mantém id
+    dot.setAttribute("class", st.ok === true ? "ok" : st.ok === false ? "err" : "");
+    info.textContent = st.ok === null ? info.textContent : (st.count + " moedas na última varredura" + (st.ok === false ? " — falhou: " + st.msg : " · OK"));
+  });
+  var cntAll = $("cntAll"), cntP = $("cntPump"), cntD = $("cntDex"), cntG = $("cntGecko");
+  if(cntAll) cntAll.textContent = state.coins.length;
+  if(cntP) cntP.textContent = state.coins.filter(function(c){ return c.sources && c.sources.indexOf("pumpfun")!==-1; }).length;
+  if(cntD) cntD.textContent = state.coins.filter(function(c){ return c.sources && c.sources.indexOf("dexscreener")!==-1; }).length;
+  if(cntG) cntG.textContent = state.coins.filter(function(c){ return c.sources && c.sources.indexOf("geckoterminal")!==-1; }).length;
+}
+function filteredBySource(list){
+  if(state.sourceFilter === "all") return list;
+  return list.filter(function(c){ return c.sources && c.sources.indexOf(state.sourceFilter) !== -1; });
+}
+function getBestBuy(){
+  if(!state.coins.length) return null;
+  // Melhor compra = maior score entre quem passa nos filtros (o score novo já premia novidade + alta,
+  // então o topo tende a ser lançamento subindo, não moeda grande de liquidez alta). Empate: a mais nova.
+  var byScore = function(a,b){
+    var d = scoreCoin(b).total - scoreCoin(a).total;
+    if(d) return d;
+    return (b.createdAt||0) - (a.createdAt||0);
+  };
+  var passing = state.coins.filter(passesFilters).sort(byScore);
+  if(passing.length) return { coin: passing[0], passes: true };
+  var sorted = state.coins.slice().sort(byScore);
+  return sorted.length ? { coin: sorted[0], passes: false } : null;
+}
+function renderBestBuy(){
+  var best = getBestBuy();
+  var empty = $("bbEmpty"), body = $("bbBody");
+  if(!empty || !body) return;
+  if(!best){ empty.style.display = ""; body.style.display = "none"; return; }
+  var c = best.coin, sc = scoreCoin(c);
+  empty.style.display = "none"; body.style.display = "";
+  $("bbUpdated").textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR");
+  $("bbName").textContent = c.name + " ($" + c.symbol + ")";
+  $("bbMint").textContent = c.mint;
+  $("bbScore").textContent = sc.total;
+  $("bbPrice").textContent = fmtUsd(c.priceUsd);
+  $("bbLiq").textContent = fmtUsd(c.liquidityUsd);
+  $("bbVol").textContent = fmtUsd(c.volume24h);
+  $("bbChange").textContent = fmtPct(c.change1h);
+  var srcNames = (c.sources||[]).map(function(s){ return s==="pumpfun"?"Pump.fun":s==="dexscreener"?"DexScreener":"GeckoTerminal"; }).join(" + ") || "—";
+  var ageTxt = c.createdAt ? "criada há " + ageStr(c.createdAt) : "idade desconhecida";
+  var riseTxt = "variação 1h de " + fmtPct(c.change1h) + (c.change5m ? " (5min: " + fmtPct(c.change5m) + ")" : "");
+  $("bbWhy").textContent = best.passes
+    ? "Fonte: " + srcNames + " · " + ageTxt + " · " + riseTxt + ". É a nº 1 agora porque tem o maior score entre as moedas das 3 fontes que passam nos seus filtros (score ≥ " + state.cfg.minScore + ", liquidez ≤ " + fmtUsd(state.cfg.liqCap) + ") — e o score atual premia moeda nova e subindo, não liquidez alta. Entrada sugerida: " + fmtSol(state.cfg.entry) + " SOL · alvo +" + state.cfg.target + "% · stop −" + state.cfg.stop + "%. Moeda recém-criada é risco máximo: confira o par antes de comprar."
+    : "Fonte: " + srcNames + " · " + ageTxt + " · " + riseTxt + ". Nenhuma moeda das 3 fontes passa nos filtros agora. Esta é a de maior score combinado, mas está FORA dos filtros (score " + sc.total + ", mínimo " + state.cfg.minScore + ") — o bot não compraria ela no automático.";
+  var buyBtn = $("btnBestBuy");
+  buyBtn.textContent = state.wallet ? ("Comprar esta — " + fmtSol(state.cfg.entry) + " SOL") : "Conectar Phantom para comprar";
+  buyBtn.disabled = !!state.position;
 }
 function coinRow(c, withTxns){
   var s = scoreCoin(c).total;
-  var sel = state.selected && state.selected.mint === c.mint ? ' class="rowlink selected"' : ' class="rowlink"';
-  var cells = '<td><div class="coin-name">' + esc(c.name) + '</div><div class="coin-sym">$' + esc(c.symbol) + ' · ' + shortAddr(c.mint) + '</div></td>' +
-    '<td>' + scoreBadge(s) + '</td>' +
-    '<td class="mono">' + fmtUsd(c.priceUsd) + '</td>' +
-    '<td class="mono">' + fmtUsd(c.liquidityUsd) + '</td>' +
-    '<td class="mono">' + fmtUsd(c.volume24h) + '</td>';
-  if(withTxns) cells += '<td class="mono">' + ((c.txnsBuy24h||0)+(c.txnsSell24h||0)) + '</td><td class="mono ' + (c.change24h>=0?"green":"red") + '">' + fmtPct(c.change24h) + '</td>';
-  else cells += '<td class="mono ' + (c.change1h>=0?"green":"red") + '">' + fmtPct(c.change1h) + '</td><td>' + ageStr(c.createdAt) + '</td>';
-  cells += '<td><button class="btn sm" data-analyze="' + esc(c.mint) + '">Analisar</button></td>';
+  var best = getBestBuy();
+  var isBest = best && best.coin.mint === c.mint;
+  var sel = ' class="rowlink' + (state.selected && state.selected.mint === c.mint ? ' selected' : '') + (isBest ? ' is-best' : '') + '"';
+  var cells = '<td data-label="Moeda"><div class="coin-name">' + esc(c.name) + (isBest ? '<span class="best-badge">Melhor compra</span>' : '') + (isNewCoin(c) ? '<span class="badge-new">Novo · ' + ageStr(c.createdAt) + '</span>' : '') + (isRisingCoin(c) ? '<span class="badge-hot">Em alta ' + fmtPct(c.change1h) + '</span>' : '') + '</div><div class="coin-sym">$' + esc(c.symbol) + ' · ' + shortAddr(c.mint) + '</div><div>' + sourceBadges(c) + '</div></td>' +
+    '<td data-label="Score">' + scoreBadge(s) + '</td>' +
+    '<td data-label="Preço" class="mono">' + fmtUsd(c.priceUsd) + '</td>' +
+    '<td data-label="Liquidez" class="mono">' + fmtUsd(c.liquidityUsd) + '</td>' +
+    '<td data-label="Volume 24h" class="mono">' + fmtUsd(c.volume24h) + '</td>';
+  if(withTxns) cells += '<td data-label="Transações 24h" class="mono">' + ((c.txnsBuy24h||0)+(c.txnsSell24h||0)) + '</td><td data-label="1h · Idade" class="mono ' + (c.change1h>=0?"green":"red") + '">' + fmtPct(c.change1h) + ' · ' + ageStr(c.createdAt) + '</td>';
+  else cells += '<td data-label="1h" class="mono ' + (c.change1h>=0?"green":"red") + '">' + fmtPct(c.change1h) + '</td><td data-label="Idade">' + ageStr(c.createdAt) + '</td>';
+  cells += '<td data-label=""><button class="btn sm" data-analyze="' + esc(c.mint) + '">Analisar</button></td>';
   return '<tr' + sel + ' data-mint="' + esc(c.mint) + '">' + cells + '</tr>';
 }
 function bindCoinRows(tbody){
@@ -744,38 +1264,80 @@ function bindCoinRows(tbody){
     tr.addEventListener("click", function(){ selectCoin(tr.dataset.mint); });
   });
 }
+function renderScanTable(){
+  var list = sortCoins(filteredBySource(state.coins));
+  $("scanBody").innerHTML = list.length ? list.map(function(c){ return coinRow(c,false); }).join("") : '<tr><td colspan="8" class="muted">' + (state.coins.length ? "Nenhuma moeda nesta fonte com o filtro atual." : "Nenhum par retornado agora.") + '</td></tr>';
+  bindCoinRows($("scanBody"));
+}
 async function runScan(source){
-  var statusEl = source === "radar" ? $("radarUpdated") : $("scanStatus");
-  if(source === "scanner") $("scanStatus").textContent = "Varrendo…";
+  if(source === "scanner") $("scanStatus").textContent = "Varrendo Pump.fun + DexScreener + GeckoTerminal…";
   try{
-    var coins = await fetchRadar();
+    var coins = await fetchAllSources();
     state.coins = coins;
+    renderSourceStats();
     var pass = coins.filter(passesFilters);
-    log("Scanner", "Varredura completa: " + coins.length + " pares lidos, " + pass.length + " passaram nos filtros (score ≥ " + state.cfg.minScore + ", liquidez ≤ " + fmtUsd(state.cfg.liqCap) + ").");
-    $("scanBody").innerHTML = coins.length ? coins.map(function(c){ return coinRow(c,false); }).join("") : '<tr><td colspan="8" class="muted">Nenhum par retornado agora.</td></tr>';
-    $("scanStatus").textContent = pass.length + " aprovadas de " + coins.length;
-    $("scanUpdated").textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR");
+    var newCount = coins.filter(isNewCoin).length;
+    var risingCount = coins.filter(isRisingCoin).length;
+    log("Scanner", "Varredura completa nas 3 fontes: " + coins.length + " moedas únicas (Pump.fun " + state.sourceStats.pumpfun.count + " · DexScreener " + state.sourceStats.dexscreener.count + " · GeckoTerminal " + state.sourceStats.geckoterminal.count + ") — " + newCount + " criadas há menos de 1h, " + risingCount + " em alta (≥+20% em 1h), " + pass.length + " passaram nos filtros (score ≥ " + state.cfg.minScore + ", liquidez ≤ " + fmtUsd(state.cfg.liqCap) + "). Ordem: " + (state.sortMode === "new" ? "criadas agora" : state.sortMode === "rising" ? "mais subindo" : "score") + ".");
+    renderScanTable();
+    $("scanStatus").textContent = pass.length + " aprovadas de " + coins.length + " · 3 fontes";
+    $("scanUpdated").textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR") + " · Pump.fun + DexScreener + GeckoTerminal";
     renderRadar();
+    renderBestBuy();
+    var bb = getBestBuy();
+    if(bb) log("Analista", "Melhor compra possível agora: " + bb.coin.name + " ($" + bb.coin.symbol + ") · fontes: " + (bb.coin.sources||[]).join(", ") + " · score " + scoreCoin(bb.coin).total + (bb.passes ? " · passa nos filtros." : " · NÃO passa nos filtros."));
     if(state.selected) selectCoin(state.selected.mint, true);
     return coins;
   }catch(e){
     log("Scanner", "Falha na varredura: " + e.message);
     if(source === "scanner"){ $("scanStatus").textContent = "Falha — tente de novo"; }
-    toast("Falha ao buscar dados da DexScreener.");
+    toast("Falha ao buscar nas 3 fontes. Verifique a internet.");
     return [];
   }
 }
 function renderRadar(){
   var only = $("radarPassOnly").checked;
-  var list = only ? state.coins.filter(passesFilters) : state.coins;
+  var list = state.coins;
+  if(only) list = list.filter(passesFilters);
+  list = sortCoins(filteredBySource(list));
   $("radarBody").innerHTML = list.length ? list.map(function(c){ return coinRow(c,true); }).join("") :
-    '<tr><td colspan="8" class="muted">' + (state.coins.length ? "Nenhuma moeda passa nos filtros atuais." : "Clique em “Atualizar radar” para buscar os pares atuais.") + '</td></tr>';
-  $("radarUpdated").textContent = state.coins.length ? "Atualizado às " + new Date().toLocaleTimeString("pt-BR") + " · fonte: DexScreener" : "";
+    '<tr><td colspan="8" class="muted">' + (state.coins.length ? "Nenhuma moeda passa nos filtros atuais / fonte selecionada." : "Clique em “Atualizar radar” para buscar nas 3 fontes.") + '</td></tr>';
+  $("radarUpdated").textContent = state.coins.length ? "Atualizado às " + new Date().toLocaleTimeString("pt-BR") + " · fontes: Pump.fun + DexScreener + GeckoTerminal · " + list.length + " exibidas" : "";
   bindCoinRows($("radarBody"));
-  bindCoinRows($("scanBody"));
 }
 $("btnScan").addEventListener("click", function(){ runScan("scanner"); });
 $("btnRadar").addEventListener("click", function(){ runScan("radar"); });
+document.querySelectorAll("#scanSourceFilters button").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    state.sourceFilter = btn.dataset.src;
+    document.querySelectorAll("#scanSourceFilters button").forEach(function(b){ b.classList.toggle("active", b === btn); });
+    var rs = $("radarSourceFilter"); if(rs) rs.value = state.sourceFilter;
+    renderScanTable(); renderRadar();
+  });
+});
+document.querySelectorAll("#scanSortFilters button").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    state.sortMode = btn.dataset.sort;
+    document.querySelectorAll("#scanSortFilters button").forEach(function(b){ b.classList.toggle("active", b === btn); });
+    renderScanTable(); renderRadar();
+    log("Scanner", "Ordem trocada para: " + (state.sortMode === "new" ? "criadas agora" : state.sortMode === "rising" ? "mais subindo (1h)" : "score") + ".");
+  });
+});
+var radarSrcSel = $("radarSourceFilter");
+if(radarSrcSel) radarSrcSel.addEventListener("change", function(){
+  state.sourceFilter = radarSrcSel.value;
+  document.querySelectorAll("#scanSourceFilters button").forEach(function(b){ b.classList.toggle("active", b.dataset.src === state.sourceFilter); });
+  renderScanTable(); renderRadar();
+});
+$("btnBestScan").addEventListener("click", async function(){ $("btnBestScan").textContent = "Buscando em Pump.fun + DexScreener + GeckoTerminal…"; await runScan("scanner"); $("btnBestScan").textContent = "Buscar a melhor compra agora"; });
+$("btnBestRescan").addEventListener("click", function(){ runScan("scanner"); });
+$("btnBestAnalyze").addEventListener("click", function(){ var b = getBestBuy(); if(b){ selectCoin(b.coin.mint, true); goto("analista"); } });
+$("btnBestBuy").addEventListener("click", async function(){
+  var b = getBestBuy(); if(!b) return;
+  if(!state.wallet){ await connectWallet(); if(!state.wallet) return; }
+  selectCoin(b.coin.mint, true);
+  goto("trader");
+});
 $("radarPassOnly").addEventListener("change", renderRadar);
 
 /* ---------- analista ---------- */
@@ -788,7 +1350,7 @@ function selectCoin(mint, keepView){
   $("analistaBody").style.display = "";
   $("anName").textContent = c.name + " ($" + c.symbol + ")";
   $("anAddr").textContent = "Mint: " + c.mint;
-  var bars = [["Liquidez", sc.factors.liquidez, 25],["Volume 24h", sc.factors.volume, 25],["Momento", sc.factors.momento, 20],["Atividade", sc.factors.atividade, 20],["Idade do par", sc.factors.idade, 10]];
+  var bars = [["Momento (subindo)", sc.factors.momento, 35],["Novidade (criada agora)", sc.factors.idade, 22],["Atividade", sc.factors.atividade, 18],["Volume 24h", sc.factors.volume, 13],["Liquidez", sc.factors.liquidez, 12]];
   $("anBars").innerHTML = bars.map(function(b){
     return '<div class="bar-row"><span>' + b[0] + '</span><div class="bar"><div style="width:' + Math.round(b[1]/b[2]*100) + '%"></div></div><span class="val">' + b[1].toFixed(1) + '/' + b[2] + '</span></div>';
   }).join("");
@@ -802,10 +1364,15 @@ function selectCoin(mint, keepView){
     "Preço: " + fmtUsd(c.priceUsd) + "<br>" +
     "Liquidez: " + fmtUsd(c.liquidityUsd) + "<br>" +
     "Volume 24h: " + fmtUsd(c.volume24h) + "<br>" +
+    "Market cap: " + (c.marketCapUsd ? fmtUsd(c.marketCapUsd) : "—") + "<br>" +
     "Compras/Vendas 24h: " + (c.txnsBuy24h||0) + " / " + (c.txnsSell24h||0) + "<br>" +
-    "Variação 1h / 24h: " + fmtPct(c.change1h) + " / " + fmtPct(c.change24h) + "<br>" +
-    "Idade do par: " + ageStr(c.createdAt);
-  $("anDex").href = c.url;
+    "Variação 5min / 1h / 24h: " + fmtPct(c.change5m) + " / " + fmtPct(c.change1h) + " / " + fmtPct(c.change24h) + "<br>" +
+    "Criada: " + (c.createdAt ? new Date(c.createdAt).toLocaleString("pt-BR") + " (há " + ageStr(c.createdAt) + ")" : "—") + (isNewCoin(c) ? " · NOVO" : "") + (isRisingCoin(c) ? " · EM ALTA" : "") + (c.pumpComplete !== undefined ? "<br>Status Pump.fun: " + (c.pumpComplete ? "graduada (Raydium)" : "ainda na bonding curve") : "");
+  var urls = coinUrls(c);
+  $("anSources").innerHTML = "<div class='small muted' style='margin-bottom:4px'>Encontrada em:</div>" + sourceBadges(c);
+  $("anPump").href = urls.pump;
+  $("anDex").href = urls.dex;
+  $("anGecko").href = c.urlGecko ? urls.gecko : ("https://www.geckoterminal.com/solana/tokens/" + c.mint);
   renderTicket();
   if(!keepView){ /* fica na view atual */ }
   document.querySelectorAll("tr[data-mint]").forEach(function(tr){
@@ -827,6 +1394,7 @@ function renderTicket(){
   el.innerHTML =
     '<div class="mono small" style="line-height:2">' +
     "Moeda: <b>" + esc(c.name) + "</b> ($" + esc(c.symbol) + ")<br>" +
+    "Fonte: " + ((c.sources||[]).join(", ") || c.source || "—") + "<br>" +
     "Mint: " + esc(shortAddr(c.mint)) + "<br>" +
     "Entrada: <b>" + fmtSol(entry) + " SOL</b><br>" +
     "Preço atual: " + fmtUsd(c.priceUsd) + "<br>" +
@@ -1010,13 +1578,13 @@ function renderHistory(){
   var tb = $("histBody");
   if(!state.history.length){ tb.innerHTML = '<tr><td colspan="7" class="muted">Nenhum trade fechado ainda.</td></tr>'; return; }
   tb.innerHTML = state.history.map(function(h){
-    return "<tr><td class='mono'>" + new Date(h.date).toLocaleString("pt-BR") + "</td>" +
-      "<td><b>" + esc(h.name) + "</b> <span class='coin-sym'>$" + esc(h.symbol) + "</span></td>" +
-      "<td class='mono'>" + fmtSol(h.entrySol) + "</td>" +
-      "<td class='mono'>" + fmtSol(h.exitSol) + "</td>" +
-      "<td class='mono " + (h.pnlSol>=0?"green":"red") + "'>" + (h.pnlSol>0?"+":"") + fmtSol(h.pnlSol) + " SOL</td>" +
-      "<td>" + esc(h.reason) + "</td>" +
-      "<td><a href='https://solscan.io/tx/" + esc(h.tx||"") + "' target='_blank' rel='noopener'>" + shortAddr(h.tx||"") + "</a></td></tr>";
+    return "<tr><td data-label='Data' class='mono'>" + new Date(h.date).toLocaleString("pt-BR") + "</td>" +
+      "<td data-label='Moeda'><b>" + esc(h.name) + "</b> <span class='coin-sym'>$" + esc(h.symbol) + "</span></td>" +
+      "<td data-label='Entrada' class='mono'>" + fmtSol(h.entrySol) + "</td>" +
+      "<td data-label='Saída' class='mono'>" + fmtSol(h.exitSol) + "</td>" +
+      "<td data-label='Resultado' class='mono " + (h.pnlSol>=0?"green":"red") + "'>" + (h.pnlSol>0?"+":"") + fmtSol(h.pnlSol) + " SOL</td>" +
+      "<td data-label='Motivo'>" + esc(h.reason) + "</td>" +
+      "<td data-label='Tx'><a href='https://solscan.io/tx/" + esc(h.tx||"") + "' target='_blank' rel='noopener'>" + shortAddr(h.tx||"") + "</a></td></tr>";
   }).join("");
 }
 $("btnExport").addEventListener("click", function(){
@@ -1179,10 +1747,13 @@ renderPosition();
 renderAuto();
 renderTicket();
 fetchSolPrice();
-log("Sistema", "Phantom Bot Real (HTML único) carregado. Config: entrada " + fmtSol(state.cfg.entry) + " SOL · banca " + fmtSol(state.cfg.bankroll) + " SOL · alvo +" + state.cfg.target + "% · stop −" + state.cfg.stop + "% · score ≥ " + state.cfg.minScore + ".");
+log("Sistema", "Phantom Bot Real (HTML único) carregado. Fontes: Pump.fun + DexScreener + GeckoTerminal. Config: entrada " + fmtSol(state.cfg.entry) + " SOL · banca " + fmtSol(state.cfg.bankroll) + " SOL · alvo +" + state.cfg.target + "% · stop −" + state.cfg.stop + "% · score ≥ " + state.cfg.minScore + ".");
 log("Sistema", "Modo automático " + (state.auto ? "ligado" : "desligado") + ". Nenhuma chave privada é pedida ou armazenada — só o endereço público.");
 if(state.wallet){ log("Wallet", "Endereço lembrado: " + shortAddr(state.wallet) + ". Reconecte na Phantom se ela pedir."); refreshBalance(); }
 if(window.solana){ /* provider presente */ }
+/* busca automática da melhor compra ao abrir (Pump.fun + DexScreener + GeckoTerminal) */
+renderSourceStats();
+setTimeout(function(){ runScan("scanner"); }, 600);
 
 autoTimer = setInterval(function(){ if(state.auto) autoCycle(); }, 60000);
 posTimer = setInterval(positionWatch, 20000);
